@@ -4,7 +4,7 @@ In the implementation of the bot script two libraries are used. First is the [Ad
 
 ## Installation
 
-The two mentioned libraries can be installed with the package-management-system called pip (see [[Software| Requirements###Python package-management-system]]).  
+The two mentioned libraries can be installed with the package-management-system called pip (see [[Software| Requirements###Package-management-system]]).  
 
 
 

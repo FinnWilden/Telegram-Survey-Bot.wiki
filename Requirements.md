@@ -27,7 +27,7 @@ To run the bot a python 3 installation is requiered. Many Linux distributions al
 Python 3 installation packages for Windows or MacOs can be downloaded on the [official site](https://www.python.org/downloads/).
 > On Windows: Be sure to check the "Add Python 3.X to PATH" Checkbox
 
-### Python package-management-system
+### Package-management-system
 
 For the next step the package-management-system of python, called pip is required. On Windows pip will be installed with the installer. On Linux and MacOS pip must be installed manually. 
 #### Install pip on Linux
