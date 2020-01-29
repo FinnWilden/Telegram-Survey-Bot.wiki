@@ -11,7 +11,7 @@ We recommend the use of a Linux distribution as operating system, like [Ubuntu S
 ### Python
 
 To run the bot a python 3 installation is requiered. Many Linux distributions already have python 3 preinstalled. To install python 3 on a Ubuntu Server distribution you can follow the following steps:
--   Open a terminal windows (only if you are using a graphical user interface)
+-   Open a terminal window (only if you are using a graphical user interface)
 -   Install the Ubuntu software properties by entering  
     ```sudo apt update```  
     and  
@@ -29,7 +29,7 @@ Python 3 installation packages for Windows or MacOs can be downloaded on the [of
 
 ### Package-management-system
 
-For the next step the package-management-system of python, called pip is required. On Windows pip will be installed with the installer. On Linux and MacOS pip must be installed manually. 
+For the next step the package-management-system of python, called pip, is required. On Windows pip will be installed with the Python 3 installer. On Linux and MacOS pip must be installed manually. 
 #### Install pip on Linux
 On Linux (Ubuntu Server) enter the following commands in the terminal:  
 ```sudo apt update```  
