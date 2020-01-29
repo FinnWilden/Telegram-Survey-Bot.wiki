@@ -10,3 +10,5 @@ survey - send me a daily survey
 ```
 
 > You can replace the text on the right side with a discription of your choice
+
+Next page: [Configure the survey bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-the-survey-bot)
