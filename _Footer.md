@@ -1,1 +1,0 @@
-Next page: [Python module installation](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Python-module-installation)
