@@ -31,12 +31,15 @@ Python 3 installation packages for Windows or MacOs can be downloaded on the [of
 
 For the next step the package-management-system of python, called pip is required. On Windows pip will be installed with the installer. On Linux and MacOS pip must be installed manually. 
 #### Install pip on Linux
-On Linux (Ubuntu Server) enter the following command in the terminal:
--  ```sudo apt update``` and
--  ```sudo apt install python3-pip```
+On Linux (Ubuntu Server) enter the following commands in the terminal:  
+```sudo apt update```  
+```sudo apt install python3-pip```
 #### Install pip on MacOS
-On MacOS enter the following two commands in a terminal window.
--  ```curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py``` and
--  ```python3 get-pip.py```
+On MacOS enter the following two commands in a terminal window:  
+```curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py```  
+```python3 get-pip.py```
+
+#### Bot script
+The last requirement is our bot script itself. You can download it here.
 
 Next page: [Python module installation](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Python-module-installation)

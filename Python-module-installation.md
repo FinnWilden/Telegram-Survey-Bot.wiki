@@ -4,7 +4,15 @@ In the implementation of the bot script two libraries are used. First is the [Ad
 
 ## Installation
 
-The two mentioned libraries can be installed with the package-management-system called pip (see [[Software| Requirements#Package-management-system]]).  
+The two mentioned libraries can be installed with the package-management-system called pip (see [[Software| Requirements#Package-management-system]]). To install you can enter the two following commands:
+
+```pip3 install python-telegram-bot```  
+```apscheduler```
+
+Or you navigate to the "Install" folder of the bot script in yout terminal and enter:  
+```pip3 install -r requirements.txt```
+
+Next page: [Configure a Telegram bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-a-Telegram-bot)
 
 
 
