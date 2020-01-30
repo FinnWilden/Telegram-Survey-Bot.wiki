@@ -2,6 +2,15 @@
 To configure the survey bot the ```config.json```, which is located in the config folder, must be edited. Therefore you can use a text editor of your choice, for example [notepad++](https://notepad-plus-plus.org/) or the built in Editor on Windows, TextEdit on MacOS or gEdit on Linux. If you are using a linux server distribution you can open the config file in the nano text editor. Navigate to the config folder and open the json file with the command:  
 ```nano config.json```  
 
+The config file is written in the [JavaScript Object Notation (JSON)](https://www.json.org/json-en.html). All used datatypes are listed here:
+
+| Name    | Allowed values                                |
+|---------|-----------------------------------------------|
+| String  | ```"your value in quotes"```                  |
+| Integer | Numerical values like ```1``` or ```42```     |
+| Boolean | ```true``` or ```false```                     |
+| List    | Elements inside ```[]``` like ```[1,2,3,4]``` |
+
 ## General fields
 ```jsonc
 {
@@ -11,29 +20,31 @@ To configure the survey bot the ```config.json```, which is located in the confi
     // rest of the file...
 }
 ```
-The are three general fields. At the ```api_token``` fields you must insert the bot api token, which you will get from the BotFather. The script use this token to comunicate to your bots account.  
+The are three general fields. At the ```api_token``` fields you must insert the bot api token as ```String```, which you will get from the BotFather. The script use this token to comunicate to your bots account.  
 
-With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat. 
+With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat.
 
 The last field ```participantsEnterCondition``` defines if the participants enter their condition or if the bot chooses the condition randomly for them.
+
+Both last fields are ```Boolean``` values.
 
 ## Set survey dates and times
 ```jsonc
 {
     // rest of the file...
-    "subscription_start_date": "2020-01-27 00:00",
-    "subscription_deadline": "2020-01-30 00:00",
+    "subscription_start_date": "2020-01-19 00:00",
+    "subscription_deadline": "2020-01-22 00:00",
     // rest of the file...
 }
 ```
+With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command. 
 
 ```jsonc
 {
     // rest of the file...
-    "daily_dates": ["2020-01-23", "2020-01-24", "2020-01-25"],
+    "daily_dates": ["2020-01-23", "2020-01-24"],
     "daily_times": [
-        ["12:18", "12:20", "10:52", "10:42", "16:45"],
-        ["10:00", "12:00"],
+        ["10:00", "12:00", "13:15"],
         ["10:00"]
     ],
     "end_dates": ["2020-01-26", "2020-01-27"],
@@ -44,6 +55,13 @@ The last field ```participantsEnterCondition``` defines if the participants ente
     // rest of the file...
 }
 ```
+With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a datelist one list of times must be entered. In the code example below a daily surveys will be sent to the paticipants at the date ```2020-01-23``` at the following times:
+- 10:00
+- 12:00
+- 13:15
+
+and at the date ```2020-01-24``` at the time:
+- 10:00
 
 ```jsonc
 {
