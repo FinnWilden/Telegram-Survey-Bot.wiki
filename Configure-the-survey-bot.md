@@ -55,7 +55,7 @@ With the two fields ```subscription_start_date``` and ```subscription_deadline``
     // rest of the file...
 }
 ```
-With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a datelist one list of times must be entered. In the code example below a daily surveys will be sent to the paticipants at the date ```2020-01-23``` at the following times:
+With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a datelist one list of times must be entered. In the code example above daily surveys will be sent to the paticipants at the date ```2020-01-23``` at the following times:
 - 10:00
 - 12:00
 - 13:15
@@ -171,8 +171,8 @@ and at the date ```2020-01-24``` at the time:
         "subscribe_early": "Sorry, the survey has not started yet.",
         "subscribe_late": "Sorry, the survey has already started.",
         "subscribe_already": "Sorry, you are already subscribed.",
-        "subscribe_wakeup_time": "Please tell me your wakeup time in the format",
-        "subscribe_condition": "Please enter your condition number",
+        "subscribe_wakeup_time": "Please tell me your wakeup time.",
+        "subscribe_condition": "Please enter your condition number.",
         "unsubscribe": "You will get no longer reminder for actual surveys.",
         "daily_reminder": "Hi there, it is time for a daily survey.",
         "end_reminder": "Hi, it is time for the end survey.",
