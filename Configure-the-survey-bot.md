@@ -15,7 +15,7 @@ The are three general fields. At the ```api_token``` fields you must insert the 
 
 With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat. 
 
-The last field ```participantsEnterCondition``` 
+The last field ```participantsEnterCondition``` defines if the participants enter their condition or if the bot chooses the condition randomly for them.
 
 ## Set survey dates and times
 
