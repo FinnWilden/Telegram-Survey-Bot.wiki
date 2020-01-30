@@ -8,7 +8,7 @@ To configure the survey bot the ```config.json```, which is located in the confi
     "api_token": "<your bot api token>",
     "surveyCommandEnabled": true,
     "participantsEnterCondition": false,
-    [...]
+    // rest of the file...
 }
 ```
 The are three general fields. At the ```api_token``` fields you must insert the bot api token, which you will get from the BotFather. The script use this token to comunicate to your bots account.  
