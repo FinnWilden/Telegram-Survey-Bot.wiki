@@ -125,16 +125,16 @@ The last field ```participantsEnterCondition``` defines if the participants ente
     // rest of the file...
     "urls": {
         "start_url": [
-            "https://www.yoursurveysite.de/start_cond1/",
-            "https://www.yoursurveysite.de/start_cond2/"
+            "https://www.surveysite.com/start_cond1/",
+            "https://www.surveysite.com/start_cond2/"
         ],
         "daily_url": [
-            "https://www.yoursurveysite.de/daily_cond1/",
-            "https://www.yoursurveysite.de/daily_cond2/"
+            "https://www.surveysite.com/daily_cond1/",
+            "https://www.surveysite.com/daily_cond2/"
         ],
         "end_url": [
-            ["https://www.yoursurveysite.de/end_cond1_link1/", "https://www.yoursurveysite.de/end_cond1_link2/"],
-            ["https://www.yoursurveysite.de/end_cond2_link1/", "https://www.yoursurveysite.de/end_cond2_link2/"]
+            ["https://www.surveysite.com/end_cond1_link1/", "https://www.surveysite.com/end_cond1_link2/"],
+            ["https://www.surveysite.com/end_cond2_link1/", "https://www.surveysite.com/end_cond2_link2/"]
         ],
         "end_url_distribution": "RANDOM"
     },
