@@ -3,7 +3,7 @@ To configure the survey bot the ```config.json```, which is located in the confi
 ```nano config.json```  
 
 ## General fields
-```json
+```jsonc
 {
     "api_token": "<your bot api token>",
     "surveyCommandEnabled": true,
