@@ -1,8 +1,12 @@
 ## Getting started
 1. [Requirements](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Requirements)
+    -   [[Hardware| Requirements#Hardware]]
+    -   [[Software| Requirements#Software]]
 2. [Python module installation](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Python-module-installation)
-3. [Configure a telegram bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-a-Telegram-bot)
-4. [Configure the survey bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-the-survey-bot)  
+    -   [[Python modules| Python-module-installation#Used python modules]]
+    -   [[Installation| Python-module-installation#Installation]]
+4. [Configure a telegram bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-a-Telegram-bot)
+5. [Configure the survey bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-the-survey-bot)  
     -   [[Config file| Configure-the-survey-bot#The config file]]
     -   [[General fields| Configure-the-survey-bot#General fields]]
     -   [[Dates and times| Configure-the-survey-bot#Set survey dates and times]]
