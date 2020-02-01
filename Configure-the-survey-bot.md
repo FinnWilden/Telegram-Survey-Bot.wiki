@@ -160,7 +160,7 @@ You can randomize the survey times with the two fields ```daily_RandomTimeShiftM
 }
 ```
 
-[[images/endsurveyreminder.png]]
+[[images/endsurveyreminder.PNG]]
 
 
 ## Survey urls
