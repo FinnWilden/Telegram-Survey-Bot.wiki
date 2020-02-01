@@ -20,11 +20,11 @@ The config file is written in the [JavaScript Object Notation (JSON)](https://ww
     // rest of the file...
 }
 ```
-The are three general fields. At the ```api_token``` fields you must insert the bot api token as ```String```, which you will get from the BotFather. The script use this token to comunicate to your bots account.  
+The are three general fields. At the ```api_token``` fields you must insert the bot api token as ```String```, which you will get from the BotFather. The script use this token to communicate to your bots account.  
 
 With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat.
 
-The last field ```participantsEnterCondition``` defines if the participants enter their condition or if the bot chooses the condition randomly for them.
+The last field ```participantsEnterCondition``` defines if the participants enter their condition or if the bot chooses the condition randomly for them. If set to ```true``` the bot will ask each participant at the subscribe progress after his condition.
 
 Both last fields are ```Boolean``` values.
 
@@ -37,7 +37,9 @@ Both last fields are ```Boolean``` values.
     // rest of the file...
 }
 ```
-With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command. 
+With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command.
+
+> **NOTE:** These timestamps must be entered in the format: ```YYYY-mm-dd HH:MM```
 
 ```jsonc
 {
@@ -55,13 +57,17 @@ With the two fields ```subscription_start_date``` and ```subscription_deadline``
     // rest of the file...
 }
 ```
-With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a datelist one list of times must be entered. In the code example above daily surveys will be sent to the paticipants at the date ```2020-01-23``` at the following times:
+With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a date list one list of times must be entered. In the code example above daily surveys will be sent to the participants at the date ```2020-01-23``` at the following times:
 - 10:00
 - 12:00
 - 13:15
 
 and at the date ```2020-01-24``` at the time:
 - 10:00
+
+> **NOTE:** Dates must be entered in the format: ```YYYY-mm-dd```.  
+> **NOTE:** Times must be entered in the format: ```HH:MM```.  
+> **NOTE:** If you add a new date to a date list you also have to add a new time list to the associated times field!
 
 ```jsonc
 {
@@ -74,6 +80,14 @@ and at the date ```2020-01-24``` at the time:
     // rest of the file...
 }
 ```
+The day calculation feature can be used to calculate the survey days, depending on the subscribe date of the participant. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey the script will calculate the dates with the two fields ```daily_SurveyDays``` and ```end_SurveyDays```. The integer values in the list are delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, he will get daily surveys at the following dates:
+- ```2020-01-02```
+- ```2020-01-03```
+- ```2020-01-06```
+
+and end surveys at the following dates:
+- ```2020-01-07```
+- ```2020-01-10```
 
 ```jsonc
 {
@@ -90,8 +104,9 @@ and at the date ```2020-01-24``` at the time:
     // rest of the file...
 }
 ```
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant at the subscribe progress after his wake up time.
 
-
+> **NOTE:** You are free to combine day and time calculation.
 
 ## Link deletion
 ```jsonc
@@ -102,8 +117,8 @@ and at the date ```2020-01-24``` at the time:
         "start_DeleteLinkTimer": false,
         "start_DeleteDelayMinutes": 240,
         "daily_DeleteLinkAtNewLink": true,
-        "daily_DeleteLinkTimer": true,
-        "daily_DeleteDelayMinutes": 1,
+        "daily_DeleteLinkTimer": false,
+        "daily_DeleteDelayMinutes": 10,
         "end_DeleteLinkAtNewLink": false,
         "end_DeleteLinkTimer": true,
         "end_DeleteDelayMinutes": 30
