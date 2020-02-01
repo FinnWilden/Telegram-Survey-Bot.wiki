@@ -130,8 +130,9 @@ The link deletion settings allows you to configure how long the survey links are
 
 The start links that were sent upon subscription can be deleted either at the subscription deadline (defined by the ```subscription_deadline``` field in [[Dates and times| Configure-the-survey-bot#Set survey dates and times]]) or after a certain number of minutes by setting ```start_DeleteLinkTimer``` to ```true``` and setting the delay minutes at ```start_DeleteDelayMinutes```.
 
+The daily and end links can be deleted either when the next daily resp. end link is sent to the participant by setting ```..._DeleteLinkAtNewLink``` to ```true``` or after a certain number of minutes by setting ```..._DeleteLinkTimer``` to ```true``` and setting the delay minutes at ```..._DeleteDelayMinutes```.
 
-
+> **NOTE:** If both ```..._DeleteLinkTimer``` and ```..._DeleteLinkAtNewLink``` are set to ```true```, the first event occurring will be executed. For example, if the ```daily_DeleteDelayMinutes``` is set to ```240``` but the next daily link will be sent 120 minutes, the link will be deleted when the new link is sent after 120 minutes.
 
 ## Randomize survey times
 ```jsonc
@@ -144,6 +145,9 @@ The start links that were sent upon subscription can be deleted either at the su
     // rest of the file...
 }
 ```
+You can randomize the survey times with the two fields ```daily_RandomTimeShiftMinutes``` and ```end_RandomTimeShiftMinutes```. Only positive integer values are allowed here. If, for example, the ```daily_RandomTimeShiftMinutes``` is set to ```10``` and the daily survey time is ```10:00```, the daily survey will send randomly in the time interval between ```9:50``` and ```10:10```.
+
+> **NOTE:** The time randomization will work with and without time calculation.
 
 
 ## End survey reminder
@@ -155,6 +159,8 @@ The start links that were sent upon subscription can be deleted either at the su
     // rest of the file...
 }
 ```
+
+[[images/endsurveyreminder.png]]
 
 
 ## Survey urls
@@ -208,3 +214,4 @@ The start links that were sent upon subscription can be deleted either at the su
     }
 }
 ```
+You can edit all text, which were sent from to survey bot to the participant. 
