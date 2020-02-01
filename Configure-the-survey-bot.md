@@ -126,6 +126,11 @@ The time calculation feature can be used to calculate the survey times, dependin
     // rest of the file...
 }
 ```
+The link deletion settings allows you to configure how long the survey links are visible in the chat.  
+
+The start links that were sent upon subscription can be deleted either at the subscription deadline (defined by the ```subscription_deadline``` field in [[Dates and times| Configure-the-survey-bot#Set survey dates and times]]) or after a certain number of minutes by setting ```start_DeleteLinkTimer``` to ```true``` and setting the delay minutes at ```start_DeleteDelayMinutes```.
+
+
 
 
 ## Randomize survey times
