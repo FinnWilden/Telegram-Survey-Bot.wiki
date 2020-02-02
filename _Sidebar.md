@@ -1,3 +1,5 @@
+## [[Home]| Home]
+
 ## Getting started
 1. [Requirements](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Requirements)
     -   [[Hardware| Requirements#Hardware]]
