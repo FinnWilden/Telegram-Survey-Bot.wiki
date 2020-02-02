@@ -1,4 +1,12 @@
-## [[Home| Home]]
+## [[Home | Home]]
+
+## [[Requirements | Requirements]]
+
+## Install instructions
+- Linux
+- MacOS
+- Windows
+- Source code
 
 ## Getting started
 1. [Requirements](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Requirements)

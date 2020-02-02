@@ -39,7 +39,4 @@ On MacOS enter the following two commands in a terminal window:
 ```curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py```  
 ```python3 get-pip.py```
 
-#### Bot script
-The last requirement is our bot script itself. You can download it here.
-
 Next page: [Python module installation](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Python-module-installation)
