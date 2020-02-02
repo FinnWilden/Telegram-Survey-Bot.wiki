@@ -9,7 +9,7 @@ The two mentioned libraries can be installed with the package-management-system 
 ```pip3 install python-telegram-bot```  
 ```pip3 install apscheduler```
 
-Or you navigate to the "Install" folder of the bot script in yout terminal and enter:  
+Or you navigate to the "Install" folder of the bot script in your terminal and enter:  
 ```pip3 install -r requirements.txt```
 
 Next page: [Configure a Telegram bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-a-Telegram-bot)

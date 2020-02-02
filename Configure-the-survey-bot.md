@@ -11,6 +11,8 @@ The config file is written in the [JavaScript Object Notation (JSON)](https://ww
 | Boolean | ```true``` or ```false```                     |
 | List    | Elements inside ```[]``` like ```[1,2,3,4]``` |
 
+> **NOTE:** You can easily extend list by adding a new ```,``` and the new value.
+
 ## General fields
 ```jsonc
 {
@@ -185,6 +187,17 @@ With the end survey reminder you can remind your participants to participate the
     // rest of the file...
 }
 ```
+In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). Furthermore you can enter multiple end links per condition. These can be distributed with the five following strategies:
+
+- **NONE:** Only the first link in each list will be picked. In the code example above only the links with the ending ```_link1``` will be used.
+- **DAY:** For each day, where a end survey will be sent, a other link will be used. So in every end url list must be the same count of links like the number of end survey days in ```end_dates``` or ```end_SurveyDays```.
+- **TIME:** For each time, where a end survey will be sent, a other link will be used. So in every end url list must be the same count of links like the number of end survey times in ```end_times``` or ```end_SurveysPerDay```.
+- **MIXED:** For each day and time, where a end survey will be sent, a other link will be used. So if you have set up two dates and two times for the end surveys you will need four links, one for every combination.
+- **RANDOM:** The links will be picked randomly.
+
+The distribution strategy must be set at the ```end_url_distribution``` field.
+
+> **NOTE:** Each url field (start, daily and end) must contain the same count of conditions.
 
 
 ## Texts
@@ -214,4 +227,4 @@ With the end survey reminder you can remind your participants to participate the
     }
 }
 ```
-You can edit all text, which were sent from to survey bot to the participant. 
+You can edit all text, which were sent from to survey bot to the participant. Furthermore you can enable or disable the help command for the participants.
