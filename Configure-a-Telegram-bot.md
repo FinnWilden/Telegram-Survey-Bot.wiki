@@ -11,4 +11,8 @@ survey - send me a daily survey
 
 > You can replace the text on the right side with a discription of your choice
 
-Next page: [Configure the survey bot](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-the-survey-bot)
+Next step:
+- [Linux](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Linux)
+- [MacOS](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-MacOS)
+- [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-Windows)
+- [SOurce Code](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-Source-Code)
