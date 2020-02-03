@@ -1,3 +1,6 @@
+## Download
+Download the latest [Source code zip file](https://github.com/Raze97/Telegram-Survey-Bot/releases/) and unzip it to a folder location of your choice.
+
 ## The config file
 To configure the survey bot the ```config.json```, which is located in the config folder, must be edited. Therefore you can use a text editor of your choice, for example [notepad++](https://notepad-plus-plus.org/) or the built in Editor on Windows, TextEdit on MacOS or gEdit on Linux. If you are using a linux server distribution you can open the config file in the nano text editor. Navigate to the config folder and open the json file with the command:  
 ```nano config.json```  
@@ -228,3 +231,13 @@ The distribution strategy must be set at the ```end_url_distribution``` field.
 }
 ```
 You can edit all text, which were sent from to survey bot to the participant. Furthermore you can enable or disable the help command for the participants.
+
+## Run the survey bot
+After the configuration, open a terminal window an navigate to your unzipped folder, where the ```config``` and ```db``` folders are located.  
+On MacOS and Linux you can run the source code with the command:  
+```python3 bot.py```
+
+On Windows the command is:
+```py bot.py```
+
+The bot can be terminated with the key combination ```ctrl+c```.
