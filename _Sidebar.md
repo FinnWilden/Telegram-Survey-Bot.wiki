@@ -5,7 +5,7 @@
 ## Install instructions
 - Linux
 - MacOS
-- Windows
+- [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Windows)
   - [[Download|Instruction Windows#Download]]
   - [[Configuration|Instruction Windows#The config file]]
   - [[Run|Instruction Windows#Run the survey bot]]
