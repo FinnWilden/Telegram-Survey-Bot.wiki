@@ -1,11 +1,14 @@
 ## [[Home | Home]]
-
-## [[Requirements | Requirements]]
+- [[Requirements | Home#Requirements]]
+- [[Requirements | Home#Install instructions]]
 
 ## Install instructions
 - Linux
 - MacOS
 - Windows
+  - [[Download|Instuction Windows#Download]]
+  - [[Configuration|Instuction Windows#The config file]]
+  - [[Run|Instuction Windows#Run the survey bot]]
 - Source code
 
 ## Getting started
