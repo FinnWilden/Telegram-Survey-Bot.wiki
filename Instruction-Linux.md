@@ -233,6 +233,12 @@ The distribution strategy must be set at the ```end_url_distribution``` field.
 You can edit all text, which were sent from to survey bot to the participant. Furthermore you can enable or disable the help command for the participants.
 
 ## Run the survey bot
-After the configuration, open a terminal window an navigate to your unzipped folder, where the ```config``` and ```db``` folders are located. Run the bot with the command:  ```./Survey-Bot``` 
+After the configuration, open a terminal window an navigate to your unzipped folder, where the ```config``` and ```db``` folders are located. 
+
+Make the ```Survey-Bot``` file executable with the command:  
+```sudo chmod +x Survey-Bot```
+
+Run the bot with the command:  
+```./Survey-Bot``` 
 
 The bot can be terminated with the key combination ```ctrl+c```.
