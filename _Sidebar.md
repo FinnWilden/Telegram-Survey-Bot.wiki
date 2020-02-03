@@ -10,9 +10,9 @@
   - [[Configuration|Instruction Linux#The config file]]
   - [[Run|Instruction Linux#Run the survey bot]]
 - [MacOS](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-MacOS)
-  - [[Download|Instruction Windows#Download]]
-  - [[Configuration|Instruction Windows#The config file]]
-  - [[Run|Instruction Windows#Run the survey bot]]
+  - [[Download|Instruction MacOS#Download]]
+  - [[Configuration|Instruction MacOS#The config file]]
+  - [[Run|Instruction MacOS#Run the survey bot]]
 - [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Windows)
   - [[Download|Instruction Windows#Download]]
   - [[Configuration|Instruction Windows#The config file]]
