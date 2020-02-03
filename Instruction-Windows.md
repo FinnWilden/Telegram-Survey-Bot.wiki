@@ -232,6 +232,6 @@ The distribution strategy must be set at the ```end_url_distribution``` field.
 You can edit all text, which were sent from to survey bot to the participant. Furthermore you can enable or disable the help command for the participants.
 
 ## Run the survey bot
-After the configuration you can simply run the ```Survey Bot.exe``` file.
+After the configuration you can simply run the ```Survey Bot.exe``` file with a double click.
 
 The bot can be terminated with the key combination ```ctrl+c```.

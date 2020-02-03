@@ -1,10 +1,18 @@
 ## [[Home | Home]]
 - [[Requirements | Home#Requirements]]
-- [[Requirements | Home#Install instructions]]
+- [[Installation| Home#Install instructions]]
+
+## [[Configure a Telegram bot| Configure a Telegram bot]]
 
 ## Install instructions
-- Linux
-- MacOS
+- [Linux](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Linux)
+  - [[Download|Instruction Linux#Download]]
+  - [[Configuration|Instruction Linux#The config file]]
+  - [[Run|Instruction Linux#Run the survey bot]]
+- [MacOS](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-MacOS)
+  - [[Download|Instruction Windows#Download]]
+  - [[Configuration|Instruction Windows#The config file]]
+  - [[Run|Instruction Windows#Run the survey bot]]
 - [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Windows)
   - [[Download|Instruction Windows#Download]]
   - [[Configuration|Instruction Windows#The config file]]
