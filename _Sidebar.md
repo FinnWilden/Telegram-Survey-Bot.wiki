@@ -6,9 +6,9 @@
 - Linux
 - MacOS
 - Windows
-  - [[Download|Instuction Windows#Download]]
-  - [[Configuration|Instuction Windows#The config file]]
-  - [[Run|Instuction Windows#Run the survey bot]]
+  - [[Download|Instruction Windows#Download]]
+  - [[Configuration|Instruction Windows#The config file]]
+  - [[Run|Instruction Windows#Run the survey bot]]
 - Source code
 
 ## Getting started
