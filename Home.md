@@ -1,7 +1,6 @@
 Welcome to the Telegram-Survey-Bot wiki!
 
 Here you can find instructions how to set up the survey bot.  
-First of all you must download the bot script, you can find it in the [release section](https://github.com/Raze97/Telegram-Survey-Bot/releases).
 
 ## Requirements
 
