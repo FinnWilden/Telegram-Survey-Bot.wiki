@@ -42,7 +42,7 @@ Both last fields are ```Boolean``` values.
     // rest of the file...
 }
 ```
-With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command.
+With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command. After subscription, participants receive the link to the start survey.
 
 > **NOTE:** These timestamps must be entered in the format: ```YYYY-mm-dd HH:MM```
 
