@@ -25,7 +25,7 @@ The config file is written in the [JavaScript Object Notation (JSON)](https://ww
     // rest of the file...
 }
 ```
-There are three general fields. At the ```api_token``` field you must insert the bot api token as ```String```, which you will get from the BotFather. The script uses this token to communicate with your bot account.  
+There are three general fields. At the ```api_token``` field you must insert the bot api token as ```String```, which you will get from the BotFather. The script uses this token to communicate with your Telegram bot account.  
 
 With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat.
 
