@@ -1,4 +1,4 @@
-A Telegram Bot can be created and configured with the [BotFather](https://core.telegram.org/bots#6-botfather).
+A Telegram bot account can be created and configured with the [BotFather](https://core.telegram.org/bots#6-botfather).
 You can start a conversation with the BotFather by adding the ```@botfather``` account in Telegram. 
 After the creation of your bot with the ```/newbot``` command, please set up the following commands with ```/setcommands```:
 
