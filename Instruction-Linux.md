@@ -150,7 +150,7 @@ The daily and end links can be deleted either when the next daily resp. end link
     // rest of the file...
 }
 ```
-You can randomize the survey times with the two fields ```daily_RandomTimeShiftMinutes``` and ```end_RandomTimeShiftMinutes```. Only positive integer values are allowed here. If, for example, the ```daily_RandomTimeShiftMinutes``` is set to ```10``` and the daily survey time is ```10:00```, the daily survey will send randomly in the time interval between ```9:50``` and ```10:10```.
+You can randomize the survey times of the daily surveys with the two fields ```daily_RandomTimeShiftMinutes``` and ```end_RandomTimeShiftMinutes```. Only positive integer values are allowed here. If, for example, the ```daily_RandomTimeShiftMinutes``` is set to ```10``` and the daily survey time is ```10:00```, the daily survey will send randomly in the time interval between ```9:50``` and ```10:10```.
 
 > **NOTE:** The time randomization will work with and without time calculation.
 
