@@ -2,7 +2,7 @@
 - [[Requirements | Home#Requirements]]
 - [[Installation| Home#Install instructions]]
 
-## [[Configure a Telegram bot| Configure a Telegram bot]]
+## [[Create a Telegram bot| Create a Telegram bot]]
 
 ## Install instructions
 - [Linux](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Linux)
