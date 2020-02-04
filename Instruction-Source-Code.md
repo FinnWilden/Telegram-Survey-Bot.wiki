@@ -25,7 +25,7 @@ The config file is written in the [JavaScript Object Notation (JSON)](https://ww
     // rest of the file...
 }
 ```
-The are three general fields. At the ```api_token``` fields you must insert the bot api token as ```String```, which you will get from the BotFather. The script use this token to communicate to your bots account.  
+The are three general fields. At the ```api_token``` field you must insert the bot api token as ```String```, which you will get from the BotFather. The script use this token to communicate to your bots account.  
 
 With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat.
 
@@ -85,7 +85,7 @@ and at the date ```2020-01-24``` at the time:
     // rest of the file...
 }
 ```
-The day calculation feature can be used to calculate the survey days, depending on the subscribe date of the participant. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey the script will calculate the dates with the two fields ```daily_SurveyDays``` and ```end_SurveyDays```. The integer values in the list are delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, he will get daily surveys at the following dates:
+The day calculation feature can be used to calculate the survey days, depending on the subscribe date of the participant. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey the script will calculate the dates with the two fields ```daily_SurveyDays``` and ```end_SurveyDays```. The integer values in the list are day delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, he will get daily surveys at the following dates:
 - ```2020-01-02```
 - ```2020-01-03```
 - ```2020-01-06```
