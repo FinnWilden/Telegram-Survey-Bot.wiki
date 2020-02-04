@@ -109,7 +109,7 @@ and end surveys at the following dates:
     // rest of the file...
 }
 ```
-The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant, at the subscribe progress, after his wake up time.
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress.
 
 > **NOTE:** You are free to combine day and time calculation.
 
