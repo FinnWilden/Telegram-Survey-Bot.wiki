@@ -9,10 +9,10 @@ help - send me help
 survey - send me a daily survey
 ```
 
-> You can replace the text on the right side with a discription of your choice
+> You can replace the text on the right side with a description of your choice
 
 Next step:
 - [Linux](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Linux)
-- [MacOS](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-MacOS)
-- [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-Windows)
-- [SOurce Code](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-Source-Code)
+- [MacOS](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-MacOS)
+- [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Windows)
+- [Source Code](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Source-Code)
