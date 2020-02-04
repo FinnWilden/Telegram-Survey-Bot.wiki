@@ -6,7 +6,7 @@ Here you can find instructions how to set up the survey bot.
 
 ### Hardware
 
-To use the bot a computer with a constant internet connection is required. Furthermore, the computer must run continously during the study. This computer don't have to be a highend model.
+To use the survey bot a computer with a constant internet connection is required. Furthermore, the computer must run continously during the study. This computer don't have to be a highend model.
 
 ### Operating system
 The computer can be operated with Windows, MacOS or Linux.
