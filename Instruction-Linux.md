@@ -164,7 +164,7 @@ You can randomize the survey times with the two fields ```daily_RandomTimeShiftM
     // rest of the file...
 }
 ```
-With the end survey reminder you can remind your participants to participate the end survey. After the delay hours the bot will ask them if they have already participated (see image below). If the participant is pressing "no" he will get a new link.  
+With the end survey reminder you can remind your participants to fill in the end survey. After the delay hours the bot will ask them if they have already participated (see image below). If the participant is pressing "no" he will get a new link.  
 [[images/endsurveyreminder.PNG]]
 
 
