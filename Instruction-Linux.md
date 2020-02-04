@@ -29,7 +29,7 @@ The are three general fields. At the ```api_token``` field you must insert the b
 
 With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat.
 
-The last field ```participantsEnterCondition``` defines if the participants enter their condition or if the bot chooses the condition randomly for them. If set to ```true``` the bot will ask each participant at the subscribe progress after his condition.
+The last field ```participantsEnterCondition``` defines if participants enter their condition themselves or if the bot chooses the condition randomly for them. If set to ```true``` the bot will ask each participant for her/his condition during the subscribe progress.
 
 Both last fields are ```Boolean``` values.
 
