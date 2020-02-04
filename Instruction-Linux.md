@@ -62,7 +62,7 @@ With the two fields ```subscription_start_date``` and ```subscription_deadline``
     // rest of the file...
 }
 ```
-With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a date list one list of times must be entered. In the code example above daily surveys will be sent to the participants at the date ```2020-01-23``` at the following times:
+With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in the date list one list of times must be specified. In the code example above daily surveys will be sent to the participants at the date ```2020-01-23``` at the following times:
 - 10:00
 - 12:00
 - 13:15
