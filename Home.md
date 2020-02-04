@@ -6,7 +6,7 @@ Here you can find instructions how to set up the survey bot.
 
 ### Hardware
 
-To use the bot a computer with a continuously internet connection is required. Furthermore the computer must run all the time during the survey. This computer don't have to be a highend model.
+To use the bot a computer with a constant internet connection is required. Furthermore, the computer must run continously during the study. This computer don't have to be a highend model.
 
 ### Operating system
 We recommend the use of a Linux distribution as operating system, like [Ubuntu Server](https://ubuntu.com/download/server). For instructions how to install Ubuntu Server visit [this tutorial](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server#0). If you are a newbie to linux and command line navigation, feel free to read [this tutorial](https://www.ubuntupit.com/the-50-best-linux-commands-to-run-in-the-terminal/).
