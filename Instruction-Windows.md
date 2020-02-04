@@ -2,7 +2,8 @@
 Download the latest [Windows zip file](https://github.com/Raze97/Telegram-Survey-Bot/releases/) and unzip it to a folder location of your choice.
 
 ## The config file
-To configure the survey bot the ```config.json```, which is located in the config folder, must be edited. Therefore you can use a text editor of your choice, for example [notepad++](https://notepad-plus-plus.org/) or the built in Editor on Windows.
+To configure the survey bot, please edit the ```config.json``` which is located in the config folder. To do so, you can use a text editor of your choice (e.g., [notepad++](https://notepad-plus-plus.org/) or the built in Editor on Windows). If you are using a Linux server distribution you can open the config file with the nano text editor. Navigate to the config folder and open the json file with the command:  
+```nano config.json```  
 
 The config file is written in the [JavaScript Object Notation (JSON)](https://www.json.org/json-en.html). All used datatypes are listed here:
 
@@ -24,11 +25,11 @@ The config file is written in the [JavaScript Object Notation (JSON)](https://ww
     // rest of the file...
 }
 ```
-The are three general fields. At the ```api_token``` field you must insert the bot api token as ```String```, which you will get from the BotFather. The script use this token to communicate to your bots account.  
+There are three general fields. At the ```api_token``` field you must insert the bot api token as ```String```, which you will get from the BotFather. The script uses this token to communicate with your Telegram bot account.  
 
-With the ```surveyCommandenabled``` field you can enable the survey command. If enabled every participant can request a daily survey link by entering the ```/survey``` command to the bot chat.
+With the ```surveyCommandenabled``` field you can enable the survey command. If enabled, participants can request a daily survey link themselves by entering the ```/survey``` command to the bot chat.
 
-The last field ```participantsEnterCondition``` defines if the participants enter their condition or if the bot chooses the condition randomly for them. If set to ```true``` the bot will ask each participant at the subscribe progress after his condition.
+The last field ```participantsEnterCondition``` defines whether participants can enter their condition themselves or whether the bot chooses the condition randomly for them. If set to ```true``` the bot will ask participants for their condition during the subscribe progress.
 
 Both last fields are ```Boolean``` values.
 
@@ -41,7 +42,7 @@ Both last fields are ```Boolean``` values.
     // rest of the file...
 }
 ```
-With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command.
+With the two fields ```subscription_start_date``` and ```subscription_deadline``` the registration period can be specified. During this period participants can subscribe to the bot with the ```/subscribe``` command. After subscription, participants receive the link to the start survey.
 
 > **NOTE:** These timestamps must be entered in the format: ```YYYY-mm-dd HH:MM```
 
@@ -61,7 +62,7 @@ With the two fields ```subscription_start_date``` and ```subscription_deadline``
     // rest of the file...
 }
 ```
-With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in a date list one list of times must be entered. In the code example above daily surveys will be sent to the participants at the date ```2020-01-23``` at the following times:
+With ```daily_dates```, ```daily_times```, ```end_dates``` and ```end_times``` fix dates and times for the daily- and end surveys can be set for all participants. For every date in the date list, one list of times must be specified. In the code example above, daily surveys will be sent to the participants at the date ```2020-01-23``` at the following times:
 - 10:00
 - 12:00
 - 13:15
@@ -84,7 +85,7 @@ and at the date ```2020-01-24``` at the time:
     // rest of the file...
 }
 ```
-The day calculation feature can be used to calculate the survey days, depending on the subscribe date of the participant. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey the script will calculate the dates with the two fields ```daily_SurveyDays``` and ```end_SurveyDays```. The integer values in the list are day delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, he will get daily surveys at the following dates:
+The day calculation feature can be used to calculate the survey days for each participant individually depending on the subscription date. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey, the script will calculate her/his individual dates for a daily survey based on the two fields ```daily_SurveyDays``` and ```end_SurveyDays```, i.e., the integer values in the list are day delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, she/he will get daily surveys at the following dates:
 - ```2020-01-02```
 - ```2020-01-03```
 - ```2020-01-06```
@@ -108,7 +109,7 @@ and end surveys at the following dates:
     // rest of the file...
 }
 ```
-The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant at the subscribe progress after his wake up time.
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress.
 
 > **NOTE:** You are free to combine day and time calculation.
 
@@ -163,7 +164,7 @@ You can randomize the survey times with the two fields ```daily_RandomTimeShiftM
     // rest of the file...
 }
 ```
-With the end survey reminder you can remind your participants to participate the end survey. After the delay hours the bot will ask them if they have already participated (see image below). If the participant is pressing "no" he will get a new link.  
+With the end survey reminder you can remind your participants to fill in the end survey. You can specify the delay of this reminder under```endSurveyReminderDelayHours```. At the end of this time, the bot will ask participants if they have already participated (see image below). If a participant is pressing "no" she/he will get a new link.  
 [[images/endsurveyreminder.PNG]]
 
 
@@ -189,12 +190,13 @@ With the end survey reminder you can remind your participants to participate the
     // rest of the file...
 }
 ```
-In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). Furthermore you can enter multiple end links per condition. These can be distributed with the five following strategies:
+In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). 
+Please note, you can enter multiple end links per condition. These can be distributed with the five following strategies:
 
 - **NONE:** Only the first link in each list will be picked. In the code example above only the links with the ending ```_link1``` will be used.
-- **DAY:** For each day, where a end survey will be sent, a other link will be used. So in every end url list must be the same count of links like the number of end survey days in ```end_dates``` or ```end_SurveyDays```.
-- **TIME:** For each time, where a end survey will be sent, a other link will be used. So in every end url list must be the same count of links like the number of end survey times in ```end_times``` or ```end_SurveysPerDay```.
-- **MIXED:** For each day and time, where a end survey will be sent, a other link will be used. So if you have set up two dates and two times for the end surveys you will need four links, one for every combination.
+- **DAY:** For each day, for which an end survey is sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey days (as fedined in ```end_dates``` or ```end_SurveyDays```).
+- **TIME:** For each time, for which an end survey will be sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey times (as defined in ```end_times``` or ```end_SurveysPerDay```).
+- **MIXED:** For each day and time, for which an end survey will be sent, a separate link will be used. So if you have set up two dates and two times for the end surveys you will need four links, one for every combination.
 - **RANDOM:** The links will be picked randomly.
 
 The distribution strategy must be set at the ```end_url_distribution``` field.
