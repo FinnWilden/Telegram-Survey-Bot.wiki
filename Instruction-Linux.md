@@ -190,7 +190,8 @@ With the end survey reminder you can remind your participants to fill in the end
     // rest of the file...
 }
 ```
-In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). Furthermore you can enter multiple end links per condition. These can be distributed with the five following strategies:
+In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). 
+Please note, you can enter multiple end links per condition. These can be distributed with the five following strategies:
 
 - **NONE:** Only the first link in each list will be picked. In the code example above only the links with the ending ```_link1``` will be used.
 - **DAY:** For each day, where a end survey will be sent, a other link will be used. So in every end url list must be the same count of links like the number of end survey days in ```end_dates``` or ```end_SurveyDays```.
