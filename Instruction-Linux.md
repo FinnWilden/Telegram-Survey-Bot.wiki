@@ -2,7 +2,7 @@
 Download the latest [Linux zip file](https://github.com/Raze97/Telegram-Survey-Bot/releases/) and unzip it to a folder location of your choice.
 
 ## The config file
-To configure the survey bot the ```config.json```, which is located in the config folder, must be edited. Therefore you can use a text editor of your choice, the built in text editor  on Linux. If you are using a linux server distribution you can open the config file in the nano text editor. Navigate to the config folder and open the json file with the command:  
+To configure the survey bot the ```config.json```, which is located in the config folder, must be edited. Therefore you can use a text editor of your choice, like the built in Editor on Linux. If you are using a linux server distribution you can open the config file with the nano text editor. Navigate to the config folder and open the json file with the command:  
 ```nano config.json```  
 
 The config file is written in the [JavaScript Object Notation (JSON)](https://www.json.org/json-en.html). All used datatypes are listed here:
@@ -109,7 +109,7 @@ and end surveys at the following dates:
     // rest of the file...
 }
 ```
-The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant at the subscribe progress after his wake up time.
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant, at the subscribe progress, after his wake up time.
 
 > **NOTE:** You are free to combine day and time calculation.
 
