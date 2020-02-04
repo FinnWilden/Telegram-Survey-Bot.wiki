@@ -2,7 +2,7 @@
 Download the latest [Linux zip file](https://github.com/Raze97/Telegram-Survey-Bot/releases/) and unzip it to a folder location of your choice.
 
 ## The config file
-To configure the survey bot the ```config.json```, which is located in the config folder, must be edited. Therefore you can use a text editor of your choice, like the built in Editor on Linux. If you are using a linux server distribution you can open the config file with the nano text editor. Navigate to the config folder and open the json file with the command:  
+To configure the survey bot, please edit the ```config.json```. It is located in the config folder. To do so, you can use a text editor of your choice, like the built in Editor on Linux. If you are using a linux server distribution you can open the config file with the nano text editor. Navigate to the config folder and open the json file with the command:  
 ```nano config.json```  
 
 The config file is written in the [JavaScript Object Notation (JSON)](https://www.json.org/json-en.html). All used datatypes are listed here:
