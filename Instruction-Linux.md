@@ -85,7 +85,7 @@ and at the date ```2020-01-24``` at the time:
     // rest of the file...
 }
 ```
-The day calculation feature can be used to calculate the survey days for each participant individually depending on the subscribe date. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey the script will calculate the dates with the two fields ```daily_SurveyDays``` and ```end_SurveyDays```. The integer values in the list are day delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, she/he will get daily surveys at the following dates:
+The day calculation feature can be used to calculate the survey days for each participant individually depending on the subscription date. If ```useDayCalculation``` is set to ```true``` the fields ```daily_dates``` and ```end_dates``` will be ignored. When a participant subscribes to the survey, the script will calculate her/his individual dates for a daily survey based on the two fields ```daily_SurveyDays``` and ```end_SurveyDays```, i.e., the integer values in the list are day delays after the subscription date. If, for example, a participant subscribes at the ```2020-01-01``` to the survey with the code example above, she/he will get daily surveys at the following dates:
 - ```2020-01-02```
 - ```2020-01-03```
 - ```2020-01-06```
