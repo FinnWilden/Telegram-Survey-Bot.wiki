@@ -16,4 +16,4 @@ We recommend the use of a Linux distribution as operating system, like [Ubuntu S
 
 There are four versions of our survey bot you can download, a precompiled version for Windows, MacOS and Linux as well as the source code version. Please note, Python and the dependencies must be installed additionally, if the source code version is used.
 
-Before you start setting up the survey bot, please [create a telegram bot account](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Configure-a-Telegram-bot).
+Before you start setting up the survey bot, please [create a telegram bot account](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Create-a-Telegram-bot).
