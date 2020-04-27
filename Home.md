@@ -2,7 +2,7 @@ Welcome to the Telegram-Survey-Bot wiki!
 
 Here you can find instructions how to set up the survey bot.  
 
-Current issues: 
+**Current issues:** 
 Please note that the calculation of the survey times refers to the time zone of the server running the bot script. If participants and server are in different time zones, this can cause problems. We are in the process of fixing this problem.
 
 ## Requirements
