@@ -108,7 +108,7 @@ and end surveys at the following dates:
     // rest of the file...
 }
 ```
-The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress. Given the entires above and a participant indicates her/his wake up time is ```08:00```, she/he receive daily sureys at ```08:30```, ```10:30``` and ```12:30```. S/he receives an end survey at ```09:00``` and at ```11:00```.
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress. Given the entires above and a participant indicates her/his wake up time is ```08:00```, she/he receive daily sureys at ```08:30```, ```10:30``` and ```12:30```. She/he receives an end survey at ```09:00``` and at ```11:00```.
 
 > **NOTE:** If ```end_SurveysPerDay``` is set to ```1``` the entry in ```end_DelayMinutesBetweenSurveys``` will be ignored.
 
