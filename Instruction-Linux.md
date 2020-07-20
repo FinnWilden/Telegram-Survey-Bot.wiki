@@ -109,9 +109,11 @@ and end surveys at the following dates:
     // rest of the file...
 }
 ```
-The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress.
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress. Given the entires above and a participant indicates her/his wake up time is ```08:00```, she/he receive daily sureys at ```08:30```, ```10:30``` and ```12:30```. S/he receives an end survey at ```09:00``` and at ```11:00```.
 
-> **NOTE:** You are free to combine day and time calculation.
+> **NOTE:** If ```end_SurveysPerDay``` is set to ```1``` the entry in ```end_DelayMinutesBetweenSurveys``` will be ignored.
+
+> **NOTE:** You are free to combine day and time calculation. That is, you can calculate the survey times depending on the wake up time AND the survey days depending on the subscription date.
 
 ## Link deletion
 ```jsonc
@@ -164,7 +166,7 @@ You can randomize the survey times with the two fields ```daily_RandomTimeShiftM
     // rest of the file...
 }
 ```
-With the end survey reminder you can remind your participants to fill in the end survey. You can specify the delay of this reminder under```endSurveyReminderDelayHours```. At the end of this time, the bot will ask participants if they have already participated (see image below). If a participant is pressing "no" she/he will get a new link.  
+With the end survey reminder you can remind your participants to fill in the end survey. You can specify the delay of this reminder under ```endSurveyReminderDelayHours```. The delay of the end survey reminder refers to the specified or calculated time for the end survey(s). When this time interval has expired, the bot will ask participants if they have already participated (see image below). If a participant is pressing "no" she/he will get a new link.  
 [[images/endsurveyreminder.PNG]]
 
 
@@ -191,10 +193,11 @@ With the end survey reminder you can remind your participants to fill in the end
 }
 ```
 In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). 
+
 Please note, you can enter multiple end links per condition. These can be distributed with the five following strategies:
 
 - **NONE:** Only the first link in each list will be picked. In the code example above only the links with the ending ```_link1``` will be used.
-- **DAY:** For each day, for which an end survey is sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey days (as fedined in ```end_dates``` or ```end_SurveyDays```).
+- **DAY:** For each day, for which an end survey is sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey days (as defined in ```end_dates``` or ```end_SurveyDays```).
 - **TIME:** For each time, for which an end survey will be sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey times (as defined in ```end_times``` or ```end_SurveysPerDay```).
 - **MIXED:** For each day and time, for which an end survey will be sent, a separate link will be used. So if you have set up two dates and two times for the end surveys you will need four links, one for every combination.
 - **RANDOM:** The links will be picked randomly.
