@@ -1,3 +1,6 @@
+---
+title: Setup Python, Clone, Configure and Run
+---
 ## Python
 To run the source code version of the bot a python 3 installation is requiered. Many Linux distributions already have python 3 preinstalled. To install python 3 on a Ubuntu Server distribution you can follow the following steps:
 -   Open a terminal window (only if you are using a graphical user interface)

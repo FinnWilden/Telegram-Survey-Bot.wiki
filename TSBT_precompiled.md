@@ -1,3 +1,6 @@
+---
+title: Download, Configure and Run
+---
 There are four versions of our survey bot you can download, a precompiled version for Windows, MacOS and Linux as well as the source code version. If you want to use one of the precompiled versions you can follow the instructions of this page.
 If you want to work with the source code version klick [here](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/TSBT_SC) for instructions
 

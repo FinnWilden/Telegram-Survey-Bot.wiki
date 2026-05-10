@@ -1,3 +1,6 @@
+---
+title: Telegram-Survey-Bot Wiki
+---
 Welcome to the Telegram-Survey-Bot wiki!
 
 Here you can find instructions how to set up the survey bot.  
