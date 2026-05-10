@@ -1,6 +1,3 @@
----
-title: Telegram-Survey-Bot Wiki
----
 Welcome to the Telegram-Survey-Bot wiki!
 
 Here you can find instructions how to set up the survey bot.  
@@ -20,5 +17,5 @@ We recommend the use of a Linux distribution as operating system, like [Ubuntu S
 
 ## Install & setup instructions
 The installationa and setup breaks down to two steps:
-1. [Creation and Setup Telegram Bot](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Telegram_Bot)
+1. [Creation and Setup Telegram Bot](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Create and Configure Telegram Bot)
 2. [Installation, Setup and Run Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/MainTool)

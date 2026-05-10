@@ -1,6 +1,3 @@
----
-title: Create and Configure Telegram Bot
----
 ## Create Telegram Bot
 A Telegram bot account can be created and configured with the [BotFather](https://core.telegram.org/bots#6-botfather).
 For that start a new conversation on your telegram app (I recommend the desktop app for this) by adding
