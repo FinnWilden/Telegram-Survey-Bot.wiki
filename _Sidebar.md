@@ -4,12 +4,12 @@
 
 ## Install, Setup & Run
 - [[Create a Telegram bot|Create and Configure Telegram Bot]]
-- [Precompiled](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/TSBT_precompiled)
-  - [[Download|TSBT_precompiled#Download]]
-  - [[Configuration|TSBT_precompiled#The config file]]
-  - [[Run|TSBT_precompiled#Run the survey bot]]
-- [Source code](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/TSBT_SC)
-  - [[Setup Python|TSBT_SC#Python]]
-  - [[Clone|TSBT_SC#Clone]]
-  - [[Configuration|TSBT_SC#The config file]]
-  - [[Run|TSBT_SC#Run the survey bot]]
+- [Precompiled](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download, Configure and Run Precompiled TSBT)
+  - [[Download|Download, Configure and Run Precompiled TSBT#Download]]
+  - [[Configuration|Download, Configure and Run Precompiled TSBT#The config file]]
+  - [[Run|Download, Configure and Run Precompiled TSBT#Run the survey bot]]
+- [Source code](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download, Configure and Run TSBT Source COde)
+  - [[Setup Python|Download, Configure and Run TSBT Source COde#Python]]
+  - [[Clone|Download, Configure and Run TSBT Source COde#Clone]]
+  - [[Configuration|Download, Configure and Run TSBT Source COde#The config file]]
+  - [[Run|Download, Configure and Run TSBT Source COde#Run the survey bot]]
