@@ -1,26 +1,16 @@
 ## [[Home | Home]]
 - [[Requirements | Home#Requirements]]
-- [[Installation| Home#Install instructions]]
+- [[Installation| Home#Install & setup instructions]]
 
-## [[Create a Telegram bot| Create a Telegram bot]]
+## [[Create a Telegram bot| Telegram_Bot]]
 
 ## Install instructions
-- [Linux](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Linux)
-  - [[Download|Instruction Linux#Download]]
-  - [[Configuration|Instruction Linux#The config file]]
-  - [[Run|Instruction Linux#Run the survey bot]]
-- [MacOS](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-MacOS)
-  - [[Download|Instruction MacOS#Download]]
-  - [[Configuration|Instruction MacOS#The config file]]
-  - [[Run|Instruction MacOS#Run the survey bot]]
-- [Windows](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Instruction-Windows)
-  - [[Download|Instruction Windows#Download]]
-  - [[Configuration|Instruction Windows#The config file]]
-  - [[Run|Instruction Windows#Run the survey bot]]
-- [Source code](https://github.com/Raze97/Telegram-Survey-Bot/wiki/Preparations-Source-Code)
-  - [[Install Python|Preparations Source Code#Python]]
-  - [[Install Pip|Preparations Source Code#Python]]
-  - [[Install modules|Preparations Source Code#Python]]
-  - [[Download|Instruction Source Code#Download]]
-  - [[Configuration|Instruction Source Code#The config file]]
-  - [[Run|Instruction Source Code#Run the survey bot]]
+- [Precompiled](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/TSBT_precompiled)
+  - [[Download|TSBT_precompiled#Download]]
+  - [[Configuration|TSBT_precompiled#The config file]]
+  - [[Run|TSBT_precompiled#Run the survey bot]]
+- [Source code](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/TSBT_SC)
+  - [[Setup Python|TSBT_SC#Python]]
+  - [[Clone|TSBT_SC#Clone]]
+  - [[Configuration|TSBT_SC#The config file]]
+  - [[Run|TSBT_SC#Run the survey bot]]
