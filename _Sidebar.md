@@ -2,9 +2,8 @@
 - [[Requirements | Home#Requirements]]
 - [[Installation| Home#Install & setup instructions]]
 
-## [[Create a Telegram bot| Telegram_Bot]]
-
-## Install instructions
+## Install, Setup & Run
+- [[Create a Telegram bot|Telegram_Bot]]
 - [Precompiled](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/TSBT_precompiled)
   - [[Download|TSBT_precompiled#Download]]
   - [[Configuration|TSBT_precompiled#The config file]]
