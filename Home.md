@@ -18,4 +18,6 @@ We recommend the use of a Linux distribution as operating system, like [Ubuntu S
 ## Install & setup instructions
 The installationa and setup breaks down into two steps:
 1. [Creation and Setup Telegram Bot](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Create-and-Configure-Telegram-Bot)
-2. [Installation, Setup and Run Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download,-Configure-and-Run-Precompiled-TSBT)
+2. [Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)
+3. [Configure the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Configure)
+4. [Run the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Run)

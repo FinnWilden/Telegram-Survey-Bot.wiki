@@ -29,4 +29,4 @@ survey - send me a daily survey
 ```
 > You can replace the text on the right side with a description of your choice
 
-Next step: [Installation and Setup Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/MainTool)
+## Next step: [Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)

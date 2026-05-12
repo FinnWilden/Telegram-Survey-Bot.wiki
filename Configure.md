@@ -1,58 +1,10 @@
----
-title: Setup Python, Clone, Configure and Run
----
-## Python
-To run the source code version of the bot a python 3 installation is requiered. Many Linux distributions already have python 3 preinstalled. To install python 3 on a Ubuntu Server distribution you can follow the following steps:
--   Open a terminal window (only if you are using a graphical user interface)
--   Install the Ubuntu software properties by entering  
-    ```sudo apt update```  
-    and  
-    ```sudo apt install software-properties-common```
--   Add the PPA repository with  
-    ```sudo add-apt-repository ppa:deadsnakes/ppa```
--   Finally install python 3 with the two commands  
-    ```sudo apt update```  
-    and  
-    ```sudo apt install python3.7```
-
-If there was already a Python 3.6 version installed use [this tutorial](https://www.itsupportwale.com/blog/how-to-upgrade-to-python-3-7-on-ubuntu-18-10/) to upgrade to Python 3.7.
-
-Python 3 installation packages for Windows or MacOs can be downloaded on the [official site](https://www.python.org/downloads/).
-> On Windows: Be sure to check the "Add Python 3.X to PATH" Checkbox
-
-## Package-management-system
-
-For the next step the package-management-system of python, called pip, is required. On Windows pip will be installed with the Python 3 installer. On Linux and MacOS pip must be installed manually. 
-### Install pip on Linux
-On Linux (Ubuntu Server) enter the following commands in the terminal:  
-```sudo apt update```  
-```sudo apt install python3-pip```
-
-### Install pip on MacOS
-On MacOS enter the following two commands in a terminal window:  
-```curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py```  
-```python3 get-pip.py```
-
-## Used python modules
-
-In the implementation of the bot script two libraries are used. First is the [Advanced Python Scheduler](https://github.com/agronholm/apscheduler) that lets us schedule Python code to be executed later. The second one is the [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) library, which provides a Python interface to the Telegram Bot API.
-
-## Python module installation
-
-The two mentioned libraries can be installed with the package-management-system called pip (see [[Software| Preparations Source Code#Package-management-system]]). To install you can enter the two following commands:
-
-```pip3 install python-telegram-bot```  
-```pip3 install apscheduler```
-
-Or you navigate to the "Install" folder of the bot script in your terminal and enter:  
-```pip3 install -r requirements.txt```
-
-## Clone
-Download the latest [Source code zip file](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/) and unzip it to a folder location of your choice.
-
+# Configure the Telegram Survey Bot Tool
 ## The config file
-To configure the survey bot, please edit the ```config.json``` which is located in the config folder. To do so, you can use a text editor of your choice. If you are using a Linux server distribution you can open the config file with the nano text editor. Navigate to the config folder and open the json file with the command:  
-```nano config.json```  
+To configure the survey bot edit the ```config.json``` which is located in the config folder with a text editor of your choice. Here are some examples for different operating systems:
+
+* **Linux:** Open a terminal and navigate to the folder containing the config directory, then use commands like `nano config/config.json`, `vim config/config.json`, or graphical editors such as `gedit config/config.json` or VS Code with `code config/config.json`.
+* **MacOS:** Use the built-in TextEdit application by right-clicking the file in Finder and selecting "Open With" > "TextEdit", or use editors like VS Code (`code config/config.json`) or Sublime Text.
+* **Windows:** Use Notepad by right-clicking the file and selecting "Open with" > "Notepad", or use editors like Notepad++ (`notepad++ config\config.json`) or VS Code (`code config\config.json`).
 
 The config file is written in the [JavaScript Object Notation (JSON)](https://www.json.org/json-en.html). All used datatypes are listed here:
 
@@ -158,9 +110,11 @@ and end surveys at the following dates:
     // rest of the file...
 }
 ```
-The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress.
+The time calculation feature can be used to calculate the survey times, depending on the wake up time of the participant. If set to ```true``` the fields ```daily_times``` and ```end_times``` will be ignored and the bot will ask each participant for her/his wake up time during the subscribe progress. Given the entires above and a participant indicates her/his wake up time is ```08:00```, she/he receive daily sureys at ```08:30```, ```10:30``` and ```12:30```. She/he receives an end survey at ```09:00``` and at ```11:00```.
 
-> **NOTE:** You are free to combine day and time calculation.
+> **NOTE:** If ```end_SurveysPerDay``` is set to ```1``` the entry in ```end_DelayMinutesBetweenSurveys``` will be ignored.
+
+> **NOTE:** You are free to combine day and time calculation. That is, you can calculate the survey times depending on the wake up time AND the survey days depending on the subscription date.
 
 ## Link deletion
 ```jsonc
@@ -213,7 +167,7 @@ You can randomize the survey times with the two fields ```daily_RandomTimeShiftM
     // rest of the file...
 }
 ```
-With the end survey reminder you can remind your participants to fill in the end survey. You can specify the delay of this reminder under```endSurveyReminderDelayHours```. At the end of this time, the bot will ask participants if they have already participated (see image below). If a participant is pressing "no" she/he will get a new link.  
+With the end survey reminder you can remind your participants to fill in the end survey. You can specify the delay of this reminder under ```endSurveyReminderDelayHours```. The delay of the end survey reminder refers to the specified or calculated time for the end survey(s). When this time interval has expired, the bot will ask participants if they have already participated (see image below). If a participant is pressing "no" she/he will get a new link.
 [[images/endsurveyreminder.PNG]]
 
 
@@ -240,10 +194,11 @@ With the end survey reminder you can remind your participants to fill in the end
 }
 ```
 In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). 
+
 Please note, you can enter multiple end links per condition. These can be distributed with the five following strategies:
 
 - **NONE:** Only the first link in each list will be picked. In the code example above only the links with the ending ```_link1``` will be used.
-- **DAY:** For each day, for which an end survey is sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey days (as fedined in ```end_dates``` or ```end_SurveyDays```).
+- **DAY:** For each day, for which an end survey is sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey days (as defined in ```end_dates``` or ```end_SurveyDays```).
 - **TIME:** For each time, for which an end survey will be sent, a separate link will be used. Accordingly, every end url list must contain as many links as there are end survey times (as defined in ```end_times``` or ```end_SurveysPerDay```).
 - **MIXED:** For each day and time, for which an end survey will be sent, a separate link will be used. So if you have set up two dates and two times for the end surveys you will need four links, one for every combination.
 - **RANDOM:** The links will be picked randomly.
@@ -282,12 +237,4 @@ The distribution strategy must be set at the ```end_url_distribution``` field.
 ```
 You can edit all text, which were sent from to survey bot to the participant. Furthermore you can enable or disable the help command for the participants.
 
-## Run the survey bot
-After the configuration, open a terminal window an navigate to your unzipped folder, where the ```config``` and ```db``` folders are located.  
-On MacOS and Linux you can run the source code with the command:  
-```python3 bot.py```
-
-On Windows the command is:
-```py bot.py```
-
-The bot can be terminated with the key combination ```ctrl+c```.
+## Next step: [Run the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Run)
