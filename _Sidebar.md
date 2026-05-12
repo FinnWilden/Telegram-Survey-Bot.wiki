@@ -1,6 +1,6 @@
-## [[Home | Telegram-Survey-Bot Wiki]]
-- [[Requirements | Telegram-Survey-Bot Wiki#Requirements]]
-- [[Installation| Telegram-Survey-Bot Wiki#Install & setup instructions]]
+## [[Home | Home]]
+- [[Requirements | Home#Requirements]]
+- [[Installation| Home#Install & setup instructions]]
 
 ## Install, Setup & Run
 - [[Create a Telegram bot|Create and Configure Telegram Bot]]

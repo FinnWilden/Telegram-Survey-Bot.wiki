@@ -16,6 +16,6 @@ The computer can be operated with Windows, MacOS or Linux.
 We recommend the use of a Linux distribution as operating system, like [Ubuntu Server](https://ubuntu.com/download/server). For instructions how to install Ubuntu Server visit [this tutorial](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server#0). If you are a newbie to linux and command line navigation, feel free to read [this tutorial](https://www.ubuntupit.com/the-50-best-linux-commands-to-run-in-the-terminal/).
 
 ## Install & setup instructions
-The installationa and setup breaks down to two steps:
+The installationa and setup breaks down into two steps:
 1. [Creation and Setup Telegram Bot](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Create-and-Configure-Telegram-Bot)
-2. [Installation, Setup and Run Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/MainTool)
+2. [Installation, Setup and Run Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download,-Configure-and-Run-Precompiled-TSBT)
