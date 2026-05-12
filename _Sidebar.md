@@ -1,7 +1,7 @@
 
 - [[Home]]
-- [[Home#Requirements|Requirements]]
-- [[Home#Install-&-Setup-Instructions|Install & Setup]]
+- [Requirements](Home#requirements)
+- [Install & Setup](Home#install--setup-instructions)
 
 
 ## Installation, Setup & Run
