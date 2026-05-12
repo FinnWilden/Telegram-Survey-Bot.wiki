@@ -2,33 +2,40 @@
 title: Setup Python, Clone, Configure and Run
 ---
 ## Python
+### Python 3 installtion
 To run the source code version of the bot a python 3 installation is requiered. Many Linux distributions already have python 3 preinstalled. To install python 3 on a Ubuntu Server distribution you can follow the following steps:
 -   Open a terminal window (only if you are using a graphical user interface)
 -   Install the Ubuntu software properties by entering  
-    ```sudo apt update```  
-    and  
-    ```sudo apt install software-properties-common```
+    ```
+    sudo apt update
+    sudo apt install software-properties-common
+    ```
 -   Add the PPA repository with  
-    ```sudo add-apt-repository ppa:deadsnakes/ppa```
--   Finally install python 3 with the two commands  
-    ```sudo apt update```  
-    and  
-    ```sudo apt install python3.7```
+    ```
+    sudo add-apt-repository ppa:deadsnakes/ppa
+    ```
+-   and finally install python 3 with the two commands  
+    ```
+    sudo apt update
+    sudo apt install python3.7
+    ```
 
 If there was already a Python 3.6 version installed use [this tutorial](https://www.itsupportwale.com/blog/how-to-upgrade-to-python-3-7-on-ubuntu-18-10/) to upgrade to Python 3.7.
 
 Python 3 installation packages for Windows or MacOs can be downloaded on the [official site](https://www.python.org/downloads/).
 > On Windows: Be sure to check the "Add Python 3.X to PATH" Checkbox
 
-## Package-management-system
+### Package-management-system (pip)
 
-For the next step the package-management-system of python, called pip, is required. On Windows pip will be installed with the Python 3 installer. On Linux and MacOS pip must be installed manually. 
-### Install pip on Linux
+For the next step the package-management-system of python (*pip*) is required. On Windows pip is already installed with Python 3. On Linux and MacOS pip must be installed manually:
+- Install pip on Linux
 On Linux (Ubuntu Server) enter the following commands in the terminal:  
-```sudo apt update```  
-```sudo apt install python3-pip```
+```
+sudo apt update
+sudo apt install python3-pip
+```
 
-### Install pip on MacOS
+- Install pip on MacOS
 On MacOS enter the following two commands in a terminal window:  
 ```curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py```  
 ```python3 get-pip.py```
@@ -47,7 +54,7 @@ The two mentioned libraries can be installed with the package-management-system 
 Or you navigate to the "Install" folder of the bot script in your terminal and enter:  
 ```pip3 install -r requirements.txt```
 
-## Clone
+## Clone Repository from GitHub
 Download the latest [Source code zip file](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/) and unzip it to a folder location of your choice.
 
 ## The config file
