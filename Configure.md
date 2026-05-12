@@ -136,7 +136,7 @@ The time calculation feature can be used to calculate the survey times, dependin
 ```
 The link deletion settings allows you to configure how long the survey links are visible in the chat.  
 
-The start links that were sent upon subscription can be deleted either at the subscription deadline (defined by the ```subscription_deadline``` field in [[Dates and times| Configure-the-survey-bot#Set survey dates and times]]) or after a certain number of minutes by setting ```start_DeleteLinkTimer``` to ```true``` and setting the delay minutes at ```start_DeleteDelayMinutes```.
+The start links that were sent upon subscription can be deleted either at the subscription deadline (defined by the ```subscription_deadline``` field in [[Dates and times| Configure#Set survey dates and times]]) or after a certain number of minutes by setting ```start_DeleteLinkTimer``` to ```true``` and setting the delay minutes at ```start_DeleteDelayMinutes```.
 
 The daily and end links can be deleted either when the next daily resp. end link is sent to the participant by setting ```..._DeleteLinkAtNewLink``` to ```true``` or after a certain number of minutes by setting ```..._DeleteLinkTimer``` to ```true``` and setting the delay minutes at ```..._DeleteDelayMinutes```.
 
@@ -193,7 +193,7 @@ With the end survey reminder you can remind your participants to fill in the end
     // rest of the file...
 }
 ```
-In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure-the-survey-bot#General fields]]). 
+In the urls section you can specify the survey urls. You can use multiple urls for multiple conditions for each type of url (start, daily and end). The conditions will be either distributed randomly to your participant or the participants enter their condition itself (see [[General fields| Configure#General fields]]). 
 
 Please note, you can enter multiple end links per condition. These can be distributed with the five following strategies:
 
