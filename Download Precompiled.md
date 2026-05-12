@@ -1,16 +1,32 @@
-### Goal of the following steps
+## Goal of the Following Steps
+
 Download the Telegram Survey Bot files and prepare the project folder for configuration and execution.
 
-## Decide for one version
-There are four versions of our survey bot you can download, a precompiled version for Windows, MacOS and Linux as well as the source code version. If you want to use one of the precompiled versions you can follow the instructions of this page.
-If you want to work with the source code version klick [here](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Source-Code) for instructions.
 
-If you are unsure which version you want to use, use the precompiled release.
+## Decide Which Version to Use
+
+There are four versions of the Telegram Survey Bot available for download:
+- a precompiled version for Windows
+- a precompiled version for macOS
+- a precompiled version for Linux
+- the source code version
+
+If you want to use one of the precompiled versions, follow the instructions on this page.
+
+If you want to work with the source code version, click [here](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Source-Code) for instructions.
+
+If you are unsure which version to use, we recommend using the precompiled release.
+
 
 ## Download the Telegram Survey Bot Tool
-Download the latest release for your operating system as *.zip* and unzip it to a folder location of your choice.
-* [Linux](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
-* [Windows](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/) 
-* [MacOS](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
 
-## Next step: [Configure the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Configure)
+Download the latest release for your operating system as a `.zip` file and extract it to a folder location of your choice.
+
+- [Linux](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
+- [Windows](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
+- [macOS](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
+
+
+## Next Step
+
+[Configure the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Configure)

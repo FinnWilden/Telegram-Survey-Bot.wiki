@@ -1,7 +1,8 @@
 # Telegram Survey Bot
-Welcome to the Telegram-Survey-Bot wiki!
 
-The Telegram Survey Bot is a Python-based tool for running automated experience sampling (ESM), longitudinal and survey-based studies via Telegram.
+Welcome to the Telegram Survey Bot wiki!
+
+The Telegram Survey Bot is a Python-based tool for running automated experience sampling (ESM), longitudinal, and survey-based studies via Telegram.
 
 The bot allows researchers to:
 - schedule automated survey prompts
@@ -9,44 +10,77 @@ The bot allows researchers to:
 - manage subscriptions
 - export study data
 
-This wiki explains how to install, configure and run the bot.
+This wiki explains how to install, configure, and run the bot.
 
 > This guide is written for researchers and students with limited programming experience.
 
 
-**Current issues:** 
-Please note that the calculation of the survey times refers to the time zone of the server running the bot script. If participants and server are in different time zones, this can cause problems. We are in the process of fixing this problem.
-If you find another issue pleas open one directly on the GitHub page.
+## Current Issues
+
+Please note that the calculation of survey times currently depends on the time zone of the server running the bot script. If participants and the server are located in different time zones, this can cause problems. We are currently working on fixing this issue.
+
+If you find another issue, please open an issue directly on the GitHub page.
+
 
 ## Requirements
 
 ### Hardware
-- Computer: To use the survey bot, a computer with a constant internet connection is required. This computer must further run continously during the study, but it does not have to be particularly powerful.
+
+- Computer: To use the survey bot, a computer with a constant internet connection is required. This computer must run continuously during the study, but it does not need to be particularly powerful.
+
 
 ### Software
-- Operating System: The computer can be operated with Windows, MacOS or Linux.
-- Admin rights on your device to install software like python
 
-### Recommondation
-If you just start want to set up the Telegram Survey Bot for the first time, we recommend you to just use the operating system you are most familiar with. Also use the precompiled version of the tool (more details in step 2: [Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)).
+- Operating System: The bot can run on Windows, macOS, or Linux.
+- Administrator rights on your device to install software such as Python.
 
-If you want to use the Telegram Survey Bot for extensive surveys, we recommend a server so you can run the tool easily 24/7. We also recommend to run a Linux distribution as operating system on the server, like [Ubuntu Server](https://ubuntu.com/download/server). For instructions how to install Ubuntu Server visit [this tutorial](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server#0). If you are a new to linux and command line navigation, feel free to read [this tutorial](https://www.ubuntupit.com/the-50-best-linux-commands-to-run-in-the-terminal/).
 
-## Install & setup instructions
-The installationa and setup breaks down into four steps:
-1. [Creation and Setup Telegram Bot](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Create-and-Configure-Telegram-Bot)
+## Recommendation
+
+If you are setting up the Telegram Survey Bot for the first time, we recommend using the operating system you are most familiar with. We also recommend using the precompiled version of the tool (more details in Step 2: [Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)).
+
+If you want to use the Telegram Survey Bot for extensive studies, we recommend using a server so the tool can run reliably 24/7. We also recommend using a Linux distribution as the server operating system, such as [Ubuntu Server](https://ubuntu.com/download/server).
+
+For instructions on how to install Ubuntu Server, visit [this tutorial](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server#0).
+
+If you are new to Linux and command-line navigation, feel free to read [this tutorial](https://www.ubuntupit.com/the-50-best-linux-commands-to-run-in-the-terminal/).
+
+
+## Install & Setup Instructions
+
+The installation and setup process consists of four steps:
+
+1. [Create and Configure a Telegram Bot](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Create-and-Configure-Telegram-Bot)
 2. [Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)
 3. [Configure the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Configure)
 4. [Run the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Run)
 
 
-## Ideas for additional wiki pages:
-* Running a Study: Learn how to operate the bot during an active study and manage participants and survey schedules.
-* Participant Management: Manage participant subscriptions, study access and participant-related bot functions.
-* Configure automated survey schedules, reminders and timing settings for longitudinal or ESM studies.
-* Export and access participant and study data generated by the Telegram Survey Bot.
-* Update the Telegram Survey Bot to a newer version while keeping your existing study configuration and data.
-* Solve common installation, configuration and runtime problems that may occur while using the bot.
-* Provide short answers to common questions about installation, setup and study operation.
-* Advanced Usage: Describe advanced configuration options and workflows for experienced users and larger studies.
-* Developer Information: Provide technical information for users who want to modify, extend or contribute to the Telegram Survey Bot.
+## Ideas for Additional Wiki Pages
+
+- **Running a Study**  
+  Learn how to operate the bot during an active study and manage participants and survey schedules.
+
+- **Participant Management**  
+  Manage participant subscriptions, study access, and participant-related bot functions.
+
+- **Survey Scheduling**  
+  Configure automated survey schedules, reminders, and timing settings for longitudinal or ESM studies.
+
+- **Data Export**  
+  Export and access participant and study data generated by the Telegram Survey Bot.
+
+- **Updating the Bot**  
+  Update the Telegram Survey Bot to a newer version while keeping your existing study configuration and data.
+
+- **Troubleshooting**  
+  Solve common installation, configuration, and runtime problems that may occur while using the bot.
+
+- **FAQ**  
+  Provide short answers to common questions about installation, setup, and study operation.
+
+- **Advanced Usage**  
+  Describe advanced configuration options and workflows for experienced users and larger studies.
+
+- **Developer Information**  
+  Provide technical information for users who want to modify, extend, or contribute to the Telegram Survey Bot.

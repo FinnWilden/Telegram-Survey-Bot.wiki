@@ -1,37 +1,56 @@
-### Goal of the following steps
+## Goal of the Following Steps
+
 Start the Telegram Survey Bot and verify that it connects successfully to Telegram.
 
-## Run  the Telegram Survey Bot Tool
-### Linux
-After the configuration, open a terminal window an navigate to your unzipped folder, where the ```config``` and ```db``` folders are located. 
 
-Make the *Survey-Bot* file executable with the command:  
+# Run the Telegram Survey Bot Tool
+
+## Linux
+
+After completing the configuration, open a terminal window and navigate to the extracted folder containing the `config` and `db` folders.
+
+Make the `Survey-Bot` file executable using the following command:
+
 ```bash
 sudo chmod +x Survey-Bot
 ```
 
-Run the bot with the command:  
+Run the bot using:
+
 ```bash
 ./Survey-Bot
-``` 
+```
 
-The bot can be terminated with the key combination *Ctrl+c*.
+The bot can be terminated using the keyboard shortcut `Ctrl + C`.
 
-### Windows & MacOS
-After the configuration you can simply run the *Survey Bot.exe* file with a double click.
 
-The bot can be terminated with the key combination *ctrl+c*.
+## Windows & macOS
 
-## Run  the Telegram Survey Bot Source Code Version
-After the configuration, open a terminal window an navigate to your unzipped folder, where the ```config``` and ```db``` folders are located.  
-On MacOS and Linux you can run the source code with the command:  
+After completing the configuration, you can simply start the `Survey Bot.exe` file with a double-click.
+
+The bot can be terminated using the keyboard shortcut `Ctrl + C`.
+
+
+# Run the Telegram Survey Bot Source Code Version
+
+After completing the configuration, open a terminal window and navigate to the extracted folder containing the `config` and `db` folders.
+
+
+## macOS & Linux
+
+Run the source code version using:
+
 ```bash
 python3 bot.py
 ```
 
-On Windows the command is:
+
+## Windows
+
+Run the source code version using:
+
 ```bash
 py bot.py
 ```
 
-The bot can be terminated with the key combination *Ctrl+c*.
+The bot can be terminated using the keyboard shortcut `Ctrl + C`.

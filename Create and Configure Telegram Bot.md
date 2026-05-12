@@ -1,38 +1,74 @@
-### Goal of the following steps
+## Goal of the Following Steps
+
 Create and configure a Telegram bot using BotFather and obtain the API token required to connect the bot to the software.
 
+
 ## Steps
-### Create Telegram Bot
-A Telegram bot account can be created and configured with the [BotFather](https://core.telegram.org/bots#6-botfather).
-For that start a new conversation on your telegram app (I recommend the desktop app for this) by adding
+
+### Create a Telegram Bot
+
+A Telegram bot account can be created and configured using the [BotFather](https://core.telegram.org/bots#6-botfather).
+
+To do this, start a new conversation in your Telegram app (we recommend the desktop app for this) by entering
+
 ```Telegram
-@botfather
+@BotFather
 ```
-in the searchbar on the *Chats* page and pressing *Enter*. 
-Then create a new bot by texting
+
+into the search bar on the *Chats* page and pressing *Enter*.
+
+Then create a new bot by sending
+
 ```Telegram
 /newbot
 ```
-to the *BotFather*. You will be asked to give your bot a *\<name>* and a *\<username>* that must end with *_bot* and be unique. You will recive an API token (a secret password that allows your bot to connect to Telegram), save it somewhere for later use in the setup file.
 
-### Configure Telegram Bot
-Next configure your bot with new commands by first texting your bots username to the *BotFather*
+to the *BotFather*.
+
+You will be asked to provide:
+- a *name* for your bot
+- a *username* for your bot
+
+The username must:
+- be unique
+- end with `_bot`
+
+You will then receive an API token (a secret password that allows your bot to connect to Telegram). Save this token somewhere safe, as it will be required later during the bot configuration process.
+
+
+### Configure the Telegram Bot
+
+Next, configure your bot commands.
+
+First, send your bot's username to the *BotFather*:
+
 ```Telegram
 @<username>
 ```
-and than 
+
+Then send:
+
 ```Telegram
 /setcommands
 ```
-to setup new commands for your bot. Text the following four commands to the *BotFather* (they can be in one message):
+
+to configure custom commands for your bot.
+
+Now send the following commands to the *BotFather* (they can all be sent in a single message):
+
 ```Telegram
 subscribe - subscribe to the survey
 unsubscribe - unsubscribe from the survey
 help - send me help
 survey - send me a daily survey
 ```
-> You can replace the text on the right side with a description of your choice
 
-## Next step: [Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)
+> You can replace the descriptions on the right side with text of your choice.
 
-### Commen Issues
+
+## Next Step
+
+[Install the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Download-Precompiled)
+
+
+## Common Issues
