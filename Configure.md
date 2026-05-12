@@ -1,3 +1,6 @@
+### Goal of the following steps
+Configure the Telegram Survey Bot Tool settings, study parameters and Telegram connection settings for your study.
+
 # Configure the Telegram Survey Bot Tool
 ## The config file
 To configure the survey bot edit the ```config.json``` which is located in the config folder with a text editor of your choice. Here are some examples for different operating systems:
