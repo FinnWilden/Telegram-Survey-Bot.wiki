@@ -54,3 +54,7 @@ py bot.py
 ```
 
 The bot can be terminated using the keyboard shortcut `Ctrl + C`.
+
+## Next Step
+
+[Add Participants](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Add-Participants)
