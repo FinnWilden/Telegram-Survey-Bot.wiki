@@ -70,27 +70,30 @@ python3 get-pip.py
 
 ### Required Python Modules
 
-The bot uses two main Python libraries:
+The easiest and recommended way to install all required Python libraries is to use the provided requirements.txt file.
 
-- [APScheduler](https://github.com/agronholm/apscheduler)  
-  Used to schedule Python code execution at specific times.
+Navigate to the root folder of the Telegram Survey Bot project in your terminal and run:
 
-- [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot)  
+```bash
+pip install -r requirements.txt
+```
+
+The project mainly uses the following Python libraries:
+
+- [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot)
   Provides a Python interface for interacting with the Telegram Bot API.
+- [APScheduler](https://github.com/agronholm/apscheduler)
+  Used to schedule Python code execution at specific times.
+- [PyYAML](https://pypi.org/project/PyYAML/)
+  Used for loading YAML configuration files.
 
-Install the libraries using the following commands:
-
-```bash
-pip3 install python-telegram-bot
-pip3 install apscheduler
-```
-
-Alternatively, navigate to the `Install` folder of the bot project in your terminal and run:
+Alternatively, the libraries can also be installed manually:
 
 ```bash
-pip3 install -r requirements.txt
+pip install python-telegram-bot
+pip install apscheduler
+pip install PyYAML
 ```
-
 
 ## Clone the Repository from GitHub
 
