@@ -1,0 +1,27 @@
+# Add Participants
+
+To participate in the study, each participant needs a smartphone or device with the Telegram app installed.
+
+## Add the Bot
+
+Participants must search for your Telegram bot using its username.
+
+1. Open Telegram
+2. Click on New Chat
+3. Enter the bot *username* into the search bar
+4. Select the bot from the search results
+
+## Start the Bot
+
+Open the chat with the bot and press the Start button or send:
+```
+/start
+```
+
+## Subscribe to the Survey
+
+To join the study and receive survey links, participants must send:
+```
+/survey
+```
+The bot will then guide participants through the remaining setup process (for example wake-up time, timezone, or condition selection depending on the bot configuration).

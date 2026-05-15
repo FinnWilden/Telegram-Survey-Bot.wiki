@@ -11,3 +11,4 @@
 3. [[Download Source Code]]
 4. [[Configure]]
 5. [[Run]]
+6. [[Add Participants]]
