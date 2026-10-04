@@ -7,93 +7,51 @@ Install Python and verify that it is correctly configured on your system so the 
 
 ### Install Python 3
 
-To run the source code version of the bot, a Python 3 installation is required.
+To run the source code version of the bot, install Python 3.10 or newer. The current dependencies do not support Python 3.7.
 
-Many Linux distributions already include Python 3 by default. To install Python 3 on an Ubuntu Server system, follow these steps:
+Python installation packages for Windows or macOS can be downloaded from the [official Python website](https://www.python.org/downloads/).
 
-- Open a terminal window (a text-based command window) if you are not already in one.
-- Install the Ubuntu software properties package by entering:
-
-```bash
-sudo apt update
-sudo apt install software-properties-common
-```
-
-- Add the PPA repository with:
-
-```bash
-sudo add-apt-repository ppa:deadsnakes/ppa
-```
-
-- Finally, install Python 3 using the following commands:
+On Ubuntu Server, install Python and the virtual-environment support:
 
 ```bash
 sudo apt update
-sudo apt install python3.7
+sudo apt install python3 python3-venv
 ```
 
-If Python 3.6 is already installed, you can use [this tutorial](https://www.itsupportwale.com/blog/how-to-upgrade-to-python-3-7-on-ubuntu-18-10/) to upgrade to Python 3.7.
+Check that the installed version is 3.10 or newer:
 
-Python 3 installation packages for Windows or macOS can be downloaded from the [official Python website](https://www.python.org/downloads/).
-
-> On Windows: Be sure to check the "Add Python 3.X to PATH" checkbox during installation.
-
-
-### Package Management System (pip)
-
-For the next steps, Python's package management system (*pip*) is required.
-
-On Windows, pip is usually installed automatically together with Python 3.
-
-On Linux and macOS, pip may need to be installed manually.
-
-
-#### Linux (Ubuntu Server)
-
-Enter the following commands in the terminal:
-
-```bash
-sudo apt update
-sudo apt install python3-pip
+```text
+python3 --version
 ```
 
-
-#### macOS
-
-Enter the following commands in a terminal window:
-
-```bash
-curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-python3 get-pip.py
-```
-
+If your operating system provides an older version, install a newer Python version before continuing. On Windows, be sure to enable the option to add Python to PATH during installation.
 
 ### Required Python Modules
 
-The easiest and recommended way to install all required Python libraries is to use the provided requirements.txt file.
+Use a virtual environment to install the required Python libraries without changing packages used by other projects. First, navigate to the root folder of the Telegram Survey Bot project in a terminal.
 
-Navigate to the root folder of the Telegram Survey Bot project in your terminal and run:
+On Windows, create and activate the environment:
 
-```bash
-pip install -r requirements.txt
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-The project mainly uses the following Python libraries:
-
-- [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot)
-  Provides a Python interface for interacting with the Telegram Bot API.
-- [APScheduler](https://github.com/agronholm/apscheduler)
-  Used to schedule Python code execution at specific times.
-- [PyYAML](https://pypi.org/project/PyYAML/)
-  Used for loading YAML configuration files.
-
-Alternatively, the libraries can also be installed manually:
+On Linux or macOS, create and activate the environment:
 
 ```bash
-pip install python-telegram-bot
-pip install apscheduler
-pip install PyYAML
+python3 -m venv .venv
+source .venv/bin/activate
 ```
+
+Then, on Windows, Linux, or macOS, install the dependencies listed for this version of the bot:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The `requirements.txt` file specifies the required versions of [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot), [APScheduler](https://github.com/agronholm/apscheduler), and [PyYAML](https://pypi.org/project/PyYAML/). Install them through this file rather than installing the packages individually.
 
 ## Clone the Repository from GitHub
 
