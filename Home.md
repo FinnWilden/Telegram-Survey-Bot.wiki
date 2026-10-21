@@ -56,6 +56,7 @@ The installation and setup process consists of four steps:
 4. [Run the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Run)
 
 
+<!--
 ## Ideas for Additional Wiki Pages
 
 - **Running a Study**  
@@ -84,3 +85,5 @@ The installation and setup process consists of four steps:
 
 - **Developer Information**  
   Provide technical information for users who want to modify, extend, or contribute to the Telegram Survey Bot.
+
+-->
