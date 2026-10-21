@@ -29,9 +29,9 @@ You will be asked to provide:
 - a *name* for your bot
 - a *username* for your bot
 
-The username must:
-- be unique
-- end with `_bot`
+The *name* can be choosen freely the *username* must:
+- be unique to Telegram
+- end with `bot`
 
 You will then receive an API token (a secret password that allows your bot to connect to Telegram). Save this token somewhere safe, as it will be required later during the bot configuration process.
 
@@ -40,21 +40,13 @@ You will then receive an API token (a secret password that allows your bot to co
 
 Next, configure your bot commands.
 
-First, send your bot's username to the *BotFather*:
+First, send your bot's username to the *BotFather* with '@' as a prefix:
 
 ```Telegram
 @<username>
 ```
 
-Then send:
-
-```Telegram
-/setcommands
-```
-
-to configure custom commands for your bot.
-
-Now send the following commands to the *BotFather* (they can all be sent in a single message):
+Than send the following commands to the *BotFather* (they can all be sent in a single message):
 
 ```Telegram
 subscribe - subscribe to the survey
@@ -65,6 +57,13 @@ survey - send me a daily survey
 
 > You can replace the descriptions on the right side with text of your choice.
 
+
+### configure custom commands
+To configure custom commands for your bot use (this feature of Telegram bots is not needed right now):
+
+```Telegram
+/setcommands
+```
 
 ## Next Step
 
