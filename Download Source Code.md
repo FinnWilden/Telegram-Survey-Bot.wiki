@@ -20,33 +20,55 @@ sudo apt install python3 python3-venv
 
 Check that the installed version is 3.10 or newer:
 
-```text
+```bash
 python3 --version
 ```
 
 If your operating system provides an older version, install a newer Python version before continuing. On Windows, be sure to enable the option to add Python to PATH during installation.
 
+### Open a Terminal (Shell)
+
+A terminal (also called a shell or command window) is where you type commands. Open one for your operating system:
+
+- **Windows:** Open the Start menu, type **PowerShell**, and select **Windows PowerShell** or **PowerShell**. You can also open a folder in File Explorer, hold **Shift**, right-click an empty area inside the folder, and choose **Open PowerShell window here** or **Open in Terminal** (the wording depends on your Windows version).
+- **macOS:** Press **Command + Space**, type **Terminal**, and press **Return**.
+- **Linux:** Open the applications menu, search for **Terminal**, and open it. On many desktop versions of Linux, **Ctrl + Alt + T** is a shortcut. If you are using Ubuntu Server, use the command prompt you logged in to.
+
+New to using the command line? These guides introduce the basics for each operating system:
+
+- [Windows: Get started with PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started)
+- [macOS: Get started with Terminal](https://support.apple.com/guide/terminal/get-started-pht23b129fed/mac)
+- [Linux: Command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)
+
 ## Clone the Repository from GitHub
 
 Before installing the Python libraries, download the source code. This gives you the project folder containing `requirements.txt`.
 
-If you have Git installed, run:
+If you have Git installed, first use the terminal to navigate to the folder where you want the project folder to be created:
+
+```bash
+cd path/to/the/folder
+```
+
+> **Tip:** Press **Tab** while typing a folder name to autocomplete it. Press **Tab** again to cycle through matching names.
+
+Then clone the repository:
 
 ```bash
 git clone https://github.com/FinnWilden/Telegram-Survey-Bot.git
 ```
 
-If git is not installed yet, you can find installation instructions here:
+and navigate into the new project folder:
 
-https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
-
-Alternatively, open the [project repository](https://github.com/FinnWilden/Telegram-Survey-Bot), select **Code**, then **Download ZIP**, and extract the ZIP file to a directory of your choice.
-
-Open a terminal and navigate to the downloaded or cloned project folder.
 ```bash
-cd path/to/your/project/repository
+cd ./Telegram-Survey-Bot
 ```
-Make sure you are in the folder that contains `requirements.txt` and `bot.py` before continuing.
+
+If Git is not installed, you can find installation instructions here: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
+
+Alternatively, open the [project repository](https://github.com/FinnWilden/Telegram-Survey-Bot), select **Code**, then **Download ZIP**, and extract the ZIP file to a folder of your choice.
+
+Open a terminal in the folder where you extracted it, or use `cd` to navigate there. Before continuing, make sure the current folder contains `requirements.txt` and `bot.py`.
 
 ### Required Python Modules
 
