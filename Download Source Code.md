@@ -26,6 +26,28 @@ python3 --version
 
 If your operating system provides an older version, install a newer Python version before continuing. On Windows, be sure to enable the option to add Python to PATH during installation.
 
+## Clone the Repository from GitHub
+
+Before installing the Python libraries, download the source code. This gives you the project folder containing `requirements.txt`.
+
+If you have Git installed, run:
+
+```bash
+git clone https://github.com/FinnWilden/Telegram-Survey-Bot.git
+```
+
+If git is not installed yet, you can find installation instructions here:
+
+https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
+
+Alternatively, open the [project repository](https://github.com/FinnWilden/Telegram-Survey-Bot), select **Code**, then **Download ZIP**, and extract the ZIP file to a directory of your choice.
+
+Open a terminal and navigate to the downloaded or cloned project folder.
+```bash
+cd path/to/your/project/repository
+```
+Make sure you are in the folder that contains `requirements.txt` and `bot.py` before continuing.
+
 ### Required Python Modules
 
 #### What Is a Virtual Environment?
@@ -34,7 +56,7 @@ A virtual environment is a separate place for this project to keep its Python li
 
 Using one keeps the bot's required libraries separate from those used by other Python projects. This helps prevent version conflicts and avoids changing Python packages used by the operating system. On some Linux systems, installing packages directly into the system Python is blocked or discouraged.
 
-For the source code version, we recommend creating and using a virtual environment whenever you install or run the bot. You do not need to set one up for the precompiled version. First, navigate to the root folder of the Telegram Survey Bot project in a terminal.
+For the source code version, we recommend creating and using a virtual environment whenever you install or run the bot. You do not need to set one up for the precompiled version.
 
 On Windows, create and activate the environment:
 
@@ -50,7 +72,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Then, on Windows, Linux, or macOS, install the dependencies listed for this version of the bot:
+Then, on Windows, Linux, or macOS, install the dependencies from the project folder:
 
 ```bash
 python -m pip install --upgrade pip
@@ -58,22 +80,6 @@ python -m pip install -r requirements.txt
 ```
 
 The `requirements.txt` file specifies the required versions of [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot), [APScheduler](https://github.com/agronholm/apscheduler), and [PyYAML](https://pypi.org/project/PyYAML/). Install them through this file rather than installing the packages individually.
-
-## Clone the Repository from GitHub
-
-If you want to use the source code version of the bot and possibly modify or extend it, we recommend cloning the repository using git. This makes it easier to update the project and manage changes.
-
-To clone the repository, use:
-
-```bash
-git clone https://github.com/FinnWilden/Telegram-Survey-Bot.git
-```
-
-If git is not installed yet, you can find installation instructions here:
-
-https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
-
-If you do not want to use git, you can also download the latest source code as a ZIP file from the GitHub releases page and extract it to a directory of your choice.
 
 
 ## Next Step
