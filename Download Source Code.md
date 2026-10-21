@@ -28,7 +28,13 @@ If your operating system provides an older version, install a newer Python versi
 
 ### Required Python Modules
 
-Use a virtual environment to install the required Python libraries without changing packages used by other projects. First, navigate to the root folder of the Telegram Survey Bot project in a terminal.
+#### What Is a Virtual Environment?
+
+A virtual environment is a separate place for this project to keep its Python libraries. It is just a folder inside the project (named `.venv` in these instructions), not a separate computer or a full virtual machine.
+
+Using one keeps the bot's required libraries separate from those used by other Python projects. This helps prevent version conflicts and avoids changing Python packages used by the operating system. On some Linux systems, installing packages directly into the system Python is blocked or discouraged.
+
+For the source code version, we recommend creating and using a virtual environment whenever you install or run the bot. You do not need to set one up for the precompiled version. First, navigate to the root folder of the Telegram Survey Bot project in a terminal.
 
 On Windows, create and activate the environment:
 
