@@ -7,39 +7,37 @@ Configure the Telegram Survey Bot Tool settings, study parameters, and Telegram 
 
 ## The Config File
 
-To configure the survey bot, edit the `config.json` file located in the `config` folder using a text editor of your choice.
+To configure the survey bot, edit the `config.yml` file located in the `config` folder using a text editor of your choice. The bot also supports `config.yaml` and `config.json`, but uses `config.yml` first if more than one of these files is present.
 
 Here are some examples for different operating systems:
 
-- **Linux:** Open a terminal and navigate to the folder containing the config directory. Then use commands such as `nano config/config.json`, `vim config/config.json`, or graphical editors such as `gedit config/config.json` or VS Code with `code config/config.json`.
+- **Linux:** Open a terminal and navigate to the folder containing the config directory. Then use commands such as `nano config/config.yml`, `vim config/config.yml`, or graphical editors such as `gedit config/config.yml` or VS Code with `code config/config.yml`.
 
-- **macOS:** Use the built-in TextEdit application by right-clicking the file in Finder and selecting **Open With → TextEdit**, or use editors such as VS Code (`code config/config.json`) or Sublime Text.
+- **macOS:** Use the built-in TextEdit application by right-clicking the file in Finder and selecting **Open With → TextEdit**, or use editors such as VS Code (`code config/config.yml`) or Sublime Text.
 
-- **Windows:** Use Notepad by right-clicking the file and selecting **Open With → Notepad**, or use editors such as Notepad++ (`notepad++ config\config.json`) or VS Code (`code config\config.json`).
+- **Windows:** Use Notepad by right-clicking the file and selecting **Open With → Notepad**, or use editors such as Notepad++ (`notepad++ config\config.yml`) or VS Code (`code config\config.yml`).
 
-The config file is written in [JavaScript Object Notation (JSON)](https://www.json.org/json-en.html).
+The recommended config file is written in [YAML](https://yaml.org/). Keep the indentation as shown in the examples; YAML uses indentation to represent nested settings.
 
 The following data types are used:
 
 | Name    | Allowed Values                                |
 |---------|-----------------------------------------------|
-| String  | `"your value in quotes"`                      |
+| String  | Text, for example `"your value"`              |
 | Integer | Numerical values such as `1` or `42`          |
 | Boolean | `true` or `false`                             |
-| List    | Elements inside `[]` such as `[1,2,3,4]`      |
+| List    | Items beginning with `-`, or values in `[]`   |
 
-> **NOTE:** You can easily extend lists by adding a new `,` followed by the new value.
+> **NOTE:** To extend a list written on multiple lines, add another indented line beginning with `-`. For a list written inside `[]`, add a comma followed by the new value.
 
 
 ## General Fields
 
-```jsonc
-{
-    "api_token": "<your bot api token>",
-    "surveyCommandEnabled": true,
-    "participantsEnterCondition": false,
-    // rest of the file...
-}
+```yaml
+api_token: "<your bot api token>"
+surveyCommandEnabled: true
+participantsEnterCondition: false
+# rest of the file...
 ```
 
 There are three general fields.
@@ -55,13 +53,11 @@ The last two fields are `Boolean` values.
 
 ## Set Survey Dates and Times
 
-```jsonc
-{
-    // rest of the file...
-    "subscription_start_date": "2020-01-19 00:00",
-    "subscription_deadline": "2020-01-22 00:00",
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+subscription_start_date: "2020-01-19 00:00"
+subscription_deadline: "2020-01-22 00:00"
+# rest of the file...
 ```
 
 The `subscription_start_date` and `subscription_deadline` fields define the registration period. During this period, participants can subscribe to the bot using the `/subscribe` command. After subscribing, participants receive the link to the start survey.
@@ -69,21 +65,21 @@ The `subscription_start_date` and `subscription_deadline` fields define the regi
 > **NOTE:** These timestamps must be entered in the format `YYYY-mm-dd HH:MM`.
 
 
-```jsonc
-{
-    // rest of the file...
-    "daily_dates": ["2020-01-23", "2020-01-24"],
-    "daily_times": [
-        ["10:00", "12:00", "13:15"],
-        ["10:00"]
-    ],
-    "end_dates": ["2020-01-26", "2020-01-27"],
-    "end_times": [
-        ["08:00", "18:45"],
-        ["10:00", "11:20"]
-    ],
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+daily_dates:
+  - "2020-01-23"
+  - "2020-01-24"
+daily_times:
+  - ["10:00", "12:00", "13:15"]
+  - ["10:00"]
+end_dates:
+  - "2020-01-26"
+  - "2020-01-27"
+end_times:
+  - ["08:00", "18:45"]
+  - ["10:00", "11:20"]
+# rest of the file...
 ```
 
 Using `daily_dates`, `daily_times`, `end_dates`, and `end_times`, fixed dates and times for daily and end surveys can be defined for all participants.
@@ -103,16 +99,13 @@ and on `2020-01-24` at:
 > **NOTE:** If you add a new date to a date list, you must also add a corresponding time list to the associated times field.
 
 
-```jsonc
-{
-    // rest of the file...
-    "useDayCalculation": true,
-    "dayCalculationSettings": {
-        "daily_SurveyDays": [1, 2, 5],
-        "end_SurveyDays": [6, 9]
-    },
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+useDayCalculation: true
+dayCalculationSettings:
+  daily_SurveyDays: [1, 2, 5]
+  end_SurveyDays: [6, 9]
+# rest of the file...
 ```
 
 The day calculation feature can be used to calculate survey days individually for each participant based on the subscription date.
@@ -131,20 +124,17 @@ and end surveys on:
 - `2020-01-10`
 
 
-```jsonc
-{
-    // rest of the file...
-    "useTimeCalculation": true,
-    "timeCalculationSettings": {
-        "daily_DelayMinutesAfterWakeup": 30,
-        "daily_SurveysPerDay": 3,
-        "daily_DelayMinutesBetweenSurveys": 120,
-        "end_DelayMinutesAfterWakeup": 60,
-        "end_SurveysPerDay": 2,
-        "end_DelayMinutesBetweenSurveys": 120
-    },
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+useTimeCalculation: true
+timeCalculationSettings:
+  daily_DelayMinutesAfterWakeup: 30
+  daily_SurveysPerDay: 3
+  daily_DelayMinutesBetweenSurveys: 120
+  end_DelayMinutesAfterWakeup: 60
+  end_SurveysPerDay: 2
+  end_DelayMinutesBetweenSurveys: 120
+# rest of the file...
 ```
 
 The time calculation feature can be used to calculate survey times individually based on the participant's wake-up time.
@@ -162,22 +152,19 @@ Given the example above and a participant entering `08:00` as the wake-up time:
 
 ## Link Deletion
 
-```jsonc
-{
-    // rest of the file...
-    "linkDeletionSettings": {
-        "start_DeleteLinkAtSubscriptionDeadline": true,
-        "start_DeleteLinkTimer": false,
-        "start_DeleteDelayMinutes": 240,
-        "daily_DeleteLinkAtNewLink": true,
-        "daily_DeleteLinkTimer": false,
-        "daily_DeleteDelayMinutes": 10,
-        "end_DeleteLinkAtNewLink": false,
-        "end_DeleteLinkTimer": true,
-        "end_DeleteDelayMinutes": 30
-    },
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+linkDeletionSettings:
+  start_DeleteLinkAtSubscriptionDeadline: true
+  start_DeleteLinkTimer: false
+  start_DeleteDelayMinutes: 240
+  daily_DeleteLinkAtNewLink: true
+  daily_DeleteLinkTimer: false
+  daily_DeleteDelayMinutes: 10
+  end_DeleteLinkAtNewLink: false
+  end_DeleteLinkTimer: true
+  end_DeleteDelayMinutes: 30
+# rest of the file...
 ```
 
 The link deletion settings allow you to configure how long survey links remain visible in the chat.
@@ -205,15 +192,12 @@ This behavior is configured using:
 
 ## Randomize Survey Times
 
-```jsonc
-{
-    // rest of the file...
-    "randomTimeShiftSettings": {
-        "daily_RandomTimeShiftMinutes": 0,
-        "end_RandomTimeShiftMinutes": 0
-    },
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+randomTimeShiftSettings:
+  daily_RandomTimeShiftMinutes: 0
+  end_RandomTimeShiftMinutes: 0
+# rest of the file...
 ```
 
 You can randomize survey times using the fields:
@@ -231,13 +215,11 @@ For example, if `daily_RandomTimeShiftMinutes` is set to `10` and the scheduled 
 
 ## End Survey Reminder
 
-```jsonc
-{
-    // rest of the file...
-    "endSurveyReminderEnabled": true,
-    "endSurveyReminderDelayHours": 1,
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+endSurveyReminderEnabled: true
+endSurveyReminderDelayHours: 1
+# rest of the file...
 ```
 
 The end survey reminder feature allows you to remind participants to complete the end survey.
@@ -251,26 +233,20 @@ Once the specified delay has passed after the scheduled end survey time, the bot
 
 ## Survey URLs
 
-```jsonc
-{
-    // rest of the file...
-    "urls": {
-        "start_url": [
-            "https://www.surveysite.com/start_cond1/",
-            "https://www.surveysite.com/start_cond2/"
-        ],
-        "daily_url": [
-            "https://www.surveysite.com/daily_cond1/",
-            "https://www.surveysite.com/daily_cond2/"
-        ],
-        "end_url": [
-            ["https://www.surveysite.com/end_cond1_link1/", "https://www.surveysite.com/end_cond1_link2/"],
-            ["https://www.surveysite.com/end_cond2_link1/", "https://www.surveysite.com/end_cond2_link2/"]
-        ],
-        "end_url_distribution": "RANDOM"
-    },
-    // rest of the file...
-}
+```yaml
+# rest of the file...
+urls:
+  start_url:
+    - "https://www.surveysite.com/start_cond1/"
+    - "https://www.surveysite.com/start_cond2/"
+  daily_url:
+    - "https://www.surveysite.com/daily_cond1/"
+    - "https://www.surveysite.com/daily_cond2/"
+  end_url:
+    - ["https://www.surveysite.com/end_cond1_link1/", "https://www.surveysite.com/end_cond1_link2/"]
+    - ["https://www.surveysite.com/end_cond2_link1/", "https://www.surveysite.com/end_cond2_link2/"]
+  end_url_distribution: "RANDOM"
+# rest of the file...
 ```
 
 In the `urls` section, you can define the survey URLs.
@@ -310,31 +286,27 @@ The strategy is configured using the `end_url_distribution` field.
 
 ## Texts
 
-```jsonc
-{
-    // rest of the file...
-    "texts": {
-        "welcome": "Welcome to the survey bot.",
-        "subscribe": "You will get now reminders for the actual survey. Please fill out the start survey.",
-        "subscribe_early": "Sorry, the survey has not started yet.",
-        "subscribe_late": "Sorry, the survey has already started.",
-        "subscribe_already": "Sorry, you are already subscribed.",
-        "subscribe_wakeup_time": "Please tell me your wakeup time.",
-        "subscribe_condition": "Please enter your condition number.",
-        "unsubscribe": "You will get no longer reminder for actual surveys.",
-        "daily_reminder": "Hi there, it is time for a daily survey.",
-        "end_reminder": "Hi, it is time for the end survey.",
-        "survey_reply": "Here is your survey link.",
-        "endSurveyReminder": "Hi, have you already participated the end survey?",
-        "endSurveyReminderYes": "Yes",
-        "endSurveyReminderNo": "No"
-    },
-    "help": {
-        "helpEnabled": true,
-        "help_text": "Here are all available commands:\n/subscribe - activates the reminder service\n/unsubscribe - deactivates the reminder service",
-        "surveyCommandHelp": "\n/survey - send you an daily survey link"
-    }
-}
+```yaml
+# rest of the file...
+texts:
+  welcome: "Welcome to the survey bot."
+  subscribe: "You will get now reminders for the actual survey. Please fill out the start survey."
+  subscribe_early: "Sorry, the survey has not started yet."
+  subscribe_late: "Sorry, the survey has already started."
+  subscribe_already: "Sorry, you are already subscribed."
+  subscribe_wakeup_time: "Please tell me your wakeup time."
+  subscribe_condition: "Please enter your condition number."
+  unsubscribe: "You will get no longer reminder for actual surveys."
+  daily_reminder: "Hi there, it is time for a daily survey."
+  end_reminder: "Hi, it is time for the end survey."
+  survey_reply: "Here is your survey link."
+  endSurveyReminder: "Hi, have you already participated the end survey?"
+  endSurveyReminderYes: "Yes"
+  endSurveyReminderNo: "No"
+help:
+  helpEnabled: true
+  help_text: "Here are all available commands:\n/subscribe - activates the reminder service\n/unsubscribe - deactivates the reminder service"
+  surveyCommandHelp: "\n/survey - send you an daily survey link"
 ```
 
 You can customize all text messages sent by the survey bot to participants.
