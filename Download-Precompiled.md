@@ -22,9 +22,9 @@ If you are unsure which version to use, we recommend using the precompiled relea
 
 Download the latest release for your operating system as a `.zip` file and extract it to a folder location of your choice.
 
-- [Linux](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
-- [Windows](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
-- [macOS](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/)
+- [Linux](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/download/v2.0.0/Telegram-Survey-Bot-linux-x64.zip)
+- [Windows](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/download/v2.0.0/Telegram-Survey-Bot-macos-arm64.zip)
+- [macOS](https://github.com/FinnWilden/Telegram-Survey-Bot/releases/download/v2.0.0/Telegram-Survey-Bot-windows-x64.zip)
 
 
 ## Next Step
