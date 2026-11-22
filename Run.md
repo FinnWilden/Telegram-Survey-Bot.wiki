@@ -113,12 +113,17 @@ Switch between the views by pressing a single key (no Enter needed):
 
 | Key | View |
 |-----|------|
-| `d` | **Dashboard:** number of participants in total and currently subscribed, time of the first and the latest registration, and the number of sent messages (start, daily and end links, other messages). With participant numbers switched on, it also shows how many numbers have been assigned and their length. |
-| `p` | **Participants:** one row per participant with Telegram ID, participant number (if switched on), first and latest registration, status (subscribed or unsubscribed), the answers given during subscription (condition, wake-up time, time difference to the computer running the bot), number of messages received and the time of the latest message. |
+| `d` | **Dashboard:** number of participants in total and how many of them are active, finished or unsubscribed, time of the first and the latest registration, and the number of sent messages (start, daily and end links, other messages). With participant numbers switched on, it also shows how many numbers have been assigned and their length. |
+| `p` | **Participants:** one row per participant with Telegram ID, participant number (if switched on), first and latest registration, status (active, finished or unsubscribed, see below), the answers given during subscription (condition, wake-up time, time difference to the computer running the bot), number of messages received and the time of the latest message. |
 | `v` | **Delivery history:** the 100 most recent messages sent by the bot with time, Telegram ID and type (start link, daily link, end link, end reminder, other bot message). |
 | `n` / `b` | Next / previous page in the participant and delivery views. |
 
-The labels in the operator console are currently in German (for example `Teilnehmende` = participants, `Aktiv` / `Abgemeldet` = subscribed / unsubscribed, `Nr.` = participant number, `Kond.` = condition, `Weckzeit` = wake-up time, `Versatz` = time difference).
+The labels in the operator console are currently in German (for example `Teilnehmende` = participants, `Aktiv` / `Beendet` / `Abgemeldet` = active / finished / unsubscribed, `Nr.` = participant number, `Kond.` = condition, `Weckzeit` = wake-up time, `Versatz` = time difference).
+
+Each participant has one of three statuses:
+- **Aktiv (active):** subscribed, and survey links or an end survey reminder are still to come.
+- **Beendet (finished):** subscribed, but all survey dates are over. The participant still counts as subscribed and cannot subscribe a second time.
+- **Abgemeldet (unsubscribed):** the participant sent `/unsubscribe`.
 
 Long tables are split into pages that fit the window height. In narrow windows, some columns of the participant view are hidden; the participant number, condition, wake-up time and time difference always stay visible. Make the window wider to see all columns.
 
@@ -130,7 +135,7 @@ The operator console is only shown when the bot runs in an interactive terminal.
 
 # Reset Participants or Start a New Study
 
-The bot stores all participants and their survey dates in the file `db/userIdDb.db`. A participant stays registered until they unsubscribe, **even after all of their survey dates are over**. If someone sends `/subscribe` again, for example because you used the same bot for an earlier test, they get the message that they are already subscribed.
+The bot stores all participants and their survey dates in the file `db/userIdDb.db`. A participant stays registered until they unsubscribe, **even after all of their survey dates are over**; the operator console then shows them as `Beendet` (finished). If someone sends `/subscribe` again, for example because you used the same bot for an earlier test, they get the message that they are already subscribed.
 
 
 ## Re-register a Single Participant
