@@ -150,6 +150,46 @@ Given the example above and a participant entering `08:00` as the wake-up time:
 > **NOTE:** Day and time calculation can be combined. You can calculate survey times based on wake-up times and survey days based on subscription dates simultaneously.
 
 
+### Combining Survey Days and Survey Times
+
+The **days** and the **times** of the surveys are configured independently. `useDayCalculation` only decides which days are used, `useTimeCalculation` only decides which times are used. All four combinations are possible:
+
+| | `useTimeCalculation: false` | `useTimeCalculation: true` |
+|---|---|---|
+| **`useDayCalculation: false`** | Fixed dates (`daily_dates`, `end_dates`) at fixed times (`daily_times`, `end_times`) | Fixed dates at times based on the wake-up time |
+| **`useDayCalculation: true`** | Days after subscription (`daily_SurveyDays`, `end_SurveyDays`) at fixed times (`daily_times`, `end_times`) | Days after subscription at times based on the wake-up time |
+
+**Day calculation with fixed times** is useful when every participant should start on their own day, but all surveys should be sent at the same clock times. Each list in `daily_times` belongs to the survey day at the same position in `daily_SurveyDays`:
+
+```yaml
+# rest of the file...
+useDayCalculation: true
+dayCalculationSettings:
+  daily_SurveyDays: [1, 2, 5]
+  end_SurveyDays: [7]
+daily_times:
+  - ["09:00", "18:00"]           # times for day 1
+  - ["12:00"]                    # times for day 2
+  - ["08:30", "13:00", "20:00"]  # times for day 5
+end_times:
+  - ["10:00"]                    # times for day 7
+useTimeCalculation: false
+# rest of the file...
+```
+
+A participant who subscribes on `2020-01-01` receives daily surveys on:
+- `2020-01-02` at `09:00` and `18:00`
+- `2020-01-03` at `12:00`
+- `2020-01-06` at `08:30`, `13:00` and `20:00`
+
+and the end survey on `2020-01-08` at `10:00`.
+
+> **NOTE:** `daily_times` must contain exactly one time list per entry in `daily_SurveyDays`, and `end_times` one per entry in `end_SurveyDays`. Otherwise the bot does not start and reports, for example, *"Not enough time lists in 'daily_times' to match number of dates in 'dayCalculationSettings.daily_SurveyDays'."*  
+> **NOTE:** The day values count from the subscription day: `0` is the day of subscription, `1` the following day.  
+> **NOTE:** `daily_times` and `end_times` are only ignored when `useTimeCalculation` is `true`. `daily_dates` and `end_dates` are only ignored when `useDayCalculation` is `true`.  
+> **NOTE:** Random time shifts (see [[Randomize Survey Times|Configure#randomize-survey-times]]) and the time zone calculation also apply to every combination.
+
+
 ## Link Deletion
 
 ```yaml
