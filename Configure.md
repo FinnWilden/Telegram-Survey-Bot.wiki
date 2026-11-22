@@ -227,7 +227,23 @@ This behavior is configured using:
 - `..._DeleteLinkTimer`
 - `..._DeleteDelayMinutes`
 
-> **NOTE:** If both `..._DeleteLinkTimer` and `..._DeleteLinkAtNewLink` are set to `true`, the first event that occurs will trigger the deletion.
+> **NOTE:** If both `..._DeleteLinkTimer` and `..._DeleteLinkAtNewLink` are set to `true`, the first event that occurs will trigger the deletion. The same applies to start links with both the deadline and the timer.
+
+With `start_DeleteLinkAtSubscriptionDeadline`, the subscription questions and answers (for example the wake-up time) are deleted at the deadline as well. To delete them right after the subscription instead, set `deleteSubscriptionSetupMessages: true`. `..._DeleteLinkAtNewLink` only deletes links of the same kind: a new daily link deletes earlier daily links, a new end link earlier end links.
+
+
+### Reliable Deletion, Also After a Restart
+
+The bot stores in its database when each link is to be deleted, and checks every 30 seconds for links that are due. A link is therefore deleted at most about 30 seconds after its time. If the bot was stopped or crashed in the meantime, it deletes all links that became due during that time right after it starts again. Planned deletions also still happen when a participant unsubscribes.
+
+> **NOTE:** **Telegram only allows bots to delete messages within 48 hours after sending them.** Links that are older can no longer be deleted and remain visible to the participant. This affects:
+> - delays of 2880 minutes (48 hours) or more in `..._DeleteDelayMinutes`,
+> - start links sent more than 48 hours before the subscription deadline,
+> - links that became due while the bot was stopped for a longer time.
+>
+> The bot warns about the first two cases in the log when it starts, and reports links that could not be deleted because of their age with a warning such as *"3 message(s) could not be deleted because they were sent more than 48 hours ago"*.
+
+> **NOTE:** Up to release `v2.0.0`, timed deletions were only kept in memory and were lost when the bot was restarted, and deleting at the subscription deadline did not delete the start links. Both are fixed in the source code version and in the next release.
 
 
 ## Randomize Survey Times

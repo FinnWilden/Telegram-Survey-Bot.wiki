@@ -181,10 +181,11 @@ Type `y` or `n` and press Enter:
 
 If there are no survey dates ahead, the bot starts without asking.
 
+Link deletions are restored as well: links that became due while the bot was stopped are deleted right after the start, as long as they were sent less than 48 hours ago (see [[Link Deletion|Configure#link-deletion]]).
+
 What a restart does **not** restore:
 
 - **Messages that were due while the bot was stopped** are not sent afterwards. Only dates that are still in the future are scheduled again. Keep the downtime short during a running study.
-- **Delayed link deletion:** Survey links that should have been deleted after a few minutes (`..._DeleteLinkTimer`) stay in the chat if the bot was restarted in between.
 - **Config changes do not move existing dates:** The survey dates of a participant are calculated once, when they subscribe. If you change dates, times or delays in the config file, this only affects participants who subscribe afterwards.
 
 > **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in the source code version and in the next release.  
