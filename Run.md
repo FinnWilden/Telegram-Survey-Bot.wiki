@@ -133,6 +133,26 @@ The operator console is only shown when the bot runs in an interactive terminal.
 > **NOTE:** The database in the `db` folder contains pseudonymous Telegram IDs, study conditions, participant numbers and delivery times. Store and share it as carefully as other study data.
 
 
+# Detailed Log Output (Debug Mode)
+
+By default, the terminal and the log file show what happens in your study: the bot starting and stopping, subscriptions and unsubscriptions, the answers given during subscription, every survey that is sent ("Send survey of type DAILY to ..."), warnings and errors.
+
+If you need to find out why something did not work as expected, start the bot with the option `--debug` at the end:
+
+```bash
+python bot.py config/config.yml --debug
+```
+
+```powershell
+.\Survey-Bot.exe config\config.yml --debug
+```
+
+The log then additionally shows internal steps, for example every survey date that is scheduled when someone subscribes, and when each scheduled job starts and finishes. This produces many more lines; use it for troubleshooting, not for normal operation.
+
+> **NOTE:** The debug mode is available in the source code version and from the next release after `v2.0.0`.  
+> **NOTE:** The bot token is never written to the log, also not in debug mode.
+
+
 # Restarting the Bot
 
 You can stop the bot at any time with `Ctrl + C` and start it again later, for example after a computer restart, a power or internet outage, or after changing texts in the config file. All participants and their survey dates are stored in the database, so a study can continue after a restart.
