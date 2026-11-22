@@ -127,6 +127,38 @@ The operator console is only shown when the bot runs in an interactive terminal.
 > **NOTE:** Participants who unsubscribe remain in the participant view and in the database together with their message history. Registration and delivery times are only recorded from this version on; for older entries they are shown as `Unbekannt` (unknown).  
 > **NOTE:** The database in the `db` folder contains pseudonymous Telegram IDs, study conditions, participant numbers and delivery times. Store and share it as carefully as other study data.
 
+
+# Reset Participants or Start a New Study
+
+The bot stores all participants and their survey dates in the file `db/userIdDb.db`. A participant stays registered until they unsubscribe, **even after all of their survey dates are over**. If someone sends `/subscribe` again, for example because you used the same bot for an earlier test, they get the message that they are already subscribed.
+
+
+## Re-register a Single Participant
+
+The participant sends these two commands to the bot:
+
+```
+/unsubscribe
+/subscribe
+```
+
+This removes their survey dates, and they go through the subscription again. The bot keeps their history, and they keep their participant number. You do not need to stop the bot for this.
+
+
+## Start Again with an Empty Database
+
+Use this after a test run and before the real study starts, or when you want to use the bot for a new study:
+
+1. Stop the bot with `Ctrl + C`.
+2. Open the `db` folder and **delete** the file `userIdDb.db`, or **move** it to another folder if you want to keep the data (for example the data of a finished study).
+3. Start the bot again. It creates a new, empty database.
+
+After that, nobody is registered any more, all participant numbers are free again, and the operator console starts from zero.
+
+> **NOTE:** Never delete or move the database while the bot is running.  
+> **NOTE:** The bot uses the `db` folder inside the folder from which it was started. Always start the bot from the same folder (the one that contains the `config` and `db` folders); otherwise it creates and uses a second database there.  
+> **NOTE:** When the bot is restarted while survey dates are still open, it asks in the terminal whether to reschedule them. Answering `n` and then `y` to the second question unsubscribes everyone, so they can subscribe again. It does not delete the participant history and participant numbers; to start completely from zero, delete the database as described above.
+
 ## Next Step
 
 [Add Participants](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Add-Participants)
