@@ -133,6 +133,24 @@ The operator console is only shown when the bot runs in an interactive terminal.
 > **NOTE:** The database in the `db` folder contains pseudonymous Telegram IDs, study conditions, participant numbers and delivery times. Store and share it as carefully as other study data.
 
 
+# Overview Files
+
+The information of the operator console is also written to files in the `export` folder (next to the `config`, `db` and `log` folders). You can open them at any time, also while the bot is running and when it runs without a terminal, for example on a server. The bot updates them every minute, when it starts and when it is stopped.
+
+| File | Content |
+|------|---------|
+| `overview.txt` | The dashboard as text: participants (active, finished, unsubscribed), first and latest registration, sent messages by type, participant numbers. Open with any text editor. |
+| `participants.csv` | All participants, one row each: Telegram ID, participant number, status (`active`, `finished`, `unsubscribed`), first and latest registration, condition, wake-up time, time difference in minutes, number of messages received and time of the latest message. |
+| `deliveries.csv` | Every message the bot has sent, oldest first: time, Telegram ID, participant number and type (`start link`, `daily link`, `end link`, `end reminder`, `bot message`). Unlike the console, this contains the complete history. |
+
+The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens them in Excel with separate columns and correct special characters. They can also be read with R (`read.csv2`), SPSS or Python.
+
+> **NOTE:** Excel shows participant numbers without leading zeros (`04711` becomes `4711`). The file itself and the survey links contain the complete number.  
+> **NOTE:** The bot overwrites these files. To edit or annotate them, work on a copy. If a file is open in Excel while the bot wants to update it, the bot skips it, writes a warning in the log, and updates it again once the file is closed.  
+> **NOTE:** The files contain the same pseudonymous data as the database. Store and share them as carefully as other study data.  
+> **NOTE:** The overview files are available in the source code version and from the next release after `v2.0.0`.
+
+
 # Detailed Log Output (Debug Mode)
 
 By default, the terminal and the log file show what happens in your study: the bot starting and stopping, subscriptions and unsubscriptions, the answers given during subscription, every survey that is sent ("Send survey of type DAILY to ..."), warnings and errors.
