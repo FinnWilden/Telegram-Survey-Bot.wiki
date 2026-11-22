@@ -133,6 +133,44 @@ The operator console is only shown when the bot runs in an interactive terminal.
 > **NOTE:** The database in the `db` folder contains pseudonymous Telegram IDs, study conditions, participant numbers and delivery times. Store and share it as carefully as other study data.
 
 
+# Restarting the Bot
+
+You can stop the bot at any time with `Ctrl + C` and start it again later, for example after a computer restart, a power or internet outage, or after changing texts in the config file. All participants and their survey dates are stored in the database, so a study can continue after a restart.
+
+When the bot starts, it checks the database for survey dates and end survey reminders that are still ahead. If there are any, it asks in the terminal:
+
+```
+--------------!!!!!!!     WARNING      !!!!!!!--------------
+
+Found 12 future survey dates. Do you want to reschedule them?
+[y/n]:
+```
+
+Type `y` or `n` and press Enter:
+
+- **`y` (normal case):** All open survey dates and end survey reminders are scheduled again, and the study continues as planned. Choose this whenever you restart the bot during a running study.
+- **`n`:** Nothing is scheduled again, and the bot asks a second question:
+
+  ```
+  Should the date entries be removed from the database?
+  If not, all previously subscribed users cannot subscribe to the bot again.
+  ```
+
+  - `y` unsubscribes all participants, so they can subscribe again. Their history and participant numbers stay in the database (see [Start Again with an Empty Database](#start-again-with-an-empty-database) to delete everything).
+  - `n` leaves everything as it is. The participants stay registered, but they receive no more survey links.
+
+If there are no survey dates ahead, the bot starts without asking.
+
+What a restart does **not** restore:
+
+- **Messages that were due while the bot was stopped** are not sent afterwards. Only dates that are still in the future are scheduled again. Keep the downtime short during a running study.
+- **Delayed link deletion:** Survey links that should have been deleted after a few minutes (`..._DeleteLinkTimer`) stay in the chat if the bot was restarted in between.
+- **Config changes do not move existing dates:** The survey dates of a participant are calculated once, when they subscribe. If you change dates, times or delays in the config file, this only affects participants who subscribe afterwards.
+
+> **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in the source code version and in the next release.  
+> **NOTE:** If the bot runs in the background without a terminal (for example as a service on a server), nobody can answer. The bot then answers `y` automatically and schedules all open dates again; it never deletes anything without an explicit answer. Up to release `v2.0.0`, the bot stopped with an error in this situation.
+
+
 # Reset Participants or Start a New Study
 
 The bot stores all participants and their survey dates in the file `db/userIdDb.db`. A participant stays registered until they unsubscribe, **even after all of their survey dates are over**; the operator console then shows them as `Beendet` (finished). If someone sends `/subscribe` again, for example because you used the same bot for an earlier test, they get the message that they are already subscribed.
@@ -162,7 +200,7 @@ After that, nobody is registered any more, all participant numbers are free agai
 
 > **NOTE:** Never delete or move the database while the bot is running.  
 > **NOTE:** The bot uses the `db` folder inside the folder from which it was started. Always start the bot from the same folder (the one that contains the `config` and `db` folders); otherwise it creates and uses a second database there.  
-> **NOTE:** When the bot is restarted while survey dates are still open, it asks in the terminal whether to reschedule them. Answering `n` and then `y` to the second question unsubscribes everyone, so they can subscribe again. It does not delete the participant history and participant numbers; to start completely from zero, delete the database as described above.
+> **NOTE:** When the bot is restarted while survey dates are still open, it asks in the terminal whether to reschedule them (see [Restarting the Bot](#restarting-the-bot)). Answering `n` and then `y` to the second question unsubscribes everyone, so they can subscribe again. It does not delete the participant history and participant numbers; to start completely from zero, delete the database as described above.
 
 ## Next Step
 
