@@ -275,37 +275,99 @@ Once the specified delay has passed after the scheduled end survey time, the bot
 
 ```yaml
 # rest of the file...
+useParticipantNumbers: true
+participantNumberDigits: 5
+
 urls:
   start_url:
-    - "https://www.surveysite.com/start_cond1/"
-    - "https://www.surveysite.com/start_cond2/"
+    - "https://www.surveysite.com/start?id={participant}"
   daily_url:
-    - "https://www.surveysite.com/daily_cond1/"
-    - "https://www.surveysite.com/daily_cond2/"
+    - "https://www.surveysite.com/daily?id={participant}"
   end_url:
-    - ["https://www.surveysite.com/end_cond1_link1/", "https://www.surveysite.com/end_cond1_link2/"]
-    - ["https://www.surveysite.com/end_cond2_link1/", "https://www.surveysite.com/end_cond2_link2/"]
-  end_url_distribution: "RANDOM"
+    - "https://www.surveysite.com/end?id={participant}"
+  end_url_distribution: "NONE"
 # rest of the file...
 ```
 
-In the `urls` section, you can define the survey URLs.
+In the `urls` section, you define the links to your start, daily, and end surveys. One URL per survey type is enough for a study with a single condition.
 
-You can use multiple URLs for different experimental conditions for:
-- start surveys
-- daily surveys
-- end surveys
+
+### Participant Numbers in Survey Links
+
+Survey tools usually need to know which participant fills out a survey, for example through a number in the link. Instead of listing one full link per participant, you write each link only once and put the placeholder `{participant}` where the participant number belongs. The bot inserts each participant's own number there.
+
+The placeholder can stand anywhere in the URL, in the middle or at the end:
+
+```yaml
+start_url:
+  - "https://www.surveysite.com/start?id={participant}&lang=en"   # in the middle
+daily_url:
+  - "https://www.surveysite.com/daily/{participant}"               # at the end
+```
+
+With `participantNumberDigits: 5`, a participant could, for example, receive these links:
+- `https://www.surveysite.com/start?id=04711&lang=en`
+- `https://www.surveysite.com/daily/04711`
+
+How the participant numbers work:
+- Every participant gets a **random number** when they receive their first survey link. No two participants get the same number.
+- `participantNumberDigits` sets the length of the number, including leading zeros (default: `5`, allowed: `1` to `18`). With `5` digits, numbers look like `04711`.
+- There is **no limit on the number of participants**. When all numbers of the configured length are taken, the next participants automatically get one digit more (for example `123456`).
+- The number is **stored permanently** and used for **all** links of that participant: start, daily, and end survey, the `/survey` command, and the end survey reminder. It stays the same when the participant unsubscribes and subscribes again, when the bot is restarted, and even if `participantNumberDigits` is changed later.
+- Participants who already subscribed before `useParticipantNumbers` was switched on get their number with their next survey link.
+
+> **NOTE:** While `useParticipantNumbers` is `true`, **every** URL must contain `{participant}`. If a URL is missing the placeholder, the bot does not start and names the URL.  
+> **NOTE:** Set `useParticipantNumbers` to `false` to send all URLs exactly as written. In that case, the URLs must not contain `{participant}`. Config files without the two fields behave like `useParticipantNumbers: false`.  
+> **NOTE:** Always put URLs in quotes, as in the examples.  
+> **NOTE:** Participant numbers are available in the source code version and from the next release after `v2.0.0`. Its `config.yml` template has participant numbers switched on.
+
+The participant numbers are shown in the operator console while the bot is running (see [[Run|Run#operator-console]]).
+
+
+### Conditions
+
+You can use multiple URLs for different experimental conditions. Each additional URL in `start_url`, `daily_url`, and `end_url` adds one condition:
+
+```yaml
+# rest of the file...
+urls:
+  start_url:
+    - "https://www.surveysite.com/start_cond1?id={participant}"
+    - "https://www.surveysite.com/start_cond2?id={participant}"
+  daily_url:
+    - "https://www.surveysite.com/daily_cond1?id={participant}"
+    - "https://www.surveysite.com/daily_cond2?id={participant}"
+  end_url:
+    - "https://www.surveysite.com/end_cond1?id={participant}"
+    - "https://www.surveysite.com/end_cond2?id={participant}"
+  end_url_distribution: "NONE"
+# rest of the file...
+```
 
 Conditions can either:
 - be assigned randomly by the bot
 - or be entered manually by participants (see [[General fields| Configure#General fields]])
 
-You can also define multiple end survey links per condition.
+> **NOTE:** Each URL field (`start_url`, `daily_url`, and `end_url`) must contain the same number of conditions.
 
-The following distribution strategies are available:
+
+### Several End Survey Links per Condition
+
+If you want to send a different end survey link on different end survey days or times, write the end URLs of a condition as a list in square brackets:
+
+```yaml
+# rest of the file...
+  end_url:
+    - ["https://www.surveysite.com/end_cond1_link1?id={participant}", "https://www.surveysite.com/end_cond1_link2?id={participant}"]
+    - ["https://www.surveysite.com/end_cond2_link1?id={participant}", "https://www.surveysite.com/end_cond2_link2?id={participant}"]
+  end_url_distribution: "DAY"
+# rest of the file...
+```
+
+The `end_url_distribution` field decides which link of the list is used:
 
 - **NONE:**  
-  Only the first link in each list is used.
+  One end link per condition. Write it as a plain URL without brackets.
 
 - **DAY:**  
   A different link is used for each end survey day.
@@ -319,9 +381,8 @@ The following distribution strategies are available:
 - **RANDOM:**  
   Links are selected randomly.
 
-The strategy is configured using the `end_url_distribution` field.
-
-> **NOTE:** Each URL field (`start`, `daily`, and `end`) must contain the same number of conditions.
+> **NOTE:** With `DAY`, `TIME`, and `MIXED`, the number of links per condition must match the number of end survey days, times, or both. The bot checks this when it starts.  
+> **NOTE:** With a single end link per condition, the square brackets are not needed. `- "https://..."` and `- ["https://..."]` mean the same.
 
 
 ## Texts

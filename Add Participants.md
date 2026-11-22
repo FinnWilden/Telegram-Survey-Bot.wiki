@@ -29,3 +29,7 @@ and then
 /survey
 ```
 The bot will then guide participants through the remaining setup process (for example wake-up time, timezone, or condition selection depending on your bot configuration).
+
+## Follow the Registrations
+
+While the bot is running, you can see in the [operator console](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Run#operator-console) who has subscribed, which answers they gave during subscription, their participant number, and which survey links they have received.
