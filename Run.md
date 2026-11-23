@@ -117,6 +117,8 @@ Switch between the views by pressing a single key (no Enter needed):
 | `p` | **Participants:** one row per participant with Telegram ID, participant number (if switched on), first and latest registration, status (active, finished or unsubscribed, see below), the answers given during subscription (condition, wake-up time, time difference to the computer running the bot), number of messages received and the time of the latest message. |
 | `v` | **Delivery history:** the 100 most recent messages sent by the bot with time, Telegram ID and type (start link, daily link, end link, end reminder, other bot message). |
 | `n` / `b` | Next / previous page in the participant and delivery views. |
+| `u` | **New survey:** close the running survey and start a new one with the same config, for example after a test run. The bot asks for a confirmation first (`j` = yes, any other key = cancel). See [Start a New Survey from the Operator Console](#start-a-new-survey-from-the-operator-console). |
+| `Ctrl + C` | Stop the bot. The bar at the bottom of the operator console always shows this. |
 
 The labels in the operator console are currently in German (for example `Teilnehmende` = participants, `Aktiv` / `Beendet` / `Abgemeldet` = active / finished / unsubscribed, `Nr.` = participant number, `Kond.` = condition, `Weckzeit` = wake-up time, `Versatz` = time difference).
 
@@ -194,7 +196,7 @@ Type `y` or `n` and press Enter:
   If not, all previously subscribed users cannot subscribe to the bot again.
   ```
 
-  - `y` unsubscribes all participants, so they can subscribe again. Their history and participant numbers stay in the database (see [Start Again with an Empty Database](#start-again-with-an-empty-database) to delete everything).
+  - `y` unsubscribes all participants, so they can subscribe again. Their history and participant numbers stay in the database (to start completely from zero, see [Start a New Survey from the Operator Console](#start-a-new-survey-from-the-operator-console)).
   - `n` leaves everything as it is. The participants stay registered, but they receive no more survey links.
 
 If there are no survey dates ahead, the bot starts without asking.
@@ -227,9 +229,33 @@ The participant sends these two commands to the bot:
 This removes their survey dates, and they go through the subscription again. The bot keeps their history, and they keep their participant number. You do not need to stop the bot for this.
 
 
-## Start Again with an Empty Database
+## Start a New Survey from the Operator Console
 
-Use this after a test run and before the real study starts, or when you want to use the bot for a new study:
+Use this after a test run and before the real study starts, or when you want to use the bot for a new survey. The bot keeps running; you do not need to stop it.
+
+> **NOTE:** This function is available in the source code version and from the next release after `v2.0.0`.
+
+1. Press `u` in the operator console.
+2. The bot shows what will happen, including how many participants are still active. Press `j` to confirm, or any other key to cancel.
+
+Then the bot:
+- saves the complete database as `db/userIdDb_abgeschlossen_<date>_<time>.db` (`abgeschlossen` = closed), for example `db/userIdDb_abgeschlossen_2026-11-23_14-05.db`,
+- saves the overview files of the old survey in the folder `export/abgeschlossen_<date>_<time>/`,
+- continues with an empty database: nobody is registered any more, all planned survey dates and end survey reminders of the old survey are removed, and the operator console starts from zero,
+- lets everyone subscribe again with `/subscribe`; participant numbers are assigned anew.
+
+The config file is not changed, so the new survey uses the same settings. Survey links of the old survey that are planned for deletion are still deleted on time.
+
+> **NOTE:** Participants who are still active in the old survey get no further links or reminders after this step. Only use it when the old survey is over or was a test.
+> **NOTE:** Participant numbers start again from scratch, so a number of the old survey can be given to someone else in the new survey. If both surveys use the same survey links (for example the same SoSci Survey questionnaire), keep this in mind when you analyse the data; the saved database contains the numbers of the old survey.
+> **NOTE:** If something goes wrong while saving (for example a full disk), the bot shows the error and the old survey continues unchanged.
+
+To use a saved survey again, stop the bot, rename the current `db/userIdDb.db` and rename the saved file back to `userIdDb.db`.
+
+
+## Start Again with an Empty Database (Manually)
+
+If the operator console is not available, for example because the bot runs as a service on a server, you can do the same by hand:
 
 1. Stop the bot with `Ctrl + C`.
 2. Open the `db` folder and **delete** the file `userIdDb.db`, or **move** it to another folder if you want to keep the data (for example the data of a finished study).
@@ -239,7 +265,7 @@ After that, nobody is registered any more, all participant numbers are free agai
 
 > **NOTE:** Never delete or move the database while the bot is running.  
 > **NOTE:** The bot uses the `db` folder inside the folder from which it was started. Always start the bot from the same folder (the one that contains the `config` and `db` folders); otherwise it creates and uses a second database there.  
-> **NOTE:** When the bot is restarted while survey dates are still open, it asks in the terminal whether to reschedule them (see [Restarting the Bot](#restarting-the-bot)). Answering `n` and then `y` to the second question unsubscribes everyone, so they can subscribe again. It does not delete the participant history and participant numbers; to start completely from zero, delete the database as described above.
+> **NOTE:** When the bot is restarted while survey dates are still open, it asks in the terminal whether to reschedule them (see [Restarting the Bot](#restarting-the-bot)). Answering `n` and then `y` to the second question unsubscribes everyone, so they can subscribe again. It does not delete the participant history and participant numbers; to start completely from zero, use `u` in the operator console or delete the database as described above.
 
 ## Next Step
 
