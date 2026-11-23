@@ -204,6 +204,7 @@ linkDeletionSettings:
   end_DeleteLinkAtNewLink: false
   end_DeleteLinkTimer: true
   end_DeleteDelayMinutes: 30
+  deleteOldLinksBeforeNewLink: false
 # rest of the file...
 ```
 
@@ -230,6 +231,27 @@ This behavior is configured using:
 > **NOTE:** If both `..._DeleteLinkTimer` and `..._DeleteLinkAtNewLink` are set to `true`, the first event that occurs will trigger the deletion. The same applies to start links with both the deadline and the timer.
 
 With `start_DeleteLinkAtSubscriptionDeadline`, the subscription questions and answers (for example the wake-up time) are deleted at the deadline as well. To delete them right after the subscription instead, set `deleteSubscriptionSetupMessages: true`. `..._DeleteLinkAtNewLink` only deletes links of the same kind: a new daily link deletes earlier daily links, a new end link earlier end links.
+
+
+### Only Show the Newest Link
+
+With the settings above, a link can still be visible when the next link arrives. For example, a start link that is deleted 4 hours after sending is still shown when the first daily link comes 1 hour later, or the last daily link of a day is still shown when the end link arrives. Sometimes this is intended; often it is not.
+
+To make sure that participants only ever see the newest link, set:
+
+```yaml
+linkDeletionSettings:
+  # ...the other settings...
+  deleteOldLinksBeforeNewLink: true
+```
+
+Then, right before a new survey link is sent to a participant, the bot deletes all of their older start, daily and end links that are still shown, no matter of which kind. This also applies to links sent with `/survey` and to the end link that is sent again after answering "No" to the end survey reminder. The other settings still apply in addition: a timer can delete a link earlier, for example when there are several hours between two links.
+
+If the setting is missing in your config file, it counts as `false`, so older config files keep working unchanged.
+
+> **NOTE:** The bot checks your settings when it starts. If a link would still be shown when the next one arrives, it writes a warning such as *"Survey links overlap: ... start link -> daily link: the start link is deleted 20 min after sending, the next link comes after 3 min"*. It names every kind of overlap it found. If the overlap is intended, you can ignore the warning; otherwise switch on `deleteOldLinksBeforeNewLink` or shorten the delays. With `useTimeCalculation`, the bot assumes that a participant subscribes at the wake-up time they enter; without it, the subscription time is not known in advance, so the start link is not checked. Random time shifts are not included.
+
+> **NOTE:** `deleteOldLinksBeforeNewLink` is available in the source code version and from the next release after `v2.0.0`.
 
 
 ### Reliable Deletion, Also After a Restart
