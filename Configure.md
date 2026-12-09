@@ -47,9 +47,13 @@ In the `api_token` field, you must insert the bot API token as a `String`. You r
 
 The `participantsEnterCondition` field defines whether participants enter their condition themselves or whether the bot assigns the condition randomly. If set to `true`, the bot will ask participants for their condition during the subscription process. With `uniqueConditions: true`, the bot gives every condition to one participant only; when all conditions are taken, further participants receive the text `subscribe_max_participants`. `uniqueConditions` cannot be combined with `participantsEnterCondition: true`.
 
-With `useTimeZoneCalculation: true`, the bot asks participants for their current date and time during the subscription and sends all surveys in the participant's time zone.
+With `useTimeZoneCalculation: true`, the bot asks participants for their current date and time during the subscription (text `subscribe_timezone`) and sends all surveys at the times on the participant's own clock: a survey for `09:00` comes at 09:00 on every participant's clock, wherever they are. Wake-up times, fixed `dates` and the days after the subscription (`surveyDays`) also count on the participant's clock. Without this setting, all times are on the clock of the computer running the bot. The subscription period (`subscription_start_date`, `subscription_deadline`) is always on the computer's clock.
 
 The last three fields are `Boolean` values.
+
+> **NOTE:** If the date and time a participant enters differ from the computer's clock by 5 minutes or less, the bot treats both clocks as the same. The bot stores the time difference once, at the subscription. If the clocks of the participant and the computer switch to or from daylight saving time on different dates, the surveys come one hour off during that period.
+
+> **NOTE:** Up to release `v2.0.0`, the time zone calculation shifted the surveys in the wrong direction: a participant one hour ahead got a survey for `09:00` at `11:00` on their clock, and a participant one hour behind got it two hours too early or, if that time had already passed, not at all. This is fixed in the source code version and in the next release.
 
 > **NOTE:** The field `surveyCommandEnabled` no longer exists. The `/survey` command is switched on at the daily survey whose link it sends, see [[Survey Command|Configure#survey-command]].
 
@@ -206,9 +210,15 @@ The four combinations:
         randomTimeShiftMinutes: 10
 ```
 
-With `randomTimeShiftMinutes`, a survey is sent at a random time around its scheduled time. If it is set to `10` and the scheduled time is `10:00`, the survey is sent randomly between `09:50` and `10:10`. Without the field, the survey is sent exactly on time.
+With `randomTimeShiftMinutes`, a survey is sent at a random time around its scheduled time. If it is set to `10` and the scheduled time is `10:00`, the survey is sent randomly between `09:50` and `10:10`. Without the field or with `0`, the survey is sent exactly on time.
 
-> **NOTE:** Only positive integer values are allowed. Time randomization works both with and without time calculation, and each survey has its own value.
+The random time is drawn once for each scheduled time, not for each participant: all participants who are due at the same time get the survey at the same random moment. Participants with different times, for example because they entered different wake-up times, each get their own random time.
+
+The random shift never moves a survey into the past. If a participant subscribes shortly before a survey, it comes at the earliest about one minute after the subscription: for example, a survey planned 3 minutes after the subscription with `randomTimeShiftMinutes: 10` is sent between 1 and 13 minutes after the subscription.
+
+> **NOTE:** Only whole numbers of `0` or more are allowed. Time randomization works both with and without time calculation, and each survey has its own value.
+
+> **NOTE:** Up to release `v2.0.0`, surveys were only shifted to later times, by 0 to `randomTimeShiftMinutes` minutes. This is fixed in the source code version and in the next release.
 
 
 ### Several Surveys per Day
@@ -333,7 +343,9 @@ linkDeletionSettings:
   deleteOldLinksBeforeNewLink: false
 ```
 
-With `deleteSubscriptionSetupMessages: true`, the subscription questions and answers (for example the wake-up time) are deleted right after the subscription. Otherwise they are deleted at the subscription deadline if a start survey has `deleteAtSubscriptionDeadline: true`. `deleteOldLinksBeforeNewLink` is described in the next section.
+With `deleteSubscriptionSetupMessages: true`, the subscription questions and the participant's answers (for example the wake-up time, including mistyped answers the bot asked again for) are deleted right after the last answer, before the start links are sent. Otherwise they are deleted at the subscription deadline if a start survey has `deleteAtSubscriptionDeadline: true`. `deleteOldLinksBeforeNewLink` is described in the next section.
+
+> **NOTE:** Up to release `v2.0.0`, only the questions and mistyped answers were deleted; the valid answers stayed in the chat. This is fixed in the source code version and in the next release.
 
 
 ### Only Show the Newest Link

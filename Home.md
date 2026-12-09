@@ -15,11 +15,16 @@ This wiki explains how to install, configure, and run the bot.
 > This guide is written for researchers and students with limited programming experience.
 
 
+## Time Zones
+
+All survey times are on the clock of the computer running the bot. If your participants live in other time zones, switch on `useTimeZoneCalculation` (see [Configure the Telegram Survey Bot Tool](https://github.com/FinnWilden/Telegram-Survey-Bot/wiki/Configure#general-fields)): the bot then asks every participant for their current date and time and sends the surveys at the times on the participant's own clock.
+
+> **NOTE:** Up to release `v2.0.0`, `useTimeZoneCalculation` shifted the surveys in the wrong direction. This is fixed in the source code version and in the next release.
+
+
 ## Current Issues
 
-Please note that the calculation of survey times currently depends on the time zone of the server running the bot script. If participants and the server are located in different time zones, this can cause problems. We are currently working on fixing this issue.
-
-If you find another issue, please open an issue directly on the GitHub page.
+If you find an issue, please open an issue directly on the GitHub page.
 
 
 ## Requirements

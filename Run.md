@@ -122,6 +122,8 @@ Switch between the views by pressing a single key (no Enter needed):
 
 The labels in the operator console are currently in German (for example `Teilnehmende` = participants, `Aktiv` / `Beendet` / `Abgemeldet` = active / finished / unsubscribed, `Nr.` = participant number, `Kond.` = condition, `Weckzeit` = wake-up time, `Versatz` = time difference).
 
+The time difference is only filled in with `useTimeZoneCalculation`, otherwise it shows `–`. `+1:00 h` means that the participant's clock is one hour ahead of the computer running the bot, `-1:00 h` that it is one hour behind, and `+0:00 h` that both clocks show the same time.
+
 Each participant has one of three statuses:
 - **Aktiv (active):** subscribed, and survey links or reminders are still to come.
 - **Beendet (finished):** subscribed, but all survey dates are over. The participant still counts as subscribed and cannot subscribe a second time.
@@ -142,7 +144,7 @@ The information of the operator console is also written to files in the `export`
 | File | Content |
 |------|---------|
 | `overview.txt` | The dashboard as text: participants (active, finished, unsubscribed), first and latest registration, sent messages by type and survey, participant numbers. Open with any text editor. |
-| `participants.csv` | All participants, one row each: Telegram ID, participant number, status (`active`, `finished`, `unsubscribed`), first and latest registration, condition, wake-up time, time difference in minutes, number of messages received and time of the latest message. |
+| `participants.csv` | All participants, one row each: Telegram ID, participant number, status (`active`, `finished`, `unsubscribed`), first and latest registration, condition, wake-up time, time difference in minutes (for example `-60`: the participant's clock is one hour behind; empty without `useTimeZoneCalculation`), number of messages received and time of the latest message. |
 | `deliveries.csv` | Every message the bot has sent, oldest first: time, Telegram ID, participant number, type (`start link`, `daily link`, `end link`, `reminder`, `bot message`) and the name of the survey (column `survey`, empty for other messages and for messages of versions before the `surveys` section). Unlike the console, this contains the complete history. |
 
 The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens them in Excel with separate columns and correct special characters. They can also be read with R (`read.csv2`), SPSS or Python.
