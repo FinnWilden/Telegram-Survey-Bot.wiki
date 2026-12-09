@@ -113,9 +113,9 @@ Switch between the views by pressing a single key (no Enter needed):
 
 | Key | View |
 |-----|------|
-| `d` | **Dashboard:** number of participants in total and how many of them are active, finished or unsubscribed, time of the first and the latest registration, and the number of sent messages (start, daily and end links, other messages). With participant numbers switched on, it also shows how many numbers have been assigned and their length. |
+| `d` | **Dashboard:** number of participants in total and how many of them are active, finished or unsubscribed, time of the first and the latest registration, and the number of sent messages (start, daily and end links, each also per survey, and other messages). With participant numbers switched on, it also shows how many numbers have been assigned and their length. |
 | `p` | **Participants:** one row per participant with Telegram ID, participant number (if switched on), first and latest registration, status (active, finished or unsubscribed, see below), the answers given during subscription (condition, wake-up time, time difference to the computer running the bot), number of messages received and the time of the latest message. |
-| `v` | **Delivery history:** the 100 most recent messages sent by the bot with time, Telegram ID and type (start link, daily link, end link, end reminder, other bot message). |
+| `v` | **Delivery history:** the 100 most recent messages sent by the bot with time, Telegram ID and type with the name of the survey (for example `Tages-Link (morning)` = daily link of the survey "morning", `Erinnerung (end)` = reminder of the survey "end"). |
 | `n` / `b` | Next / previous page in the participant and delivery views. |
 | `u` | **New survey:** close the running survey and start a new one with the same config, for example after a test run. The bot asks for a confirmation first (`j` = yes, any other key = cancel). See [Start a New Survey from the Operator Console](#start-a-new-survey-from-the-operator-console). |
 | `Ctrl + C` | Stop the bot. The bar at the bottom of the operator console always shows this. |
@@ -123,7 +123,7 @@ Switch between the views by pressing a single key (no Enter needed):
 The labels in the operator console are currently in German (for example `Teilnehmende` = participants, `Aktiv` / `Beendet` / `Abgemeldet` = active / finished / unsubscribed, `Nr.` = participant number, `Kond.` = condition, `Weckzeit` = wake-up time, `Versatz` = time difference).
 
 Each participant has one of three statuses:
-- **Aktiv (active):** subscribed, and survey links or an end survey reminder are still to come.
+- **Aktiv (active):** subscribed, and survey links or reminders are still to come.
 - **Beendet (finished):** subscribed, but all survey dates are over. The participant still counts as subscribed and cannot subscribe a second time.
 - **Abgemeldet (unsubscribed):** the participant sent `/unsubscribe`.
 
@@ -141,9 +141,9 @@ The information of the operator console is also written to files in the `export`
 
 | File | Content |
 |------|---------|
-| `overview.txt` | The dashboard as text: participants (active, finished, unsubscribed), first and latest registration, sent messages by type, participant numbers. Open with any text editor. |
+| `overview.txt` | The dashboard as text: participants (active, finished, unsubscribed), first and latest registration, sent messages by type and survey, participant numbers. Open with any text editor. |
 | `participants.csv` | All participants, one row each: Telegram ID, participant number, status (`active`, `finished`, `unsubscribed`), first and latest registration, condition, wake-up time, time difference in minutes, number of messages received and time of the latest message. |
-| `deliveries.csv` | Every message the bot has sent, oldest first: time, Telegram ID, participant number and type (`start link`, `daily link`, `end link`, `end reminder`, `bot message`). Unlike the console, this contains the complete history. |
+| `deliveries.csv` | Every message the bot has sent, oldest first: time, Telegram ID, participant number, type (`start link`, `daily link`, `end link`, `reminder`, `bot message`) and the name of the survey (column `survey`, empty for other messages and for messages of versions before the `surveys` section). Unlike the console, this contains the complete history. |
 
 The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens them in Excel with separate columns and correct special characters. They can also be read with R (`read.csv2`), SPSS or Python.
 
@@ -155,7 +155,7 @@ The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens t
 
 # Detailed Log Output (Debug Mode)
 
-By default, the terminal and the log file show what happens in your study: the bot starting and stopping, subscriptions and unsubscriptions, the answers given during subscription, every survey that is sent ("Send survey of type DAILY to ..."), warnings and errors.
+By default, the terminal and the log file show what happens in your study: the bot starting and stopping, subscriptions and unsubscriptions, the answers given during subscription, every survey that is sent ("Send daily survey 'morning' to ..."), warnings and errors.
 
 If you need to find out why something did not work as expected, start the bot with the option `--debug` at the end:
 
@@ -177,7 +177,7 @@ The log then additionally shows internal steps, for example every survey date th
 
 You can stop the bot at any time with `Ctrl + C` and start it again later, for example after a computer restart, a power or internet outage, or after changing texts in the config file. All participants and their survey dates are stored in the database, so a study can continue after a restart.
 
-When the bot starts, it checks the database for survey dates and end survey reminders that are still ahead. If there are any, it asks in the terminal:
+When the bot starts, it checks the database for survey dates and reminders that are still ahead. If there are any, it asks in the terminal:
 
 ```
 --------------!!!!!!!     WARNING      !!!!!!!--------------
@@ -188,7 +188,7 @@ Found 12 future survey dates. Do you want to reschedule them?
 
 Type `y` or `n` and press Enter:
 
-- **`y` (normal case):** All open survey dates and end survey reminders are scheduled again, and the study continues as planned. Choose this whenever you restart the bot during a running study.
+- **`y` (normal case):** All open survey dates and reminders are scheduled again, and the study continues as planned. Choose this whenever you restart the bot during a running study.
 - **`n`:** Nothing is scheduled again, and the bot asks a second question:
 
   ```
@@ -207,6 +207,7 @@ What a restart does **not** restore:
 
 - **Messages that were due while the bot was stopped** are not sent afterwards. Only dates that are still in the future are scheduled again. Keep the downtime short during a running study.
 - **Config changes do not move existing dates:** The survey dates of a participant are calculated once, when they subscribe. If you change dates, times or delays in the config file, this only affects participants who subscribe afterwards.
+- **Dates of renamed or removed surveys are not sent:** Survey dates and reminders are stored with the name of their survey. If a survey is no longer in the config under that name, its dates are skipped, and the bot writes a warning such as *"3 stored survey date(s) or reminder(s) belong to surveys that are not in the config, so they are not sent: 'lunch' (3)."* Keep the survey names unchanged during a running study.
 
 > **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in the source code version and in the next release.  
 > **NOTE:** If the bot runs in the background without a terminal (for example as a service on a server), nobody can answer. The bot then answers `y` automatically and schedules all open dates again; it never deletes anything without an explicit answer. Up to release `v2.0.0`, the bot stopped with an error in this situation.
@@ -241,7 +242,7 @@ Use this after a test run and before the real study starts, or when you want to 
 Then the bot:
 - saves the complete database as `db/userIdDb_abgeschlossen_<date>_<time>.db` (`abgeschlossen` = closed), for example `db/userIdDb_abgeschlossen_2026-11-23_14-05.db`,
 - saves the overview files of the old survey in the folder `export/abgeschlossen_<date>_<time>/`,
-- continues with an empty database: nobody is registered any more, all planned survey dates and end survey reminders of the old survey are removed, and the operator console starts from zero,
+- continues with an empty database: nobody is registered any more, all planned survey dates and reminders of the old survey are removed, and the operator console starts from zero,
 - lets everyone subscribe again with `/subscribe`; participant numbers are assigned anew.
 
 The config file is not changed, so the new survey uses the same settings. Survey links of the old survey that are planned for deletion are still deleted on time.
