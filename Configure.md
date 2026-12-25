@@ -72,6 +72,32 @@ The `subscription_start_date` and `subscription_deadline` fields define the regi
 > **NOTE:** These timestamps must be entered in the format `YYYY-mm-dd HH:MM`.
 
 
+## Late Survey Links
+
+If a survey link or reminder cannot be sent on time, the bot sends it as soon as possible, but at most 15 minutes late. This happens for example when the internet connection is interrupted, when Telegram asks the bot to send more slowly, when the computer was asleep, or when the bot was being restarted.
+
+You only need a setting if you want a different limit:
+
+```yaml
+# rest of the file...
+maxSendDelayMinutes: 30
+# rest of the file...
+```
+
+`maxSendDelayMinutes` is the number of minutes a survey link or reminder may be late, a whole number of `1` or more. Without this field, the limit is `15`.
+
+- After a network problem, the bot tries again every 30 seconds, and only for the participants who have not received the message yet.
+- When the limit is over, the link is not sent any more, and the log says which survey and which participants were affected: *"The daily survey 'morning' planned for 2027-03-02-08:30 was not sent to 2 participant(s) ..."*
+- If a participant has blocked the bot, the bot does not try again.
+- If a survey has `randomTimeShiftMinutes`, the limit counts from the latest possible send time: a survey planned for `10:00` with a shift of `10` and a limit of `15` is sent until `10:25` at the latest.
+
+Choose a limit that fits your study. For momentary assessments, a link that arrives much later no longer measures the intended moment. For a diary in the evening, `60` or more can be fine. If the limit is longer than the time between two surveys, participants can receive several links at once after an outage.
+
+> **NOTE:** If the connection breaks at the exact moment a message is delivered, the bot may not learn that it arrived and sends it a second time. This is rare; the second link belongs to the same survey and carries the same participant number.  
+> **NOTE:** This applies to daily and end surveys and to reminders. Messages the bot sends in direct reply to a participant, such as the start links after `/subscribe`, are not repeated.  
+> **NOTE:** This setting is available in the source code version and from the next release after `v2.0.0`. Before, a link was lost for everyone if it was more than one second late, and was not tried again after a network problem.
+
+
 ## Surveys
 
 All surveys of your study are defined in the `surveys` section. It has three groups:

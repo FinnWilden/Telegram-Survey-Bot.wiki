@@ -179,12 +179,12 @@ The log then additionally shows internal steps, for example every survey date th
 
 You can stop the bot at any time with `Ctrl + C` and start it again later, for example after a computer restart, a power or internet outage, or after changing texts in the config file. All participants and their survey dates are stored in the database, so a study can continue after a restart.
 
-When the bot starts, it checks the database for survey dates and reminders that are still ahead. If there are any, it asks in the terminal:
+When the bot starts, it checks the database for survey dates and reminders that are still to be sent. If there are any, it asks in the terminal:
 
 ```
 --------------!!!!!!!     WARNING      !!!!!!!--------------
 
-Found 12 future survey dates. Do you want to reschedule them?
+Found 12 open survey dates. Do you want to reschedule them?
 [y/n]:
 ```
 
@@ -201,13 +201,13 @@ Type `y` or `n` and press Enter:
   - `y` unsubscribes all participants, so they can subscribe again. Their history and participant numbers stay in the database (to start completely from zero, see [Start a New Survey from the Operator Console](#start-a-new-survey-from-the-operator-console)).
   - `n` leaves everything as it is. The participants stay registered, but they receive no more survey links.
 
-If there are no survey dates ahead, the bot starts without asking.
+If there are no open survey dates, the bot starts without asking. Links that were already sent are never sent again by a restart.
 
 Link deletions are restored as well: links that became due while the bot was stopped are deleted right after the start, as long as they were sent less than 48 hours ago (see [[Link Deletion|Configure#link-deletion]]).
 
 What a restart does **not** restore:
 
-- **Messages that were due while the bot was stopped** are not sent afterwards. Only dates that are still in the future are scheduled again. Keep the downtime short during a running study.
+- **Messages that became due too long ago:** Survey links and reminders that became due while the bot was stopped are sent right after the start if they are at most 15 minutes late (adjustable, see [[Late Survey Links|Configure#late-survey-links]]). Older ones are not sent any more; the bot lists them in a warning such as *"While the bot was not running, survey links or reminders became due ... They are not sent any more: link of 'morning' (12)."* Keep the downtime short during a running study.
 - **Config changes do not move existing dates:** The survey dates of a participant are calculated once, when they subscribe. If you change dates, times or delays in the config file, this only affects participants who subscribe afterwards.
 - **Dates of renamed or removed surveys are not sent:** Survey dates and reminders are stored with the name of their survey. If a survey is no longer in the config under that name, its dates are skipped, and the bot writes a warning such as *"3 stored survey date(s) or reminder(s) belong to surveys that are not in the config, so they are not sent: 'lunch' (3)."* Keep the survey names unchanged during a running study.
 
