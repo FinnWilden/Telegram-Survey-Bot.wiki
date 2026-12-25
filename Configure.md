@@ -555,11 +555,30 @@ texts:
 | `unsubscribe` | answer to `/unsubscribe` | You will no longer get reminders for surveys. | Du bist abgemeldet und bekommst keine Umfragen mehr. |
 | `survey_reply` | sent with the link of `/survey` | Here is your survey link. | Hier ist dein Umfrage-Link. |
 | `survey_not_subscribed` | `/survey` before subscribing | You are not subscribed yet. Please send /subscribe first. | Du bist noch nicht angemeldet. Bitte sende zuerst /subscribe. |
+| `unknown_message` | answer to every message the bot does not understand | Sorry, I cannot do anything with this message. I am only here to send out the questionnaires. If you have any questions, please contact the authors of the study. | Mit dieser Nachricht kann ich leider nichts anfangen. Ich bin nur dazu da, die Fragebögen zu verschicken. Bei Fragen wende dich bitte an die Verantwortlichen der Studie. |
 | `reminderYes` | button of every reminder | Yes | Ja |
 | `reminderNo` | button of every reminder | No | Nein |
 
 > **NOTE:** The bot adds the expected format to the three questions `subscribe_wakeup_time`, `subscribe_timezone` and `subscribe_condition`, for example `(HH:MM)`.  
 > **NOTE:** Always put texts in quotes. Without quotes, YAML reads `Yes` and `No` as `true` and `false`.
+
+
+### Messages the Bot Does Not Understand
+
+Participants sometimes write to the bot, for example when they have a question. The bot answers every such message with the text `unknown_message`. This includes photos, stickers, voice messages and unknown commands. It is a good idea to write in this text how participants can reach you:
+
+```yaml
+# rest of the file...
+texts:
+  unknown_message: "Sorry, I cannot answer messages. If you have questions about the study, please write to study@example.com."
+# rest of the file...
+```
+
+If the bot should not answer at all, use an empty text: `unknown_message: ""`.
+
+> **NOTE:** The bot does not forward or store these messages. The log only says that a message arrived and from which Telegram ID.  
+> **NOTE:** While the bot is asking for the wake-up time, the condition or the time zone, it repeats its question instead. In groups, it does not answer.  
+> **NOTE:** This answer is available in the source code version and from the next release after `v2.0.0`. Before, the bot did not react to such messages.
 
 
 ## Help Command
