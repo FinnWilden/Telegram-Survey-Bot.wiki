@@ -115,25 +115,25 @@ Switch between the views by pressing a single key (no Enter needed):
 |-----|------|
 | `d` | **Dashboard:** number of participants in total and how many of them are active, finished or unsubscribed, time of the first and the latest registration, and the number of sent messages (start, daily and end links, each also per survey, and other messages). With participant numbers switched on, it also shows how many numbers have been assigned and their length. |
 | `p` | **Participants:** one row per participant with Telegram ID, participant number (if switched on), first and latest registration, status (active, finished or unsubscribed, see below), the answers given during subscription (condition, wake-up time, time difference to the computer running the bot), number of messages received and the time of the latest message. |
-| `v` | **Delivery history:** the 100 most recent messages sent by the bot with time, Telegram ID and type with the name of the survey (for example `Tages-Link (morning)` = daily link of the survey "morning", `Erinnerung (end)` = reminder of the survey "end"). |
+| `v` | **Delivery history:** the 100 most recent messages sent by the bot with time, Telegram ID and type with the name of the survey (for example `Daily link (morning)` = daily link of the survey "morning", `Reminder (end)` = reminder of the survey "end"). |
 | `n` / `b` | Next / previous page in the participant and delivery views. |
-| `u` | **New survey:** close the running survey and start a new one with the same config, for example after a test run. The bot asks for a confirmation first (`j` = yes, any other key = cancel). See [Start a New Survey from the Operator Console](#start-a-new-survey-from-the-operator-console). |
+| `u` | **New survey:** close the running survey and start a new one with the same config, for example after a test run. The bot asks for a confirmation first (`y` = yes, any other key = cancel). See [Start a New Survey from the Operator Console](#start-a-new-survey-from-the-operator-console). |
 | `Ctrl + C` | Stop the bot. The bar at the bottom of the operator console always shows this. |
 
-The labels in the operator console are currently in German (for example `Teilnehmende` = participants, `Aktiv` / `Beendet` / `Abgemeldet` = active / finished / unsubscribed, `Nr.` = participant number, `Kond.` = condition, `Weckzeit` = wake-up time, `Versatz` = time difference).
+The operator console and the file `overview.txt` are in English. With `language: "de"` in the config file, they are in German, together with the default texts for the participants (see [[Texts|Configure#texts]]). The keys are the same in both languages; to confirm a new survey, both `y` and `j` (German *ja*) work. The log is always in English.
 
 The time difference is only filled in with `useTimeZoneCalculation`, otherwise it shows `–`. `+1:00 h` means that the participant's clock is one hour ahead of the computer running the bot, `-1:00 h` that it is one hour behind, and `+0:00 h` that both clocks show the same time.
 
 Each participant has one of three statuses:
-- **Aktiv (active):** subscribed, and survey links or reminders are still to come.
-- **Beendet (finished):** subscribed, but all survey dates are over. The participant still counts as subscribed and cannot subscribe a second time.
-- **Abgemeldet (unsubscribed):** the participant sent `/unsubscribe`.
+- **Active:** subscribed, and survey links or reminders are still to come.
+- **Finished:** subscribed, but all survey dates are over. The participant still counts as subscribed and cannot subscribe a second time.
+- **Unsubscribed:** the participant sent `/unsubscribe`.
 
 Long tables are split into pages that fit the window height. In narrow windows, some columns of the participant view are hidden; the participant number, condition, wake-up time and time difference always stay visible. Make the window wider to see all columns.
 
 The operator console is only shown when the bot runs in an interactive terminal. When the bot runs in the background, for example as a service on a server, it is not shown. The log file in the `log` folder is written in both cases.
 
-> **NOTE:** Participants who unsubscribe remain in the participant view and in the database together with their message history. Registration and delivery times are only recorded from this version on; for older entries they are shown as `Unbekannt` (unknown).  
+> **NOTE:** Participants who unsubscribe remain in the participant view and in the database together with their message history. Registration and delivery times are only recorded from this version on; for older entries they are shown as `Unknown`.  
 > **NOTE:** The database in the `db` folder contains pseudonymous Telegram IDs, study conditions, participant numbers and delivery times. Store and share it as carefully as other study data.
 
 
@@ -242,11 +242,11 @@ Use this after a test run and before the real study starts, or when you want to 
 > **NOTE:** This function is available in the source code version and from the next release after `v2.0.0`.
 
 1. Press `u` in the operator console.
-2. The bot shows what will happen, including how many participants are still active. Press `j` to confirm, or any other key to cancel.
+2. The bot shows what will happen, including how many participants are still active. Press `y` to confirm, or any other key to cancel.
 
 Then the bot:
-- saves the complete database as `db/userIdDb_abgeschlossen_<date>_<time>.db` (`abgeschlossen` = closed), for example `db/userIdDb_abgeschlossen_2026-11-23_14-05.db`,
-- saves the overview files of the old survey in the folder `export/abgeschlossen_<date>_<time>/`,
+- saves the complete database as `db/userIdDb_closed_<date>_<time>.db`, for example `db/userIdDb_closed_2026-11-23_14-05.db`,
+- saves the overview files of the old survey in the folder `export/closed_<date>_<time>/`,
 - continues with an empty database: nobody is registered any more, all planned survey dates and reminders of the old survey are removed, and the operator console starts from zero,
 - lets everyone subscribe again with `/subscribe`; participant numbers are assigned anew.
 

@@ -530,7 +530,7 @@ language: "de"
 # rest of the file...
 ```
 
-Allowed are `"en"` (default) and `"de"`. The setting applies to all texts you do not write yourself: `texts`, the help text and reminders without a `message`.
+Allowed are `"en"` (default) and `"de"`. The setting applies to all texts you do not write yourself: `texts`, the help text and reminders without a `message`. It is also the language of the [[operator console|Run#operator-console]] and of the file `overview.txt`.
 
 To change single texts, write only these in the `texts` section:
 
