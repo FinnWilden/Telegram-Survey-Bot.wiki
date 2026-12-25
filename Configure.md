@@ -33,13 +33,61 @@ The following data types are used:
 > **NOTE:** This page describes the config format with the `surveys` section, which is available in the source code version and from the next release after `v2.0.0`. Config files of older versions are no longer read; see [[Config Files of Older Versions|Configure#config-files-of-older-versions]].
 
 
+## Required and Optional Settings
+
+A config file only needs the bot token, the subscription period and the surveys. This is a complete config:
+
+```yaml
+api_token: "<your bot api token>"
+
+subscription_start_date: "2027-03-01 08:00"
+subscription_deadline: "2027-03-14 20:00"
+
+surveys:
+  start:
+    - name: "start"
+      url: "https://www.surveysite.com/start"
+      message: "Thank you for subscribing! Please fill out the start survey."
+  daily:
+    - name: "daily"
+      url: "https://www.surveysite.com/daily"
+      message: "Hi there, it is time for a short survey."
+      schedule:
+        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        times: ["10:00", "18:00"]
+```
+
+All other settings are optional. Additional features are off until you switch them on, so you only write the settings of the features you use:
+
+| Setting | Without it (default value) | More |
+|---------|----------------------------|------|
+| `language` | `"en"`: the texts you do not write yourself are in English | [[Texts|Configure#texts]] |
+| `texts` | the default texts | [[Texts|Configure#texts]] |
+| `help` | `/help` is on and lists the commands | [[Help Command|Configure#help-command]] |
+| `participantsEnterCondition` | `false`: the bot assigns the condition | [[General Fields|Configure#general-fields]] |
+| `uniqueConditions` | `false`: any number of participants per condition | [[General Fields|Configure#general-fields]] |
+| `useTimeZoneCalculation` | `false`: all times are on the computer's clock | [[General Fields|Configure#general-fields]] |
+| `useParticipantNumbers` | `false`: the links are sent exactly as written | [[Participant Numbers|Configure#participant-numbers-in-survey-links]] |
+| `participantNumberDigits` | `5` | [[Participant Numbers|Configure#participant-numbers-in-survey-links]] |
+| `maxSendDelayMinutes` | `15` | [[Late Survey Links|Configure#late-survey-links]] |
+| `linkDeletionSettings` | `false` for both of its settings | [[Link Deletion|Configure#link-deletion]] |
+| `linkDeletion` of a survey | the link stays in the chat | [[Link Deletion|Configure#link-deletion]] |
+| `reminder` of a survey | no reminder | [[Reminders|Configure#reminders]] |
+| `surveyCommand` of a survey | `false`; without any survey that has it, `/survey` is off | [[Survey Command|Configure#survey-command]] |
+| `randomTimeShiftMinutes` of a schedule | `0`: exactly on time | [[Randomize Survey Times|Configure#randomize-survey-times]] |
+
+> **NOTE:** The bot does not start if the config contains a setting it does not know, for example because of a typo. It names the setting and suggests the right name: *"The config file config/config.yml contains an unknown setting: 'useTimezoneCalculation' (did you mean 'useTimeZoneCalculation'?)."* A typo therefore never leads to the default value without you noticing.  
+> **NOTE:** To use a default value, remove the whole line. A setting without a value, such as `uniqueConditions:`, is reported as an error.  
+> **NOTE:** Config files that contain all settings still work without changes. Leaving out settings is possible in the source code version and from the next release after `v2.0.0`; before, most of them were required.
+
+
 ## General Fields
 
 ```yaml
 api_token: "<your bot api token>"
-participantsEnterCondition: false
-uniqueConditions: false
-useTimeZoneCalculation: false
+# optional, only if you need them:
+participantsEnterCondition: true
+useTimeZoneCalculation: true
 # rest of the file...
 ```
 
@@ -49,7 +97,7 @@ The `participantsEnterCondition` field defines whether participants enter their 
 
 With `useTimeZoneCalculation: true`, the bot asks participants for their current date and time during the subscription (text `subscribe_timezone`) and sends all surveys at the times on the participant's own clock: a survey for `09:00` comes at 09:00 on every participant's clock, wherever they are. Wake-up times, fixed `dates` and the days after the subscription (`surveyDays`) also count on the participant's clock. Without this setting, all times are on the clock of the computer running the bot. The subscription period (`subscription_start_date`, `subscription_deadline`) is always on the computer's clock.
 
-The last three fields are `Boolean` values.
+`participantsEnterCondition`, `uniqueConditions` and `useTimeZoneCalculation` are `Boolean` values. Without them, they are `false`.
 
 > **NOTE:** If the date and time a participant enters differ from the computer's clock by 5 minutes or less, the bot treats both clocks as the same. The bot stores the time difference once, at the subscription. If the clocks of the participant and the computer switch to or from daylight saving time on different dates, the surveys come one hour off during that period.
 
@@ -122,9 +170,7 @@ surveys:
       url: "https://www.surveysite.com/morning?id={participant}"
       message: "Good morning, it is time for the morning survey."
       schedule:
-        useDayCalculation: true
         surveyDays: [1, 2, 3, 4, 5, 6, 7]
-        useTimeCalculation: true
         delayMinutesAfterWakeup: 30
       linkDeletion:
         deleteAtNewLink: true
@@ -136,9 +182,7 @@ surveys:
       url: "https://www.surveysite.com/evening?id={participant}"
       message: "Good evening, how was your day?"
       schedule:
-        useDayCalculation: true
         surveyDays: [1, 2, 3, 4, 5, 6, 7]
-        useTimeCalculation: false
         times: ["20:30"]
 
   end:
@@ -146,12 +190,9 @@ surveys:
       url: "https://www.surveysite.com/end?id={participant}"
       message: "Hi, it is time for the end survey."
       schedule:
-        useDayCalculation: false
         dates: ["2027-03-25"]
-        useTimeCalculation: false
         times: ["18:00"]
       reminder:
-        enabled: true
         delayHours: 24
         message: "Have you already filled out the end survey?"
 # rest of the file...
@@ -178,35 +219,31 @@ Every survey has these fields:
 
 Every daily and end survey has its own `schedule`. It decides on which **days** and at which **times** the survey is sent. Days and times are configured independently, so each survey can use its own time model.
 
-**Days.** With `useDayCalculation: true`, the survey days are counted from the subscription of each participant:
+**Days.** With `surveyDays`, the survey days are counted from the subscription of each participant:
 
 ```yaml
       schedule:
-        useDayCalculation: true
         surveyDays: [1, 2, 5]
 ```
 
 A participant who subscribes on `2027-03-01` receives this survey on `2027-03-02`, `2027-03-03` and `2027-03-06`. `0` is the day of the subscription, `1` the following day.
 
-With `useDayCalculation: false`, the survey is sent on fixed dates, the same for all participants:
+With `dates`, the survey is sent on fixed dates, the same for all participants:
 
 ```yaml
       schedule:
-        useDayCalculation: false
         dates: ["2027-03-23", "2027-03-24"]
 ```
 
-**Times.** With `useTimeCalculation: false`, the survey is sent at fixed times, the same on every survey day:
+**Times.** With `times`, the survey is sent at fixed times, the same on every survey day:
 
 ```yaml
-        useTimeCalculation: false
         times: ["10:00", "13:15", "18:00"]
 ```
 
-With `useTimeCalculation: true`, the times are calculated from the wake-up time each participant enters when subscribing:
+With `delayMinutesAfterWakeup`, the times are calculated from the wake-up time each participant enters when subscribing:
 
 ```yaml
-        useTimeCalculation: true
         delayMinutesAfterWakeup: 30
         surveysPerDay: 3
         delayMinutesBetweenSurveys: 120
@@ -216,14 +253,15 @@ A participant entering `08:00` as the wake-up time receives this survey at `08:3
 
 The four combinations:
 
-| | `useTimeCalculation: false` | `useTimeCalculation: true` |
+| | `times` | `delayMinutesAfterWakeup` |
 |---|---|---|
-| **`useDayCalculation: false`** | Fixed `dates` at fixed `times` | Fixed `dates` at times after the wake-up time |
-| **`useDayCalculation: true`** | `surveyDays` after the subscription at fixed `times` | `surveyDays` after the subscription at times after the wake-up time |
+| **`dates`** | Fixed `dates` at fixed `times` | Fixed `dates` at times after the wake-up time |
+| **`surveyDays`** | `surveyDays` after the subscription at fixed `times` | `surveyDays` after the subscription at times after the wake-up time |
 
 > **NOTE:** Dates must be entered in the format `YYYY-mm-dd`, times in the format `HH:MM` and in quotes, for example `"09:00"`.  
-> **NOTE:** The bot asks for the wake-up time only if at least one survey uses `useTimeCalculation: true`.  
-> **NOTE:** Only the fields of the chosen time model are allowed. For example, a survey with `useTimeCalculation: true` must not have `times`; the bot names such fields when it starts.  
+> **NOTE:** The bot asks for the wake-up time only if at least one survey uses `delayMinutesAfterWakeup`.  
+> **NOTE:** Every schedule needs either `surveyDays` or `dates`, and either `times` or `delayMinutesAfterWakeup`. If both or none of them are there, the bot does not start and names the survey.  
+> **NOTE:** The switches `useDayCalculation` (`true` for `surveyDays`, `false` for `dates`) and `useTimeCalculation` (`true` for `delayMinutesAfterWakeup`, `false` for `times`) are no longer needed. Config files that contain them still work; the switches must then match the other fields.  
 > **NOTE:** `times` apply to every survey day of the survey. If a survey should come at different times on different days, add it twice under two names, for example `"weekdayMorning"` with `surveyDays: [1, 2, 3, 4, 5]` and `"weekendMorning"` with `surveyDays: [6, 7]`. Both can use the same URL.  
 > **NOTE:** The time zone calculation applies to every combination.
 
@@ -259,9 +297,7 @@ There are two ways to send several surveys a day.
       url: "https://www.surveysite.com/ema?id={participant}"
       message: "How are you right now?"
       schedule:
-        useDayCalculation: true
         surveyDays: [1, 2, 3, 4, 5, 6, 7]
-        useTimeCalculation: false
         times: ["10:00", "14:00", "18:00"]
 ```
 
@@ -275,17 +311,13 @@ Every participant receives the same link (with their own participant number) at 
       url: "https://www.surveysite.com/morning?id={participant}"
       message: "Good morning!"
       schedule:
-        useDayCalculation: true
         surveyDays: [1, 2, 3, 4, 5, 6, 7]
-        useTimeCalculation: true
         delayMinutesAfterWakeup: 30
     - name: "evening"
       url: "https://www.surveysite.com/evening?id={participant}"
       message: "Good evening!"
       schedule:
-        useDayCalculation: true
         surveyDays: [1, 2, 3, 4, 5, 6, 7]
-        useTimeCalculation: false
         times: ["20:30"]
 ```
 
@@ -313,18 +345,18 @@ With `surveyCommand: true` at a daily survey, participants can request that surv
     - name: "end"
       # ...url, message, schedule...
       reminder:
-        enabled: true
         delayHours: 24
         message: "Have you already filled out the end survey?"
 ```
 
-Every survey, start, daily or end, can have its own reminder. `delayHours` after the link was sent, the bot asks the participants with `message` whether they have already completed the survey. If a participant selects `"No"`, the link of that survey is sent again; `"Yes"` only removes the question.
+Every survey, start, daily or end, can have its own reminder: write a `reminder` block at the survey. `delayHours` after the link was sent, the bot asks the participants with `message` whether they have already completed the survey. If a participant selects `"No"`, the link of that survey is sent again; `"Yes"` only removes the question.
 
 [[images/endsurveyreminder.PNG]]
 
 The button labels are the same for every reminder and are set with `reminderYes` and `reminderNo` in the `texts` section.
 
-> **NOTE:** With `enabled: true`, `delayHours` (at least `1`) and `message` are required. `enabled: false` or a missing `reminder` means no reminder.  
+> **NOTE:** `delayHours` (at least `1`) is required. Without `message`, the bot asks *"Have you already filled out the survey?"*, or the same question in German with `language: "de"`.  
+> **NOTE:** To switch a reminder off without deleting its settings, add `enabled: false` to the block.  
 > **NOTE:** Reminders are stored in the database and are planned again after a restart.  
 > **NOTE:** Participants who unsubscribe after receiving a link get no reminder for it. Up to release `v2.0.0`, a reminder that was already planned still arrived; this is fixed in the source code version and in the next release.
 
@@ -366,11 +398,11 @@ Two more settings apply to the whole study and are written outside of `surveys`:
 
 ```yaml
 linkDeletionSettings:
-  deleteSubscriptionSetupMessages: false
-  deleteOldLinksBeforeNewLink: false
+  deleteSubscriptionSetupMessages: true
+  deleteOldLinksBeforeNewLink: true
 ```
 
-With `deleteSubscriptionSetupMessages: true`, the subscription questions and the participant's answers (for example the wake-up time, including mistyped answers the bot asked again for) are deleted right after the last answer, before the start links are sent. Otherwise they are deleted at the subscription deadline if a start survey has `deleteAtSubscriptionDeadline: true`. `deleteOldLinksBeforeNewLink` is described in the next section.
+Both are `false` when they are left out. With `deleteSubscriptionSetupMessages: true`, the subscription questions and the participant's answers (for example the wake-up time, including mistyped answers the bot asked again for) are deleted right after the last answer, before the start links are sent. Otherwise they are deleted at the subscription deadline if a start survey has `deleteAtSubscriptionDeadline: true`. `deleteOldLinksBeforeNewLink` is described in the next section.
 
 > **NOTE:** Up to release `v2.0.0`, only the questions and mistyped answers were deleted; the valid answers stayed in the chat. This is fixed in the source code version and in the next release.
 
@@ -383,13 +415,12 @@ To make sure that participants only ever see the newest link, set:
 
 ```yaml
 linkDeletionSettings:
-  deleteSubscriptionSetupMessages: false
   deleteOldLinksBeforeNewLink: true
 ```
 
 Then, right before a new survey link is sent to a participant, the bot deletes all of their older survey links that are still shown, of every survey. This also applies to links sent with `/survey` and to the links that are sent again after answering "No" to a reminder. The start links of the subscription are sent together and do not delete each other. The `linkDeletion` settings of the surveys still apply in addition: a timer can delete a link earlier, for example when there are several hours between two links.
 
-> **NOTE:** The bot checks your settings when it starts. If a link would still be shown when the next one arrives, it writes a warning such as *"Survey links overlap: ... start survey 'start' -> daily survey 'morning': the link is deleted 20 min after sending, the next link comes after 3 min"*. It names every pair of surveys it found. If the overlap is intended, you can ignore the warning; otherwise switch on `deleteOldLinksBeforeNewLink` or shorten the delays. If a survey uses `useTimeCalculation`, the bot assumes that a participant subscribes at the wake-up time they enter; otherwise the subscription time is not known in advance, so the start links are not checked. Random time shifts are not included.
+> **NOTE:** The bot checks your settings when it starts. If a link would still be shown when the next one arrives, it writes a warning such as *"Survey links overlap: ... start survey 'start' -> daily survey 'morning': the link is deleted 20 min after sending, the next link comes after 3 min"*. It names every pair of surveys it found. If the overlap is intended, you can ignore the warning; otherwise switch on `deleteOldLinksBeforeNewLink` or shorten the delays. If a survey uses `delayMinutesAfterWakeup`, the bot assumes that a participant subscribes at the wake-up time they enter; otherwise the subscription time is not known in advance, so the start links are not checked. Random time shifts are not included.
 
 
 ### Reliable Deletion, Also After a Restart
@@ -451,7 +482,7 @@ How the participant numbers work:
 - Participants who already subscribed before `useParticipantNumbers` was switched on get their number with their next survey link.
 
 > **NOTE:** While `useParticipantNumbers` is `true`, **every** URL must contain `{participant}`. If a URL is missing the placeholder, the bot does not start and names the URL.  
-> **NOTE:** Set `useParticipantNumbers` to `false` to send all URLs exactly as written. In that case, the URLs must not contain `{participant}`. Config files without the two fields behave like `useParticipantNumbers: false`.  
+> **NOTE:** Without `useParticipantNumbers: true`, all URLs are sent exactly as written. In that case, the URLs must not contain `{participant}`.  
 > **NOTE:** Always put URLs in quotes, as in the examples.  
 > **NOTE:** Participant numbers are available in the source code version and from the next release after `v2.0.0`. Its `config.yml` template has participant numbers switched on.
 
@@ -495,31 +526,62 @@ Conditions can either:
 
 ## Texts
 
+The texts that are sent together with a survey link are set at each survey (`message`), and the reminder questions at each survey's `reminder`. For all other texts, the bot has default texts in English and German. `language` chooses between them:
+
+```yaml
+# rest of the file...
+language: "de"
+# rest of the file...
+```
+
+Allowed are `"en"` (default) and `"de"`. The setting applies to all texts you do not write yourself: `texts`, the help text and reminders without a `message`.
+
+To change single texts, write only these in the `texts` section:
+
 ```yaml
 # rest of the file...
 texts:
-  welcome: "Welcome to the survey bot."
-  subscribe_early: "Sorry, the survey has not started yet."
-  subscribe_late: "Sorry, the survey has already started."
-  subscribe_already: "Sorry, you are already subscribed."
-  subscribe_max_participants: "Sorry, the maximum number of participants has been reached."
-  subscribe_wakeup_time: "Please tell me your wakeup time in the format"
-  subscribe_condition: "Please enter your condition number"
-  subscribe_timezone: "Please tell me your current date and time in the format"
-  unsubscribe: "You will no longer get reminders for surveys."
-  survey_reply: "Here is your survey link."
-  survey_not_subscribed: "You are not subscribed yet. Please send /subscribe first."
-  reminderYes: "Yes"
-  reminderNo: "No"
-help:
-  helpEnabled: true
-  help_text: "Here are all available commands:\n/subscribe - activates the reminder service\n/unsubscribe - deactivates the reminder service"
-  surveyCommandHelp: "\n/survey - sends you a survey link"
+  welcome: "Welcome to our sleep study! Send /subscribe to take part."
+  subscribe_max_participants: "Sorry, no places are left."
+# rest of the file...
 ```
 
-You can customize all text messages sent by the survey bot to participants. The texts that are sent together with a survey link are set at each survey (`message`), and the reminder questions at each survey's `reminder`. `survey_reply` is sent with the link of `/survey`, and `reminderYes` and `reminderNo` label the buttons of every reminder.
+| Text | When it is sent | Default (`"en"`) | Default (`"de"`) |
+|------|-----------------|------------------|------------------|
+| `welcome` | answer to `/start` | Welcome to the survey bot. | Willkommen beim Umfrage-Bot. |
+| `subscribe_early` | `/subscribe` before the subscription period | Sorry, the survey has not started yet. | Die Anmeldung ist noch nicht geöffnet. |
+| `subscribe_late` | `/subscribe` after the subscription period | Sorry, the survey has already started. | Die Anmeldung ist bereits geschlossen. |
+| `subscribe_already` | `/subscribe` when already subscribed | Sorry, you are already subscribed. | Du bist bereits angemeldet. |
+| `subscribe_max_participants` | `/subscribe` when all conditions are taken (`uniqueConditions`) | Sorry, the maximum number of participants has been reached. | Leider sind keine Plätze mehr frei. |
+| `subscribe_wakeup_time` | question for the wake-up time | Please tell me your wakeup time in the format | Bitte gib deine Aufwachzeit ein, im Format |
+| `subscribe_condition` | question for the condition (`participantsEnterCondition`) | Please enter your condition number | Bitte gib deine Bedingungsnummer ein |
+| `subscribe_timezone` | question for the date and time (`useTimeZoneCalculation`) | Please tell me your current date and time in the format | Bitte gib dein aktuelles Datum und deine aktuelle Uhrzeit ein, im Format |
+| `unsubscribe` | answer to `/unsubscribe` | You will no longer get reminders for surveys. | Du bist abgemeldet und bekommst keine Umfragen mehr. |
+| `survey_reply` | sent with the link of `/survey` | Here is your survey link. | Hier ist dein Umfrage-Link. |
+| `survey_not_subscribed` | `/survey` before subscribing | You are not subscribed yet. Please send /subscribe first. | Du bist noch nicht angemeldet. Bitte sende zuerst /subscribe. |
+| `reminderYes` | button of every reminder | Yes | Ja |
+| `reminderNo` | button of every reminder | No | Nein |
 
-You can also enable or disable the help command for participants. `surveyCommandHelp` is added to the help text when a daily survey has `surveyCommand: true`.
+> **NOTE:** The bot adds the expected format to the three questions `subscribe_wakeup_time`, `subscribe_timezone` and `subscribe_condition`, for example `(HH:MM)`.  
+> **NOTE:** Always put texts in quotes. Without quotes, YAML reads `Yes` and `No` as `true` and `false`.
+
+
+## Help Command
+
+Participants can send `/help` to see the available commands. This works without any setting. The `help` section changes the text or switches the command off:
+
+```yaml
+# rest of the file...
+help:
+  help_text: "Send /subscribe to take part and /unsubscribe to leave the study.\nQuestions? study@example.com"
+# rest of the file...
+```
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `helpEnabled` | `false`: the bot does not answer `/help` | `true` |
+| `help_text` | The help text; `\n` begins a new line | a list of the commands `/subscribe` and `/unsubscribe` |
+| `surveyCommandHelp` | Added to the help text when a daily survey has `surveyCommand: true` | a line about `/survey` |
 
 
 ## Config Files of Older Versions
@@ -532,8 +594,8 @@ Where the old settings are now:
 |-------------|-----------|
 | `urls` (`start_url`, `daily_url`, `end_url`) | `url` of each survey |
 | `end_url_distribution` | several end surveys |
-| `daily_dates`, `end_dates`, `useDayCalculation`, `dayCalculationSettings` | `schedule` of each survey: `useDayCalculation` with `dates` or `surveyDays` |
-| `daily_times`, `end_times`, `useTimeCalculation`, `timeCalculationSettings` | `schedule` of each survey: `useTimeCalculation` with `times` or `delayMinutesAfterWakeup`, `surveysPerDay`, `delayMinutesBetweenSurveys` |
+| `daily_dates`, `end_dates`, `useDayCalculation`, `dayCalculationSettings` | `schedule` of each survey: `dates` or `surveyDays` |
+| `daily_times`, `end_times`, `useTimeCalculation`, `timeCalculationSettings` | `schedule` of each survey: `times` or `delayMinutesAfterWakeup`, `surveysPerDay`, `delayMinutesBetweenSurveys` |
 | `randomTimeShiftSettings` | `schedule.randomTimeShiftMinutes` of each survey |
 | `start_...`, `daily_...`, `end_...` in `linkDeletionSettings` | `linkDeletion` of each survey |
 | `endSurveyReminderEnabled`, `endSurveyReminderDelayHours`, `texts.endSurveyReminder` | `reminder` of each survey |
@@ -541,7 +603,7 @@ Where the old settings are now:
 | `texts.subscribe`, `texts.daily_reminder`, `texts.end_reminder` | `message` of each survey |
 | `surveyCommandEnabled` | `surveyCommand: true` at one daily survey |
 
-The `config.yml` that comes with the bot shows the new format. The database of an older version is converted automatically when the bot starts. Survey dates and reminders that an older version planned belong to no survey of the new config and are no longer sent; the bot names them in the log. Therefore, update the bot between two studies, not while participants are still receiving surveys.
+The `config.yml` that comes with the bot shows the new format in its shortest form. The database of an older version is converted automatically when the bot starts. Survey dates and reminders that an older version planned belong to no survey of the new config and are no longer sent; the bot names them in the log. Therefore, update the bot between two studies, not while participants are still receiving surveys.
 
 
 ## Next Step
