@@ -620,6 +620,8 @@ Where the old settings are now:
 
 The `config.yml` that comes with the bot shows the new format in its shortest form. The database of an older version is converted automatically when the bot starts. Survey dates and reminders that an older version planned belong to no survey of the new config and are no longer sent; the bot names them in the log. Therefore, update the bot between two studies, not while participants are still receiving surveys.
 
+> **NOTE:** If you continue with the database of an older version, press `u` and then `y` once after the first start (see [[Run|Run#start-a-new-survey-from-the-operator-console]]). This saves the old study and empties the database. Otherwise, participants of the old study still count as subscribed and cannot subscribe again. With a new, empty folder for the new version, this is not necessary.
+
 
 ### Settings That Are No Longer Needed
 
