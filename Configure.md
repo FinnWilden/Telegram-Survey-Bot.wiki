@@ -61,20 +61,20 @@ All other settings are optional. Additional features are off until you switch th
 
 | Setting | Without it (default value) | More |
 |---------|----------------------------|------|
-| `language` | `"en"`: the texts you do not write yourself are in English | [[Texts|Configure#texts]] |
-| `texts` | the default texts | [[Texts|Configure#texts]] |
-| `help` | `/help` is on and lists the commands | [[Help Command|Configure#help-command]] |
-| `participantsEnterCondition` | `false`: the bot assigns the condition | [[General Fields|Configure#general-fields]] |
-| `uniqueConditions` | `false`: any number of participants per condition | [[General Fields|Configure#general-fields]] |
-| `useTimeZoneCalculation` | `false`: all times are on the computer's clock | [[General Fields|Configure#general-fields]] |
-| `useParticipantNumbers` | `false`: the links are sent exactly as written | [[Participant Numbers|Configure#participant-numbers-in-survey-links]] |
-| `participantNumberDigits` | `5` | [[Participant Numbers|Configure#participant-numbers-in-survey-links]] |
-| `maxSendDelayMinutes` | `15` | [[Late Survey Links|Configure#late-survey-links]] |
-| `linkDeletionSettings` | `false` for both of its settings | [[Link Deletion|Configure#link-deletion]] |
-| `linkDeletion` of a survey | the link stays in the chat | [[Link Deletion|Configure#link-deletion]] |
-| `reminder` of a survey | no reminder | [[Reminders|Configure#reminders]] |
-| `surveyCommand` of a survey | `false`; without any survey that has it, `/survey` is off | [[Survey Command|Configure#survey-command]] |
-| `randomTimeShiftMinutes` of a schedule | `0`: exactly on time | [[Randomize Survey Times|Configure#randomize-survey-times]] |
+| `language` | `"en"`: the texts you do not write yourself are in English | [Texts](#texts) |
+| `texts` | the default texts | [Texts](#texts) |
+| `help` | `/help` is on and lists the commands | [Help Command](#help-command) |
+| `participantsEnterCondition` | `false`: the bot assigns the condition | [General Fields](#general-fields) |
+| `uniqueConditions` | `false`: any number of participants per condition | [General Fields](#general-fields) |
+| `useTimeZoneCalculation` | `false`: all times are on the computer's clock | [General Fields](#general-fields) |
+| `useParticipantNumbers` | `false`: the links are sent exactly as written | [Participant Numbers](#participant-numbers-in-survey-links) |
+| `participantNumberDigits` | `5` | [Participant Numbers](#participant-numbers-in-survey-links) |
+| `maxSendDelayMinutes` | `15` | [Late Survey Links](#late-survey-links) |
+| `linkDeletionSettings` | `false` for both of its settings | [Link Deletion](#link-deletion) |
+| `linkDeletion` of a survey | the link stays in the chat | [Link Deletion](#link-deletion) |
+| `reminder` of a survey | no reminder | [Reminders](#reminders) |
+| `surveyCommand` of a survey | `false`; without any survey that has it, `/survey` is off | [Survey Command](#survey-command) |
+| `randomTimeShiftMinutes` of a schedule | `0`: exactly on time | [Randomize Survey Times](#randomize-survey-times) |
 
 > **NOTE:** The bot does not start if the config contains a setting it does not know, for example because of a typo. It names the setting and suggests the right name: *"The config file config/config.yml contains an unknown setting: 'useTimezoneCalculation' (did you mean 'useTimeZoneCalculation'?)."* A typo therefore never leads to the default value without you noticing.  
 > **NOTE:** To use a default value, remove the whole line. A setting without a value, such as `uniqueConditions:`, is reported as an error.  
@@ -203,12 +203,12 @@ Every survey has these fields:
 | Field | Required | Description |
 |-------|----------|-------------|
 | `name` | yes | A unique name of the survey, for example `"morning"`. It may contain letters, digits, `-` and `_` (at most 40 characters). It is shown in the log, in the operator console and in the export files, so you can see which survey was sent. |
-| `url` | yes | The link to the survey. A single URL is used for every condition; a list contains one URL per condition, see [[Survey URLs|Configure#survey-urls]]. |
+| `url` | yes | The link to the survey. A single URL is used for every condition; a list contains one URL per condition, see [Survey URLs](#survey-urls). |
 | `message` | yes | The text that is sent together with the link. |
-| `schedule` | daily and end surveys | When the survey is sent, see [[Schedule|Configure#schedule-of-daily-and-end-surveys]]. Start surveys have no schedule. |
-| `linkDeletion` | no | When the link is deleted again, see [[Link Deletion|Configure#link-deletion]]. Without it, the link stays in the chat. |
-| `reminder` | no | A question whether the survey was filled out, see [[Reminders|Configure#reminders]]. Without it, there is no reminder. |
-| `surveyCommand` | no | Daily surveys only: `true` makes `/survey` send this survey's link, see [[Survey Command|Configure#survey-command]]. |
+| `schedule` | daily and end surveys | When the survey is sent, see [Schedule](#schedule-of-daily-and-end-surveys). Start surveys have no schedule. |
+| `linkDeletion` | no | When the link is deleted again, see [Link Deletion](#link-deletion). Without it, the link stays in the chat. |
+| `reminder` | no | A question whether the survey was filled out, see [Reminders](#reminders). Without it, there is no reminder. |
+| `surveyCommand` | no | Daily surveys only: `true` makes `/survey` send this survey's link, see [Survey Command](#survey-command). |
 
 > **NOTE:** At least one start survey and at least one daily or end survey are needed. No two surveys may have the same name, also not in different groups. When something is wrong, the bot does not start and names the survey, for example *"Survey 'morning' in 'surveys.daily': 'schedule.times' contains '9:00', which is not a time in the format "HH:MM"."*
 
