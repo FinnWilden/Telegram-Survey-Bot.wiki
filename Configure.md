@@ -325,7 +325,8 @@ Every survey, start, daily or end, can have its own reminder. `delayHours` after
 The button labels are the same for every reminder and are set with `reminderYes` and `reminderNo` in the `texts` section.
 
 > **NOTE:** With `enabled: true`, `delayHours` (at least `1`) and `message` are required. `enabled: false` or a missing `reminder` means no reminder.  
-> **NOTE:** Reminders are stored in the database and are planned again after a restart.
+> **NOTE:** Reminders are stored in the database and are planned again after a restart.  
+> **NOTE:** Participants who unsubscribe after receiving a link get no reminder for it. Up to release `v2.0.0`, a reminder that was already planned still arrived; this is fixed in the source code version and in the next release.
 
 
 ## Link Deletion
