@@ -30,7 +30,7 @@ The following data types are used:
 
 > **NOTE:** To extend a list written on multiple lines, add another indented line beginning with `-`. For a list written inside `[]`, add a comma followed by the new value.
 
-> **NOTE:** This page describes the config format with the `surveys` section, which is available in the source code version and from the next release after `v2.0.0`. Config files of older versions are no longer read; see [[Config Files of Older Versions|Configure#config-files-of-older-versions]].
+> **NOTE:** This page describes the config format with the `surveys` section, which is available from release `v3.0.0`. Config files of older versions are no longer read; see [[Config Files of Older Versions|Configure#config-files-of-older-versions]].
 
 
 ## Required and Optional Settings
@@ -78,7 +78,7 @@ All other settings are optional. Additional features are off until you switch th
 
 > **NOTE:** The bot does not start if the config contains a setting it does not know, for example because of a typo. It names the setting and suggests the right name: *"The config file config/config.yml contains an unknown setting: 'useTimezoneCalculation' (did you mean 'useTimeZoneCalculation'?)."* A typo therefore never leads to the default value without you noticing.  
 > **NOTE:** To use a default value, remove the whole line. A setting without a value, such as `uniqueConditions:`, is reported as an error.  
-> **NOTE:** Config files that contain all settings still work without changes, also with settings that are [no longer needed](#settings-that-are-no-longer-needed). Leaving out settings is possible in the source code version and from the next release after `v2.0.0`; before, most of them were required.
+> **NOTE:** Config files that contain all settings still work without changes, also with settings that are [no longer needed](#settings-that-are-no-longer-needed). Leaving out settings is possible from release `v3.0.0`; before, most of them were required.
 
 
 ## General Fields
@@ -101,7 +101,7 @@ With `useTimeZoneCalculation: true`, the bot asks participants for their current
 
 > **NOTE:** If the date and time a participant enters differ from the computer's clock by 5 minutes or less, the bot treats both clocks as the same. The bot stores the time difference once, at the subscription. If the clocks of the participant and the computer switch to or from daylight saving time on different dates, the surveys come one hour off during that period.
 
-> **NOTE:** Up to release `v2.0.0`, the time zone calculation shifted the surveys in the wrong direction: a participant one hour ahead got a survey for `09:00` at `11:00` on their clock, and a participant one hour behind got it two hours too early or, if that time had already passed, not at all. This is fixed in the source code version and in the next release.
+> **NOTE:** Up to release `v2.0.0`, the time zone calculation shifted the surveys in the wrong direction: a participant one hour ahead got a survey for `09:00` at `11:00` on their clock, and a participant one hour behind got it two hours too early or, if that time had already passed, not at all. This is fixed in release `v3.0.0`.
 
 > **NOTE:** The field `surveyCommandEnabled` no longer exists. The `/survey` command is switched on at the daily survey whose link it sends, see [[Survey Command|Configure#survey-command]].
 
@@ -143,7 +143,7 @@ Choose a limit that fits your study. For momentary assessments, a link that arri
 
 > **NOTE:** If the connection breaks at the exact moment a message is delivered, the bot may not learn that it arrived and sends it a second time. This is rare; the second link belongs to the same survey and carries the same participant number.  
 > **NOTE:** This applies to daily and end surveys and to reminders. Messages the bot sends in direct reply to a participant, such as the start links after `/subscribe`, are not repeated.  
-> **NOTE:** This setting is available in the source code version and from the next release after `v2.0.0`. Before, a link was lost for everyone if it was more than one second late, and was not tried again after a network problem.
+> **NOTE:** This setting is available from release `v3.0.0`. Before, a link was lost for everyone if it was more than one second late, and was not tried again after a network problem.
 
 
 ## Surveys
@@ -286,7 +286,7 @@ The random shift never moves a survey into the past. If a participant subscribes
 
 > **NOTE:** Only whole numbers of `0` or more are allowed. Time randomization works both with and without time calculation, and each survey has its own value.
 
-> **NOTE:** Up to release `v2.0.0`, surveys were only shifted to later times, by 0 to `randomTimeShiftMinutes` minutes. This is fixed in the source code version and in the next release.
+> **NOTE:** Up to release `v2.0.0`, surveys were only shifted to later times, by 0 to `randomTimeShiftMinutes` minutes. This is fixed in release `v3.0.0`.
 
 
 ### Several Surveys per Day
@@ -362,7 +362,7 @@ The button labels are the same for every reminder and are set with `reminderYes`
 > **NOTE:** `delayHours` (at least `1`) is required. Without `message`, the bot asks *"Have you already filled out the survey?"*, or the same question in German with `language: "de"`.  
 > **NOTE:** To switch a reminder off without deleting its settings, add `enabled: false` to the block.  
 > **NOTE:** Reminders are stored in the database and are planned again after a restart.  
-> **NOTE:** Participants who unsubscribe after receiving a link get no reminder for it. Up to release `v2.0.0`, a reminder that was already planned still arrived; this is fixed in the source code version and in the next release.
+> **NOTE:** Participants who unsubscribe after receiving a link get no reminder for it. Up to release `v2.0.0`, a reminder that was already planned still arrived; this is fixed in release `v3.0.0`.
 
 
 ## Link Deletion
@@ -404,7 +404,7 @@ deleteOldLinksBeforeNewLink: true
 
 Both are `false` when they are left out. With `deleteSubscriptionSetupMessages: true`, the subscription questions and the participant's answers (for example the wake-up time, including mistyped answers the bot asked again for) are deleted right after the last answer, before the start links are sent. Otherwise they are deleted at the subscription deadline if a start survey has `deleteAtSubscriptionDeadline: true`. `deleteOldLinksBeforeNewLink` is described in the next section.
 
-> **NOTE:** Up to release `v2.0.0`, only the questions and mistyped answers were deleted; the valid answers stayed in the chat. This is fixed in the source code version and in the next release.
+> **NOTE:** Up to release `v2.0.0`, only the questions and mistyped answers were deleted; the valid answers stayed in the chat. This is fixed in release `v3.0.0`.
 
 
 ### Only Show the Newest Link
@@ -433,7 +433,7 @@ The bot stores in its database when each link is to be deleted, and checks every
 >
 > The bot warns about the first two cases in the log when it starts, and reports links that could not be deleted because of their age with a warning such as *"3 message(s) could not be deleted because they were sent more than 48 hours ago"*.
 
-> **NOTE:** Up to release `v2.0.0`, timed deletions were only kept in memory and were lost when the bot was restarted, and deleting at the subscription deadline did not delete the start links. Both are fixed in the source code version and in the next release.
+> **NOTE:** Up to release `v2.0.0`, timed deletions were only kept in memory and were lost when the bot was restarted, and deleting at the subscription deadline did not delete the start links. Both are fixed in release `v3.0.0`.
 
 
 ## Survey URLs
@@ -480,7 +480,7 @@ How the participant numbers work:
 > **NOTE:** As soon as one URL contains `{participant}`, **every** URL must contain it. If the placeholder is missing or misspelled in a URL, for example `{particpant}`, the bot does not start and names the URL.  
 > **NOTE:** If no URL contains `{participant}`, all URLs are sent exactly as written.  
 > **NOTE:** Always put URLs in quotes, as in the examples.  
-> **NOTE:** Participant numbers are available in the source code version and from the next release after `v2.0.0`. Its `config.yml` template has participant numbers switched on.
+> **NOTE:** Participant numbers are available from release `v3.0.0`. Its `config.yml` template has participant numbers switched on.
 
 The participant numbers are shown in the operator console while the bot is running (see [[Run|Run#operator-console]]).
 
@@ -578,7 +578,7 @@ If the bot should not answer at all, use an empty text: `unknown_message: ""`.
 
 > **NOTE:** The bot does not forward or store these messages. The log only says that a message arrived and from which Telegram ID.  
 > **NOTE:** While the bot is asking for the wake-up time, the condition or the time zone, it repeats its question instead. In groups, it does not answer.  
-> **NOTE:** This answer is available in the source code version and from the next release after `v2.0.0`. Before, the bot did not react to such messages.
+> **NOTE:** This answer is available from release `v3.0.0`. Before, the bot did not react to such messages.
 
 
 ## Help Command

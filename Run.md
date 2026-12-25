@@ -107,7 +107,7 @@ The bot can be terminated using the keyboard shortcut `Ctrl + C`.
 
 While the bot is running in a terminal window, a live overview of your study is shown below the log messages. It updates every two seconds, so you can follow who has joined and which survey links have been sent without opening the database.
 
-> **NOTE:** The operator console is available in the source code version and from the next release after `v2.0.0`.
+> **NOTE:** The operator console is available from release `v3.0.0`.
 
 Switch between the views by pressing a single key (no Enter needed):
 
@@ -152,7 +152,7 @@ The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens t
 > **NOTE:** Excel shows participant numbers without leading zeros (`04711` becomes `4711`). The file itself and the survey links contain the complete number.  
 > **NOTE:** The bot overwrites these files. To edit or annotate them, work on a copy. If a file is open in Excel while the bot wants to update it, the bot skips it, writes a warning in the log, and updates it again once the file is closed.  
 > **NOTE:** The files contain the same pseudonymous data as the database. Store and share them as carefully as other study data.  
-> **NOTE:** The overview files are available in the source code version and from the next release after `v2.0.0`.
+> **NOTE:** The overview files are available from release `v3.0.0`.
 
 
 # Detailed Log Output (Debug Mode)
@@ -171,7 +171,7 @@ python bot.py config/config.yml --debug
 
 The log then additionally shows internal steps, for example every survey date that is scheduled when someone subscribes, and when each scheduled job starts and finishes. This produces many more lines; use it for troubleshooting, not for normal operation.
 
-> **NOTE:** The debug mode is available in the source code version and from the next release after `v2.0.0`.  
+> **NOTE:** The debug mode is available from release `v3.0.0`.  
 > **NOTE:** The bot token is never written to the log, also not in debug mode.
 
 
@@ -213,8 +213,8 @@ What a restart does **not** restore:
 - **Config changes do not move existing dates:** The survey dates of a participant are calculated once, when they subscribe. If you change dates, times or delays in the config file, this only affects participants who subscribe afterwards.
 - **Dates of renamed or removed surveys are not sent:** Survey dates and reminders are stored with the name of their survey. If a survey is no longer in the config under that name, its dates are skipped, and the bot writes a warning such as *"3 stored survey date(s) or reminder(s) belong to surveys that are not in the config, so they are not sent: 'lunch' (3)."* Keep the survey names unchanged during a running study.
 
-> **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in the source code version and in the next release.  
-> **NOTE:** Waiting for the connection is available in the source code version and from the next release after `v2.0.0`. Before, the bot stopped when it could not reach Telegram at the start.  
+> **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in release `v3.0.0`.  
+> **NOTE:** Waiting for the connection is available from release `v3.0.0`. Before, the bot stopped when it could not reach Telegram at the start.  
 > **NOTE:** If the bot runs in the background without a terminal (for example as a service on a server), nobody can answer. The bot then answers `y` automatically and schedules all open dates again; it never deletes anything without an explicit answer. Up to release `v2.0.0`, the bot stopped with an error in this situation.
 
 
@@ -239,7 +239,7 @@ This removes their survey dates, and they go through the subscription again. The
 
 Use this after a test run and before the real study starts, or when you want to use the bot for a new survey. The bot keeps running; you do not need to stop it.
 
-> **NOTE:** This function is available in the source code version and from the next release after `v2.0.0`.
+> **NOTE:** This function is available from release `v3.0.0`.
 
 1. Press `u` in the operator console.
 2. The bot shows what will happen, including how many participants are still active. Press `y` to confirm, or any other key to cancel.
