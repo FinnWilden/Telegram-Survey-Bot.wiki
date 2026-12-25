@@ -174,7 +174,6 @@ surveys:
         delayMinutesAfterWakeup: 30
       linkDeletion:
         deleteAtNewLink: true
-        deleteTimer: true
         deleteDelayMinutes: 60
       surveyCommand: true
 
@@ -371,7 +370,6 @@ Each survey decides with its own `linkDeletion` when its link disappears from th
       # ...url, message...
       linkDeletion:
         deleteAtSubscriptionDeadline: true
-        deleteTimer: true
         deleteDelayMinutes: 240
 
   daily:
@@ -379,7 +377,6 @@ Each survey decides with its own `linkDeletion` when its link disappears from th
       # ...url, message, schedule...
       linkDeletion:
         deleteAtNewLink: true
-        deleteTimer: true
         deleteDelayMinutes: 60
 ```
 
@@ -387,12 +384,12 @@ Each survey decides with its own `linkDeletion` when its link disappears from th
 |-------|---------|-------------|
 | `deleteAtSubscriptionDeadline` | start | The link is deleted at the subscription deadline. |
 | `deleteAtNewLink` | daily and end | The link is deleted when the next link **of the same survey** is sent. Links of other surveys do not delete it. |
-| `deleteTimer` | all | The link is deleted `deleteDelayMinutes` minutes after sending. |
-| `deleteDelayMinutes` | all | Minutes until the timer deletes the link (required with `deleteTimer: true`). |
+| `deleteDelayMinutes` | all | The link is deleted this many minutes after sending. Without this field or with `0`, it is not deleted after a fixed time. |
 
-Without `linkDeletion`, or with all fields `false`, the link stays in the chat.
+All fields are optional. Write only those you need; without any of them, the link stays in the chat.
 
-> **NOTE:** If several of these settings are `true`, the first event that occurs triggers the deletion.
+> **NOTE:** If you use several of these settings, the first event that occurs triggers the deletion.  
+> **NOTE:** The switch `deleteTimer` is no longer needed: `deleteDelayMinutes` alone switches the deletion on. Config files that contain the switch still work; with `deleteTimer: false`, the delay is not used.
 
 Two more settings apply to the whole study and are written outside of `surveys`:
 
@@ -418,7 +415,7 @@ linkDeletionSettings:
   deleteOldLinksBeforeNewLink: true
 ```
 
-Then, right before a new survey link is sent to a participant, the bot deletes all of their older survey links that are still shown, of every survey. This also applies to links sent with `/survey` and to the links that are sent again after answering "No" to a reminder. The start links of the subscription are sent together and do not delete each other. The `linkDeletion` settings of the surveys still apply in addition: a timer can delete a link earlier, for example when there are several hours between two links.
+Then, right before a new survey link is sent to a participant, the bot deletes all of their older survey links that are still shown, of every survey. This also applies to links sent with `/survey` and to the links that are sent again after answering "No" to a reminder. The start links of the subscription are sent together and do not delete each other. The `linkDeletion` settings of the surveys still apply in addition: `deleteDelayMinutes` can delete a link earlier, for example when there are several hours between two links.
 
 > **NOTE:** The bot checks your settings when it starts. If a link would still be shown when the next one arrives, it writes a warning such as *"Survey links overlap: ... start survey 'start' -> daily survey 'morning': the link is deleted 20 min after sending, the next link comes after 3 min"*. It names every pair of surveys it found. If the overlap is intended, you can ignore the warning; otherwise switch on `deleteOldLinksBeforeNewLink` or shorten the delays. If a survey uses `delayMinutesAfterWakeup`, the bot assumes that a participant subscribes at the wake-up time they enter; otherwise the subscription time is not known in advance, so the start links are not checked. Random time shifts are not included.
 
