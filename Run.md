@@ -203,6 +203,8 @@ Type `y` or `n` and press Enter:
 
 If there are no open survey dates, the bot starts without asking. Links that were already sent are never sent again by a restart.
 
+If the computer has no internet connection when the bot starts, for example because it was just restarted and the Wi-Fi is not ready yet, the bot explains this in a warning and keeps trying. As soon as the connection works, it writes *"Connected to Telegram."* and starts as usual; you do not have to start it again. `Ctrl + C` stops the waiting. A wrong bot token still ends the start with an error message.
+
 Link deletions are restored as well: links that became due while the bot was stopped are deleted right after the start, as long as they were sent less than 48 hours ago (see [[Link Deletion|Configure#link-deletion]]).
 
 What a restart does **not** restore:
@@ -212,6 +214,7 @@ What a restart does **not** restore:
 - **Dates of renamed or removed surveys are not sent:** Survey dates and reminders are stored with the name of their survey. If a survey is no longer in the config under that name, its dates are skipped, and the bot writes a warning such as *"3 stored survey date(s) or reminder(s) belong to surveys that are not in the config, so they are not sent: 'lunch' (3)."* Keep the survey names unchanged during a running study.
 
 > **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in the source code version and in the next release.  
+> **NOTE:** Waiting for the connection is available in the source code version and from the next release after `v2.0.0`. Before, the bot stopped when it could not reach Telegram at the start.  
 > **NOTE:** If the bot runs in the background without a terminal (for example as a service on a server), nobody can answer. The bot then answers `y` automatically and schedules all open dates again; it never deletes anything without an explicit answer. Up to release `v2.0.0`, the bot stopped with an error in this situation.
 
 
