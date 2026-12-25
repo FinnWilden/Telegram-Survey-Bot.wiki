@@ -53,7 +53,7 @@ surveys:
       url: "https://www.surveysite.com/daily"
       message: "Hi there, it is time for a short survey."
       schedule:
-        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        surveyDays: "1-7"
         times: ["10:00", "18:00"]
 ```
 
@@ -67,10 +67,10 @@ All other settings are optional. Additional features are off until you switch th
 | `participantsEnterCondition` | `false`: the bot assigns the condition | [General Fields](#general-fields) |
 | `uniqueConditions` | `false`: any number of participants per condition | [General Fields](#general-fields) |
 | `useTimeZoneCalculation` | `false`: all times are on the computer's clock | [General Fields](#general-fields) |
-| `useParticipantNumbers` | `false`: the links are sent exactly as written | [Participant Numbers](#participant-numbers-in-survey-links) |
 | `participantNumberDigits` | `5` | [Participant Numbers](#participant-numbers-in-survey-links) |
 | `maxSendDelayMinutes` | `15` | [Late Survey Links](#late-survey-links) |
-| `linkDeletionSettings` | `false` for both of its settings | [Link Deletion](#link-deletion) |
+| `deleteOldLinksBeforeNewLink` | `false`: older links stay when a new one comes | [Only Show the Newest Link](#only-show-the-newest-link) |
+| `deleteSubscriptionSetupMessages` | `false`: the questions of the subscription stay in the chat | [Link Deletion](#link-deletion) |
 | `linkDeletion` of a survey | the link stays in the chat | [Link Deletion](#link-deletion) |
 | `reminder` of a survey | no reminder | [Reminders](#reminders) |
 | `surveyCommand` of a survey | `false`; without any survey that has it, `/survey` is off | [Survey Command](#survey-command) |
@@ -78,7 +78,7 @@ All other settings are optional. Additional features are off until you switch th
 
 > **NOTE:** The bot does not start if the config contains a setting it does not know, for example because of a typo. It names the setting and suggests the right name: *"The config file config/config.yml contains an unknown setting: 'useTimezoneCalculation' (did you mean 'useTimeZoneCalculation'?)."* A typo therefore never leads to the default value without you noticing.  
 > **NOTE:** To use a default value, remove the whole line. A setting without a value, such as `uniqueConditions:`, is reported as an error.  
-> **NOTE:** Config files that contain all settings still work without changes. Leaving out settings is possible in the source code version and from the next release after `v2.0.0`; before, most of them were required.
+> **NOTE:** Config files that contain all settings still work without changes, also with settings that are [no longer needed](#settings-that-are-no-longer-needed). Leaving out settings is possible in the source code version and from the next release after `v2.0.0`; before, most of them were required.
 
 
 ## General Fields
@@ -93,7 +93,7 @@ useTimeZoneCalculation: true
 
 In the `api_token` field, you must insert the bot API token as a `String`. You receive this token from the BotFather. The script uses this token to communicate with your Telegram bot account.
 
-The `participantsEnterCondition` field defines whether participants enter their condition themselves or whether the bot assigns the condition randomly. If set to `true`, the bot will ask participants for their condition during the subscription process. With `uniqueConditions: true`, the bot gives every condition to one participant only; when all conditions are taken, further participants receive the text `subscribe_max_participants`. `uniqueConditions` cannot be combined with `participantsEnterCondition: true`.
+The `participantsEnterCondition` field defines whether participants enter their condition themselves or whether the bot assigns the condition randomly. If set to `true`, the bot will ask participants for their condition during the subscription process. With `uniqueConditions: true`, the bot gives every condition to one participant only; when all conditions are taken, further participants receive the text `subscribe_max_participants`. `uniqueConditions` cannot be combined with `participantsEnterCondition: true`. Both need at least one survey with a URL for every condition, see [Conditions](#conditions). With only one URL per survey there is only one condition; the bot then does not start and explains why.
 
 With `useTimeZoneCalculation: true`, the bot asks participants for their current date and time during the subscription (text `subscribe_timezone`) and sends all surveys at the times on the participant's own clock: a survey for `09:00` comes at 09:00 on every participant's clock, wherever they are. Wake-up times, fixed `dates` and the days after the subscription (`surveyDays`) also count on the participant's clock. Without this setting, all times are on the clock of the computer running the bot. The subscription period (`subscription_start_date`, `subscription_deadline`) is always on the computer's clock.
 
@@ -170,7 +170,7 @@ surveys:
       url: "https://www.surveysite.com/morning?id={participant}"
       message: "Good morning, it is time for the morning survey."
       schedule:
-        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        surveyDays: "1-7"
         delayMinutesAfterWakeup: 30
       linkDeletion:
         deleteAtNewLink: true
@@ -181,7 +181,7 @@ surveys:
       url: "https://www.surveysite.com/evening?id={participant}"
       message: "Good evening, how was your day?"
       schedule:
-        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        surveyDays: "1-7"
         times: ["20:30"]
 
   end:
@@ -227,6 +227,14 @@ Every daily and end survey has its own `schedule`. It decides on which **days** 
 
 A participant who subscribes on `2027-03-01` receives this survey on `2027-03-02`, `2027-03-03` and `2027-03-06`. `0` is the day of the subscription, `1` the following day.
 
+For many days in a row, write a range instead of a list, in quotes. Several ranges and single days are separated by commas:
+
+```yaml
+        surveyDays: "1-28"          # every day for four weeks
+        surveyDays: "1-5, 8-12"     # five days, a break of two days, five days
+        surveyDays: "1-7, 14, 21"   # one week, then twice with a week in between
+```
+
 With `dates`, the survey is sent on fixed dates, the same for all participants:
 
 ```yaml
@@ -243,12 +251,10 @@ With `dates`, the survey is sent on fixed dates, the same for all participants:
 With `delayMinutesAfterWakeup`, the times are calculated from the wake-up time each participant enters when subscribing:
 
 ```yaml
-        delayMinutesAfterWakeup: 30
-        surveysPerDay: 3
-        delayMinutesBetweenSurveys: 120
+        delayMinutesAfterWakeup: [30, 150, 420]
 ```
 
-A participant entering `08:00` as the wake-up time receives this survey at `08:30`, `10:30` and `12:30` on every survey day. `surveysPerDay` can be left out when the survey is sent once a day (default: `1`); `delayMinutesBetweenSurveys` is only needed when `surveysPerDay` is more than `1`.
+A participant entering `08:00` as the wake-up time receives this survey at `08:30`, `10:30` and `15:00` on every survey day. Each number counts from the wake-up time, not from the survey before. For one survey a day, a single number is enough: `delayMinutesAfterWakeup: 30`.
 
 The four combinations:
 
@@ -260,8 +266,7 @@ The four combinations:
 > **NOTE:** Dates must be entered in the format `YYYY-mm-dd`, times in the format `HH:MM` and in quotes, for example `"09:00"`.  
 > **NOTE:** The bot asks for the wake-up time only if at least one survey uses `delayMinutesAfterWakeup`.  
 > **NOTE:** Every schedule needs either `surveyDays` or `dates`, and either `times` or `delayMinutesAfterWakeup`. If both or none of them are there, the bot does not start and names the survey.  
-> **NOTE:** The switches `useDayCalculation` (`true` for `surveyDays`, `false` for `dates`) and `useTimeCalculation` (`true` for `delayMinutesAfterWakeup`, `false` for `times`) are no longer needed. Config files that contain them still work; the switches must then match the other fields.  
-> **NOTE:** `times` apply to every survey day of the survey. If a survey should come at different times on different days, add it twice under two names, for example `"weekdayMorning"` with `surveyDays: [1, 2, 3, 4, 5]` and `"weekendMorning"` with `surveyDays: [6, 7]`. Both can use the same URL.  
+> **NOTE:** `times` apply to every survey day of the survey. If a survey should come at different times on different days, add it twice under two names, for example `"weekdayMorning"` with `surveyDays: "1-5"` and `"weekendMorning"` with `surveyDays: "6-7"`. Both can use the same URL.  
 > **NOTE:** The time zone calculation applies to every combination.
 
 
@@ -288,7 +293,7 @@ The random shift never moves a survey into the past. If a participant subscribes
 
 There are two ways to send several surveys a day.
 
-**Variant A: the same link several times a day.** Write ONE survey with several times. With fixed times, list them in `times`; with the wake-up time, use `surveysPerDay` and `delayMinutesBetweenSurveys`:
+**Variant A: the same link several times a day.** Write ONE survey with several times. With fixed times, list them in `times`; with the wake-up time, list the minutes in `delayMinutesAfterWakeup`, for example `[30, 150, 420]`:
 
 ```yaml
   daily:
@@ -296,7 +301,7 @@ There are two ways to send several surveys a day.
       url: "https://www.surveysite.com/ema?id={participant}"
       message: "How are you right now?"
       schedule:
-        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        surveyDays: "1-7"
         times: ["10:00", "14:00", "18:00"]
 ```
 
@@ -310,13 +315,13 @@ Every participant receives the same link (with their own participant number) at 
       url: "https://www.surveysite.com/morning?id={participant}"
       message: "Good morning!"
       schedule:
-        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        surveyDays: "1-7"
         delayMinutesAfterWakeup: 30
     - name: "evening"
       url: "https://www.surveysite.com/evening?id={participant}"
       message: "Good evening!"
       schedule:
-        surveyDays: [1, 2, 3, 4, 5, 6, 7]
+        surveyDays: "1-7"
         times: ["20:30"]
 ```
 
@@ -388,15 +393,13 @@ Each survey decides with its own `linkDeletion` when its link disappears from th
 
 All fields are optional. Write only those you need; without any of them, the link stays in the chat.
 
-> **NOTE:** If you use several of these settings, the first event that occurs triggers the deletion.  
-> **NOTE:** The switch `deleteTimer` is no longer needed: `deleteDelayMinutes` alone switches the deletion on. Config files that contain the switch still work; with `deleteTimer: false`, the delay is not used.
+> **NOTE:** If you use several of these settings, the first event that occurs triggers the deletion.
 
-Two more settings apply to the whole study and are written outside of `surveys`:
+Two more settings apply to the whole study. They are written outside of `surveys`, without indentation:
 
 ```yaml
-linkDeletionSettings:
-  deleteSubscriptionSetupMessages: true
-  deleteOldLinksBeforeNewLink: true
+deleteSubscriptionSetupMessages: true
+deleteOldLinksBeforeNewLink: true
 ```
 
 Both are `false` when they are left out. With `deleteSubscriptionSetupMessages: true`, the subscription questions and the participant's answers (for example the wake-up time, including mistyped answers the bot asked again for) are deleted right after the last answer, before the start links are sent. Otherwise they are deleted at the subscription deadline if a start survey has `deleteAtSubscriptionDeadline: true`. `deleteOldLinksBeforeNewLink` is described in the next section.
@@ -411,8 +414,7 @@ With the settings above, a link can still be visible when the next link arrives.
 To make sure that participants only ever see the newest link, set:
 
 ```yaml
-linkDeletionSettings:
-  deleteOldLinksBeforeNewLink: true
+deleteOldLinksBeforeNewLink: true
 ```
 
 Then, right before a new survey link is sent to a participant, the bot deletes all of their older survey links that are still shown, of every survey. This also applies to links sent with `/survey` and to the links that are sent again after answering "No" to a reminder. The start links of the subscription are sent together and do not delete each other. The `linkDeletion` settings of the surveys still apply in addition: `deleteDelayMinutes` can delete a link earlier, for example when there are several hours between two links.
@@ -438,9 +440,6 @@ The bot stores in its database when each link is to be deleted, and checks every
 
 ```yaml
 # rest of the file...
-useParticipantNumbers: true
-participantNumberDigits: 5
-
 surveys:
   start:
     - name: "start"
@@ -460,26 +459,26 @@ Every survey has its own `url`. One URL per survey is enough for a study with a 
 
 Survey tools usually need to know which participant fills out a survey, for example through a number in the link. Instead of listing one full link per participant, you write each link only once and put the placeholder `{participant}` where the participant number belongs. The bot inserts each participant's own number there.
 
-The placeholder can stand anywhere in the URL, in the middle or at the end:
+The placeholder alone switches the participant numbers on; no other setting is needed. It can stand anywhere in the URL, in the middle or at the end:
 
 ```yaml
       url: "https://www.surveysite.com/start?id={participant}&lang=en"   # in the middle
       url: "https://www.surveysite.com/daily/{participant}"               # at the end
 ```
 
-With `participantNumberDigits: 5`, a participant could, for example, receive these links:
+A participant could, for example, receive these links:
 - `https://www.surveysite.com/start?id=04711&lang=en`
 - `https://www.surveysite.com/daily/04711`
 
 How the participant numbers work:
 - Every participant gets a **random number** when they receive their first survey link. No two participants get the same number.
-- `participantNumberDigits` sets the length of the number, including leading zeros (default: `5`, allowed: `1` to `18`). With `5` digits, numbers look like `04711`.
+- Numbers have `5` digits, including leading zeros, for example `04711`. To change this, write for example `participantNumberDigits: 4` outside of `surveys` (allowed: `1` to `18`).
 - There is **no limit on the number of participants**. When all numbers of the configured length are taken, the next participants automatically get one digit more (for example `123456`).
 - The number is **stored permanently** and used for **all** links of that participant: every start, daily and end survey, the `/survey` command, and the links sent again after a reminder. It stays the same when the participant unsubscribes and subscribes again, when the bot is restarted, and even if `participantNumberDigits` is changed later.
-- Participants who already subscribed before `useParticipantNumbers` was switched on get their number with their next survey link.
+- Participants who already subscribed before the placeholder was added get their number with their next survey link.
 
-> **NOTE:** While `useParticipantNumbers` is `true`, **every** URL must contain `{participant}`. If a URL is missing the placeholder, the bot does not start and names the URL.  
-> **NOTE:** Without `useParticipantNumbers: true`, all URLs are sent exactly as written. In that case, the URLs must not contain `{participant}`.  
+> **NOTE:** As soon as one URL contains `{participant}`, **every** URL must contain it. If the placeholder is missing or misspelled in a URL, for example `{particpant}`, the bot does not start and names the URL.  
+> **NOTE:** If no URL contains `{participant}`, all URLs are sent exactly as written.  
 > **NOTE:** Always put URLs in quotes, as in the examples.  
 > **NOTE:** Participant numbers are available in the source code version and from the next release after `v2.0.0`. Its `config.yml` template has participant numbers switched on.
 
@@ -592,7 +591,7 @@ Where the old settings are now:
 | `urls` (`start_url`, `daily_url`, `end_url`) | `url` of each survey |
 | `end_url_distribution` | several end surveys |
 | `daily_dates`, `end_dates`, `useDayCalculation`, `dayCalculationSettings` | `schedule` of each survey: `dates` or `surveyDays` |
-| `daily_times`, `end_times`, `useTimeCalculation`, `timeCalculationSettings` | `schedule` of each survey: `times` or `delayMinutesAfterWakeup`, `surveysPerDay`, `delayMinutesBetweenSurveys` |
+| `daily_times`, `end_times`, `useTimeCalculation`, `timeCalculationSettings` | `schedule` of each survey: `times` or `delayMinutesAfterWakeup` |
 | `randomTimeShiftSettings` | `schedule.randomTimeShiftMinutes` of each survey |
 | `start_...`, `daily_...`, `end_...` in `linkDeletionSettings` | `linkDeletion` of each survey |
 | `endSurveyReminderEnabled`, `endSurveyReminderDelayHours`, `texts.endSurveyReminder` | `reminder` of each survey |
@@ -601,6 +600,20 @@ Where the old settings are now:
 | `surveyCommandEnabled` | `surveyCommand: true` at one daily survey |
 
 The `config.yml` that comes with the bot shows the new format in its shortest form. The database of an older version is converted automatically when the bot starts. Survey dates and reminders that an older version planned belong to no survey of the new config and are no longer sent; the bot names them in the log. Therefore, update the bot between two studies, not while participants are still receiving surveys.
+
+
+### Settings That Are No Longer Needed
+
+Some settings of earlier versions with the `surveys` section can be written more briefly now. The bot still reads them as before, so you do not have to change a config file that contains them:
+
+| Former setting | Now |
+|----------------|-----|
+| `useParticipantNumbers: true` | `{participant}` in the URLs is enough. With `useParticipantNumbers: false`, no URL may contain the placeholder. |
+| `surveysPerDay: 3` and `delayMinutesBetweenSurveys: 120` | one list: `delayMinutesAfterWakeup: [30, 150, 270]` instead of `delayMinutesAfterWakeup: 30`. The former settings cannot be combined with a list. |
+| the block `linkDeletionSettings` | `deleteSubscriptionSetupMessages` and `deleteOldLinksBeforeNewLink` without the block |
+| `deleteTimer` | `deleteDelayMinutes` alone switches the deletion on. With `deleteTimer: false`, the delay is not used. |
+| `useDayCalculation` | `surveyDays` or `dates` alone decides. If the switch is there, `true` stands for `surveyDays` and `false` for `dates`. |
+| `useTimeCalculation` | `delayMinutesAfterWakeup` or `times` alone decides. If the switch is there, `true` stands for `delayMinutesAfterWakeup` and `false` for `times`. |
 
 
 ## Next Step
