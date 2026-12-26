@@ -518,6 +518,8 @@ Then, right before a new survey link is sent to a participant, the bot deletes a
 
 The bot stores in its database when each link is to be deleted, and checks every 30 seconds for links that are due. A link is therefore deleted at most about 30 seconds after its time. If the bot was stopped or crashed in the meantime, it deletes all links that became due during that time right after it starts again. Planned deletions also still happen when a participant unsubscribes.
 
+The log shows how many links of which survey were deleted (after `v3.0.0`), e.g. *"Deleted 3 survey link(s) from the chat: 'morning' (2), 'final' (1)"*. The time of each deletion is in the column `link_deleted_at` of the exported file `prompts.csv`.
+
 > **NOTE:** **Telegram only allows bots to delete messages within 48 hours after sending them.** Links that are older can no longer be deleted and remain visible to the participant. This affects:
 > - delays of 2880 minutes (48 hours) or more in `deleteDelayMinutes`,
 > - start links sent more than 48 hours before the subscription deadline,
