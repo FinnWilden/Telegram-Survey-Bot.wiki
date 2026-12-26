@@ -870,7 +870,7 @@ Participants can report technical problems, for example a link that does not wor
      groupId: -1001234567890
    ```
 
-**What participants see:** The answers to `/help` and to unknown messages have the button "Report a technical problem". The bot asks for a description and confirms it. The question has the button "Cancel", which disappears when it is no longer needed. Everybody can send up to 5 reports per day.
+**What participants see:** The answers to `/help` and to unknown messages have the button "Report a technical problem". The command `/problem` in the menu does the same. The bot asks for a description and confirms it. The question has the button "Cancel", which disappears when it is no longer needed. Everybody can send up to 5 reports per day.
 
 **What the group sees:** the number of the report, participant number, condition, time, the last survey links and the description. To answer, reply to the message with the report (press and hold it, then *Reply*). The bot passes on the text and confirms this. Other messages in the group are not passed on.
 

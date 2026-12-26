@@ -36,6 +36,7 @@ analysisExport:
 Every line is optional. You find a Telegram ID in the operator console (key `p`) once the person has subscribed.
 
 > **NOTE:** With `/export`, the files are transferred through Telegram and stay in the chat. Check whether your data protection concept allows this.  
+> **NOTE:** `/help` shows the command `/export` only to the people in `adminIds`. It is not in the menu of the chat.  
 > **NOTE:** Participants who send `/export` get the usual answer to unknown messages.
 
 ## Store the Two Keys in SoSci Survey
