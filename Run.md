@@ -254,6 +254,7 @@ Then the bot:
 
 The config file is not changed, so the new survey uses the same settings. Survey links of the old survey that are planned for deletion are still deleted on time.
 
+> **NOTE:** To delete these links, the bot remembers the messages of the old survey together with the Telegram ID. In versions after `v3.0.0`, it forgets them 48 hours after they were sent, because Telegram then no longer allows deleting them.  
 > **NOTE:** Participants who are still active in the old survey get no further links or reminders after this step. Only use it when the old survey is over or was a test.  
 > **NOTE:** Participant numbers start again from scratch, so a number of the old survey can be given to someone else in the new survey. If both surveys use the same survey links (for example the same SoSci Survey questionnaire), keep this in mind when you analyse the data; the saved database contains the numbers of the old survey.  
 > **NOTE:** If something goes wrong while saving (for example a full disk), the bot shows the error and the old survey continues unchanged.
