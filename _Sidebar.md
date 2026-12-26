@@ -10,5 +10,7 @@
 2. [[Download Precompiled]]
 3. [[Download Source Code]]
 4. [[Configure]]
+   - [[Error Messages]]
 5. [[Run]]
 6. [[Add Participants]]
+7. [[Data Analysis]]

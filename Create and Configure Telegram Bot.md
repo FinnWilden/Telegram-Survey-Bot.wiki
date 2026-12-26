@@ -40,6 +40,8 @@ You will then receive an API token (a secret password that allows your bot to co
 
 Next, configure your bot commands.
 
+> **NOTE:** Versions after `v3.0.0` show their commands in the menu next to the text field by themselves. You only need this step for `v3.0.0`, or if you want your own menu, e.g. in another language. Restart the bot after changing the menu.
+
 First, send your bot's username to the *BotFather* with '@' as a prefix:
 
 ```Telegram

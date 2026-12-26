@@ -152,7 +152,8 @@ The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens t
 > **NOTE:** Excel shows participant numbers without leading zeros (`04711` becomes `4711`). The file itself and the survey links contain the complete number.  
 > **NOTE:** The bot overwrites these files. To edit or annotate them, work on a copy. If a file is open in Excel while the bot wants to update it, the bot skips it, writes a warning in the log, and updates it again once the file is closed.  
 > **NOTE:** The files contain the same pseudonymous data as the database. Store and share them as carefully as other study data.  
-> **NOTE:** The overview files are available from release `v3.0.0`.
+> **NOTE:** The overview files are available from release `v3.0.0`.  
+> **NOTE:** The overview files contain Telegram IDs and are meant for the person running the bot. For the analysis, use the [[files without Telegram IDs|Data-Analysis]] (in versions after `v3.0.0`).
 
 
 # Detailed Log Output (Debug Mode)
@@ -214,6 +215,7 @@ What a restart does **not** restore:
 - **Dates of renamed or removed surveys are not sent:** Survey dates and reminders are stored with the name of their survey. If a survey is no longer in the config under that name, its dates are skipped, and the bot writes a warning such as *"3 stored survey date(s) or reminder(s) belong to surveys that are not in the config, so they are not sent: 'lunch' (3)."* Keep the survey names unchanged during a running study.
 
 > **NOTE:** Version `1.0` of the bot could not restore survey dates after a restart. Up to release `v2.0.0`, an end survey reminder that was still pending during a restart was sent as a second end survey link instead of the question "have you already participated?". This is fixed in release `v3.0.0`.  
+> **NOTE:** When you start a version after `v3.0.0` with an older database, the bot converts the database once and saves a copy of the old one as `db/userIdDb_before_update_<date>_<time>.db`.  
 > **NOTE:** Waiting for the connection is available from release `v3.0.0`. Before, the bot stopped when it could not reach Telegram at the start.  
 > **NOTE:** If the bot runs in the background without a terminal (for example as a service on a server), nobody can answer. The bot then answers `y` automatically and schedules all open dates again; it never deletes anything without an explicit answer. Up to release `v2.0.0`, the bot stopped with an error in this situation.
 
@@ -232,7 +234,7 @@ The participant sends these two commands to the bot:
 /subscribe
 ```
 
-This removes their survey dates, and they go through the subscription again. The bot keeps their history, and they keep their participant number. You do not need to stop the bot for this.
+Survey dates that were still to come are marked as cancelled, and the participant goes through the subscription again. Nothing is deleted: the history stays, and they keep their participant number. You do not need to stop the bot for this.
 
 
 ## Start a New Survey from the Operator Console
@@ -246,14 +248,14 @@ Use this after a test run and before the real study starts, or when you want to 
 
 Then the bot:
 - saves the complete database as `db/userIdDb_closed_<date>_<time>.db`, for example `db/userIdDb_closed_2026-11-23_14-05.db`,
-- saves the overview files of the old survey in the folder `export/closed_<date>_<time>/`,
+- saves the overview files of the old survey in the folder `export/closed_<date>_<time>/`, and in versions after `v3.0.0` also the [[files for the data analysis|Data-Analysis]] in its folder `analysis`,
 - continues with an empty database: nobody is registered any more, all planned survey dates and reminders of the old survey are removed, and the operator console starts from zero,
 - lets everyone subscribe again with `/subscribe`; participant numbers are assigned anew.
 
 The config file is not changed, so the new survey uses the same settings. Survey links of the old survey that are planned for deletion are still deleted on time.
 
-> **NOTE:** Participants who are still active in the old survey get no further links or reminders after this step. Only use it when the old survey is over or was a test.
-> **NOTE:** Participant numbers start again from scratch, so a number of the old survey can be given to someone else in the new survey. If both surveys use the same survey links (for example the same SoSci Survey questionnaire), keep this in mind when you analyse the data; the saved database contains the numbers of the old survey.
+> **NOTE:** Participants who are still active in the old survey get no further links or reminders after this step. Only use it when the old survey is over or was a test.  
+> **NOTE:** Participant numbers start again from scratch, so a number of the old survey can be given to someone else in the new survey. If both surveys use the same survey links (for example the same SoSci Survey questionnaire), keep this in mind when you analyse the data; the saved database contains the numbers of the old survey.  
 > **NOTE:** If something goes wrong while saving (for example a full disk), the bot shows the error and the old survey continues unchanged.
 
 To use a saved survey again, stop the bot, rename the current `db/userIdDb.db` and rename the saved file back to `userIdDb.db`.
