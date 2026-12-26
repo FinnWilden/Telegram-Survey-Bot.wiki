@@ -175,6 +175,7 @@ maxSendDelayMinutes: 30
 `maxSendDelayMinutes` is the number of minutes a survey link or reminder may be late, a whole number of `1` or more. Without this field, the limit is `15`.
 
 - After a network problem, the bot tries again every 30 seconds, and only for the participants who have not received the message yet.
+- During an interruption, the log says once *"No connection to Telegram since 17:18. The bot keeps trying ..."*, names every survey that is waiting, and says when the connection is back. You do not have to do anything as long as the interruption is shorter than the limit.
 - When the limit is over, the link is not sent any more, and the log says which survey and which participants were affected: *"The daily survey 'morning' planned for 2027-03-02-08:30 was not sent to 2 participant(s) ..."*
 - If a participant has blocked the bot, the bot does not try again.
 - If a survey has `randomTimeShiftMinutes`, the limit counts from the latest possible send time: a survey planned for `10:00` with a shift of `10` and a limit of `15` is sent until `10:25` at the latest.
@@ -183,6 +184,7 @@ Choose a limit that fits your study. For momentary assessments, a link that arri
 
 > **NOTE:** If the connection breaks at the exact moment a message is delivered, the bot may not learn that it arrived and sends it a second time. This is rare; the second link belongs to the same survey and carries the same participant number.  
 > **NOTE:** This applies to all survey links and to reminders. Other messages the bot sends in direct reply to a participant are not repeated. In `v3.0.0`, the links of the start surveys are not repeated either.  
+> **NOTE:** `v3.0.0` does not summarise an interruption: it writes errors such as *"Update None caused error httpx.ConnectError"* for every attempt. They mean the same, and the links are still sent afterwards.  
 > **NOTE:** This setting is available from release `v3.0.0`. Before, a link was lost for everyone if it was more than one second late, and was not tried again after a network problem.
 
 

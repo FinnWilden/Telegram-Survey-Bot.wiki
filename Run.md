@@ -158,7 +158,7 @@ The CSV files use `;` as separator and UTF-8 with BOM, so a double click opens t
 
 # Detailed Log Output (Debug Mode)
 
-By default, the terminal and the log file show what happens in your study: the bot starting and stopping, subscriptions and unsubscriptions, the answers given during subscription, every survey that is sent ("Send daily survey 'morning' to ..."), warnings and errors.
+By default, the terminal and the log file show what happens in your study: the bot starting and stopping, subscriptions and unsubscriptions, the answers given during subscription, every survey that is sent ("Sent daily survey 'morning' to ..."), warnings and errors.
 
 If you need to find out why something did not work as expected, start the bot with the option `--debug` at the end:
 
@@ -170,7 +170,7 @@ python bot.py config/config.yml --debug
 .\Survey-Bot.exe config\config.yml --debug
 ```
 
-The log then additionally shows internal steps, for example every survey date that is scheduled when someone subscribes, and when each scheduled job starts and finishes. This produces many more lines; use it for troubleshooting, not for normal operation.
+The log then additionally shows internal steps, for example every attempt to reach Telegram while the connection is interrupted, every survey date that is scheduled when someone subscribes, and when each scheduled job starts and finishes. This produces many more lines; use it for troubleshooting, not for normal operation.
 
 > **NOTE:** The debug mode is available from release `v3.0.0`.  
 > **NOTE:** The bot token is never written to the log, also not in debug mode.
