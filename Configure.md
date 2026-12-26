@@ -870,9 +870,11 @@ Participants can report technical problems, for example a link that does not wor
      groupId: -1001234567890
    ```
 
-**What participants see:** The answers to `/help` and to unknown messages have the button "Report a technical problem". The bot asks for a description and confirms it. Everybody can send up to 5 reports per day.
+**What participants see:** The answers to `/help` and to unknown messages have the button "Report a technical problem". The bot asks for a description and confirms it. The question has the button "Cancel", which disappears when it is no longer needed. Everybody can send up to 5 reports per day.
 
 **What the group sees:** the number of the report, participant number, condition, time, the last survey links and the description. To answer, reply to the message with the report (press and hold it, then *Reply*). The bot passes on the text and confirms this. Other messages in the group are not passed on.
+
+**Commands** such as `/subscribe` do not work in groups. The bot answers that people should write to it in a private chat.
 
 **Screenshots** are not possible by default, because they can show personal data, e.g. names of other chats. To allow them:
 
@@ -883,6 +885,7 @@ problemReports:
 ```
 
 > **NOTE:** Participants may write personal data into a description. Only add people to the group who may see it, and mention the reports in your privacy information.  
+> **NOTE:** In `v3.0.0`, `/subscribe` also works in groups: the whole group then counts as one participant and gets the survey links. Send `/unsubscribe` in the group to undo this.  
 > **NOTE:** The group sees the condition of the person. Keep this in mind if the study team must be blinded.  
 > **NOTE:** Without a group (`problemReports: true`), reports are only stored. The log says when one arrives. Read them with `python bot.py --export <folder>`, also while the bot is running.
 
