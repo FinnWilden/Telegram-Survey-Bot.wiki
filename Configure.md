@@ -442,13 +442,14 @@ With `surveyCommand: true` at a daily survey, participants can request that surv
         message: "Have you already filled out the end survey?"
 ```
 
-Every survey, start, daily or end, can have its own reminder: write a `reminder` block at the survey. `delayHours` after the link was sent, the bot asks the participants with `message` whether they have already completed the survey. If a participant selects `"No"`, the link of that survey is sent again; `"Yes"` only removes the question.
+Every survey, start, daily or end, can have its own reminder: write a `reminder` block at the survey. `delayHours` hours after the link was sent, the bot asks the participants with `message` whether they have already completed the survey. If a participant selects `"No"`, the link of that survey is sent again; `"Yes"` only removes the question.
 
 [[images/endsurveyreminder.PNG]]
 
 The button labels are the same for every reminder and are set with `reminderYes` and `reminderNo` in the `texts` section.
 
-> **NOTE:** `delayHours` (at least `1`) is required. Without `message`, the bot asks *"Have you already filled out the survey?"*, or the same question in German with `language: "de"`.  
+> **NOTE:** For a shorter time, write `delayMinutes` instead of `delayHours`, e.g. `delayMinutes: 30`. Available in versions after `v3.0.0`.  
+> **NOTE:** `delayHours` or `delayMinutes` (a whole number, at least `1`) is required. Without `message`, the bot asks *"Have you already filled out the survey?"*, or the same question in German with `language: "de"`.  
 > **NOTE:** To switch a reminder off without deleting its settings, add `enabled: false` to the block.  
 > **NOTE:** Reminders are stored in the database and are planned again after a restart.  
 > **NOTE:** Participants who unsubscribe after receiving a link get no reminder for it. Up to release `v2.0.0`, a reminder that was already planned still arrived; this is fixed in release `v3.0.0`.
